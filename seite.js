@@ -10,7 +10,7 @@ for (const i of document.images) if (i.complete && i.currentSrc && !i.naturalWid
 const zahlen = $$('.zahl');
 const kommt = new IntersectionObserver(l => { for (const { isIntersecting, target } of l) if (isIntersecting) { kommt.unobserve(target); target.classList.add('da'); } }, { rootMargin: '0px 0px 6% 0px' });
 $$('.auf').forEach(e => ruhe.matches ? e.classList.add('da') : kommt.observe(e));
-new IntersectionObserver(l => document.body.classList.toggle('amende', l[0].isIntersecting)).observe($('.unten .knopf'));
+new IntersectionObserver(l => document.body.classList.toggle('amende', l[0].isIntersecting)).observe($('.melden') || $('.unten .knopf'));
 const leerlauf = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 900 }) : f => setTimeout(f, 60), reihe = []; let holt = false;
 function naechstes() { const i = reihe.shift(); holt = !!i; if (i) { i.loading = 'eager'; i.decode().catch(() => {}).then(() => leerlauf(naechstes)); } }
 const voraus = new IntersectionObserver(l => { for (const { isIntersecting, target } of l) if (isIntersecting) { voraus.unobserve(target); reihe.push(...target.querySelectorAll('img')); } if (!holt) naechstes(); }, { rootMargin: '0px 0px 300% 0px' });
@@ -101,6 +101,41 @@ addEventListener('message', e => {
 if (e.origin !== location.origin || e.source !== rahmen.contentWindow) return; const was = e.data && e.data.probe;
 if (was === 'bereit') { geraet.classList.add('da'); rahmen.inert = false; } else if (was === 'raus') $('#danach').focus({ preventScroll: true });
 });
+const anmelden = (S => {
+let unterwegs = false, bot = false, mail = '';
+const POST = [['Gmail', 'https://mail.google.com/', /@(gmail|googlemail)\./i], ['Outlook', 'https://outlook.live.com/mail/', /@(outlook|hotmail|live|msn)\./i], ['iCloud', 'https://www.icloud.com/mail', /@(icloud|me|mac)\.com$/i], ['GMX', 'https://www.gmx.ch/', /@gmx\./i], ['Bluewin', 'https://webmail.bluewin.ch/', /@bluewin\.ch$/i]];
+async function senden(adresse, mehr) {
+if (bot) return;
+const { ziel, felder, fest, json, blind } = S, werte = { mail: adresse, ...mehr }, paare = [...Object.entries(fest || {}), ...Object.entries(werte).filter(([k, v]) => felder[k] && v).map(([k, v]) => [felder[k], v])], halt = new AbortController(), u = setTimeout(() => halt.abort(), 12000);
+try { const r = await fetch(ziel, { method: 'POST', mode: blind ? 'no-cors' : 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: halt.signal, headers: { 'Content-Type': json ? 'application/json' : 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: json ? JSON.stringify(Object.fromEntries(paare)) : new URLSearchParams(paare).toString() }); if (!blind && (!r.ok || (await r.json().catch(() => null))?.success === false)) throw Error('Antwort ' + r.status); } finally { clearTimeout(u); }
+}
+return {
+offen: !!S, get mail() { return mail; },
+binde(f, werte, danach) {
+const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), steht = k.textContent, sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };
+f.onsubmit = async e => {
+e.preventDefault(); if (!S || unterwegs) return;
+const a = feld.value.trim(); if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch etwas in der Adresse.' : 'Trag hier deine E-Mail ein.', true); feld.focus(); return; }
+sag(''); if (f.webseite.value) { mail = a; bot = true; return danach(true); }
+if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
+let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
+try { await senden(a, werte()); gut = true; } catch { sag('Das hat nicht geklappt. Prüf dein Netz und versuch es nochmals.'); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; }
+if (gut) { mail = a; feld.blur(); danach(false); }
+};
+},
+postfaecher: () => POST.map(([name, url, art]) => ({ name, url, passt: art.test(mail) })).sort((a, b) => b.passt - a.passt),
+nochmal(knopf, werte) { knopf.onclick = async () => { const p = knopf.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail, werte()); p.textContent = 'Nochmals geschickt. Schau auch im Spam nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } }; },
+};
+})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","quelle":"{$quelle}"},"json":true,"blind":false});
+const melden = $('.melden');
+if (melden) {
+const werte = () => ({ quelle: 'website' });
+anmelden.binde(melden.querySelector('form'), werte, () => {
+const post = anmelden.postfaecher()[0];
+melden.innerHTML = `<p class="fast" tabindex="-1">Fast oben. Klick den Link in deiner Mail.</p>${post.passt ? `<a class="knopf" href="${post.url}" target="_blank" rel="noopener noreferrer">${post.name} öffnen</a>` : ''}<p class="klein" role="status">Nichts da? Schau im Spam nach oder <button type="button">schick sie nochmals</button>.</p>`;
+anmelden.nochmal(melden.querySelector('button'), werte); melden.firstChild.focus({ preventScroll: true });
+});
+}
 $$('.satz button').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
 const teilen = $('#teilen');
 if (navigator.share || navigator.clipboard) {
