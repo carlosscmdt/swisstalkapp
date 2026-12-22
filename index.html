@@ -38,8 +38,8 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 .bild,.bild img{position:absolute;inset:0;width:100%;height:100%}.bild{inset:-4.5% 0;height:109%}.bild img{object-fit:cover;object-position:50% 40%}
 .grund{position:absolute;inset:0;background:linear-gradient(#0c080c00 46%,#0c080c73 65%,#0c080cd9 84%,#0c080cf5);pointer-events:none}
 .kopfgrund{position:absolute;inset:0 0 auto;height:20cqh;background:linear-gradient(#170b1ca6,#170b1c73 38%,#170b1c00);pointer-events:none}
-.js .auf{transition:opacity .4s ease-out,transform .4s ease-out}.js .auf:not(.da){opacity:0;transform:translateY(16px)}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.teil{view-timeline:--teil}.bild,.berg{animation:langsam linear both;animation-timeline:--teil}@keyframes langsam{from{transform:translate3d(0,-4vh,0) scale(var(--gr,1))}to{transform:translate3d(0,4vh,0) scale(var(--gr,1))}}}}
+.js .auf{transition:opacity .4s ease-out}.js .auf:not(.da){opacity:0}
+
 .kuhwelt{position:absolute;inset:0}
 .leinwand{--r:.48276;--bw:max(100cqw,100cqh*var(--r));--bh:calc(var(--bw)/var(--r));position:absolute;width:var(--bw);height:var(--bh);left:calc((100cqw - var(--bw))/2);top:calc((100cqh - var(--bh))*.32)}
 .darueber,.darueber img{position:absolute;left:0;width:100%}.darueber{bottom:calc(100% - 1px);height:100%}.darueber img{height:100%}
