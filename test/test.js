@@ -1,0 +1,212 @@
+(() => {
+'use strict';
+const EIN = {"sender":{"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","quelle":"{$quelle}"},"json":true,"blind":false},"pixel":"1950236349683582","adresse":"https://swisstalkapp.ch","stand":"9ed7047c"}, WORTE = {"saeckli":{"form":2.8561,"teile":[[-3.01,-6.57,71.88,118.69],[59.68,8.08,43.32,102.53]]},"quittig":{"form":3.4482,"teile":[[-3.01,-7.93,57.91,122.56],[46.68,-7.32,56.32,118.29]]},"maerkli":{"form":3.0213,"teile":[[-3.0,-6.93,73.61,119.73],[61.61,7.73,41.39,104.0]]},"kanton":{"form":2.1469,"teile":[[-3.02,-4.77,20.18,42.18],[15.2,-4.77,43.2,42.18],[56.36,-4.96,46.67,42.37],[0.62,39.5,56.18,69.66],[59.2,39.5,40.27,69.27]]},"chuchi":{"form":1.7712,"teile":[[9.56,-4.08,48.41,58.62],[48.85,-3.76,41.42,58.31],[-3.01,47.96,90.27,59.56],[79.47,54.86,23.54,51.88]]}}, TON = {"teile":[["gruezi",6896],["saeckli",5642],["maerkli",5851],["quittig",7105],["kanton",19435],["leid",17763],["chuchi",14001],["nei",7105],["guet",7314],["isch",31137],["next",11075],["schrei",18808],["wort",5224],["griff",3134],["glocke",19435],["puff",5015],["wusch",3552],["hoch",17136],["gipfel",47438],["finale",24450]],"mund":{"gruezi":[5,5,5,1,2,3,2,2,0,0],"saeckli":[1,4,5,0,4,5,3,0,0],"maerkli":[3,4,4,2,5,5,5,0,0],"quittig":[3,4,5,2,0,5,2,2,0,0,0],"kanton":[5,4,5,5,4,1,2,4,3,3,3,0,5,4,3,0,3,3,4,4,3,5,4,2,4,5,3,0,0],"leid":[4,5,4,4,2,2,2,1,0,0,0,1,5,3,5,4,5,4,4,5,4,2,0,1,1,0,0],"chuchi":[1,2,3,5,5,4,3,4,4,4,4,4,5,5,2,3,3,2,1,0,0],"nei":[3,4,5,5,5,4,3,2,0,0,0],"guet":[4,3,5,5,4,0,0,2,1,0,0],"isch":[0,3,4,3,2,1,0,0,0,0,2,2,3,5,4,5,5,2,5,5,5,5,5,3,0,0,0,2,3,5,4,3,3,3,3,3,3,3,5,5,2,2,2,1,0,0,0],"next":[5,5,5,4,4,5,2,1,2,0,2,2,0,0,0,0,0]},"stand":"bdcc2ccd"}, BERGE = [{"id":"uetliberg","berg":"Uetliberg","hoehe":871},{"id":"rigi","berg":"Rigi","hoehe":1797},{"id":"saentis","berg":"Säntis","hoehe":2502},{"id":"titlis","berg":"Titlis","hoehe":3238},{"id":"jungfrau","berg":"Jungfrau","hoehe":4158},{"id":"matterhorn","berg":"Matterhorn","hoehe":4478}];
+const $ = (s, w = document) => w.querySelector(s), id = n => document.getElementById(n), spiel = id('spiel'), tafel = id('tafel'), hinten = id('hinten'), welt = $('.welt'), lw = $('.leinwand'), mann = id('mann');
+const still = matchMedia('(prefers-reduced-motion:reduce)'), quer = matchMedia('(min-aspect-ratio:4/5) and (min-width:560px)'), punkt = n => String(n).replace(/\B(?=(\d{3})+$)/g, '’'), ansage = t => { id('ansage').textContent = t; };
+const FRAGEN = [
+{ wort: 'saeckli', text: 'Säckli?', silben: [0, .24], wahl: ['Frische Socken?', 'Eine Tragtasche?', 'Ein Sakko?'], gut: 1, zaehlt: 1, sinn: 'Das Säckli ist die Tragtasche an der Kasse.' },
+{ wort: 'quittig', text: 'Quittig?', silben: [0, .3], wahl: ['Den Kassenzettel?', 'Eine Quitte?', 'Die Kündigung?'], gut: 0, zaehlt: 1, sinn: 'D Quittig ist die Quittung, also der Kassenzettel.' },
+{ wort: 'maerkli', text: 'Märkli?', silben: [0, .26], wahl: ['Einen Flohmarkt?', 'Eine Briefmarke?', 'Treuepunkte?'], gut: 2, zaehlt: 1, sinn: 'Märkli sind Treuepunkte zum Einkleben.' },
+{ wort: 'kanton', text: 'Us welem Kanton sind Si?', silben: [0, .2, .72, 1.42, 1.74], wahl: ['Zürich', 'Aargau', 'Bern'], gut: null, zaehlt: 1 },
+{ wort: 'chuchi', text: 'Chuchichäschtli', silben: [0, .2, .46, .86], wahl: ['Kuchenkiste', 'Kirchenkasse', 'Küchenschrank'], gut: 2, zaehlt: 2, sinn: 'Das Chuchichäschtli ist der Küchenschrank.' },
+];
+let antworten = [];
+const richtig = n => FRAGEN[n].gut === null || antworten[n] === FRAGEN[n].gut, stufe = (bis = antworten.length) => FRAGEN.slice(0, bis).reduce((s, q, n) => s + (n in antworten && richtig(n) ? q.zaehlt : 0), 0), hoehe = s => s ? BERGE[s - 1].hoehe : 400;
+let lauf = 0; const HALT = Symbol(), schlaf = ms => new Promise(r => setTimeout(r, ms));
+const neu = () => { const ich = ++lauf; return async x => { const r = await (typeof x === 'number' ? schlaf(x) : x); if (ich !== lauf) throw HALT; return r; }; };
+const los = f => (...a) => f(...a).catch(e => { if (e !== HALT) throw e; });
+const oderTippen = ms => new Promise(r => { const f = () => { clearTimeout(u); removeEventListener('pointerdown', f); r(); }, u = setTimeout(f, ms); setTimeout(() => addEventListener('pointerdown', f), 350); });
+const ton = {
+an: true, puffer: {}, ctx: null, regler: null,
+async holen() { const b = await (await fetch('ton.pack?' + TON.stand)).arrayBuffer(), D = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100); let o = 0; await Promise.all(TON.teile.map(([n, l]) => { const s = b.slice(o, o += l); return new Promise((ok, no) => D.decodeAudioData(s, ok, no)).then(p => { this.puffer[n] = p; }, () => {}); })); },
+wecken() { try { if (!this.ctx) { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.regler = this.ctx.createGain(); this.regler.connect(this.ctx.destination); } if (this.ctx.state !== 'running') this.ctx.resume(); } catch {} },
+spiel(n, { laut = 1, tempo = 1, in: spaeter = 0 } = {}) { const p = this.puffer[n]; if (!p || !this.an || !this.ctx || document.hidden) return; const q = this.ctx.createBufferSource(), g = this.ctx.createGain(); q.buffer = p; q.playbackRate.value = tempo; g.gain.value = laut; q.connect(g).connect(this.regler); q.start(this.ctx.currentTime + spaeter); this.laufen.add(q); q.onended = () => this.laufen.delete(q); },
+laufen: new Set(), ruhe() { for (const q of this.laufen) try { q.stop(); } catch {} this.laufen.clear(); },
+};
+const zittern = ms => { try { ton.an && navigator.vibrate?.(ms); } catch {} };
+let art = 'avif';
+class Stapel {
+constructor(name, alle) { this.name = name; this.alle = alle; this.b = new Map(); }
+holen() { return this.p ||= this.lade().catch(e => { this.p = null; throw e; }); }
+async lade() {
+const r = await fetch(`bilder/${this.name}.${art}.pack?${EIN.stand}`); if (!r.ok) throw Error(this.name); const b = await r.arrayBuffer(), n = new DataView(b).getUint32(0, true), l = new Uint32Array(b, 4, n); let o = 4 + 4 * n; this.teile = [...l].map(x => { o += x; return new Blob([new Uint8Array(b, o - x, x)], { type: 'image/' + art }); });
+this.n = n; try { this.b.set(0, await createImageBitmap(this.teile[0])); } catch (e) { if (art !== 'avif') throw e; art = 'webp'; return this.lade(); }
+if (this.alle) for (let i = 1; i < n; i++) this.b.set(i, await createImageBitmap(this.teile[i]));
+}
+vor(i, k = 5) { for (let j = i; j < Math.min(this.n, i + k); j++) if (!this.b.has(j)) { this.b.set(j, null); createImageBitmap(this.teile[j]).then(x => this.b.set(j, x), () => {}); } for (const [j, x] of this.b) if (j < i - 1 && x) { x.close(); this.b.delete(j); } }
+leeren() { for (const x of this.b.values()) x?.close(); this.b.clear(); }
+}
+const S = Object.fromEntries(['kopf', 'nei', 'guet', 'maul', 'finale', 'sturz'].map(n => [n, new Stapel(n, n === 'kopf')]));
+const kopf = id('kopf').getContext('2d'), maske = document.createElement('canvas'); maske.width = 612; maske.height = 728;
+{ const m = maske.getContext('2d'); m.fillStyle = '#000'; m.shadowColor = '#000'; m.shadowBlur = 20; m.shadowOffsetX = 2000; m.fillRect(-2000 + 24, 24, 612 - 48, 728 - 48); }
+const MUND = [13, 10, 8, 6, 4, 3], KAUEN = [17, 18, 19, 20, 21, 22, 23, 24, 25], ZU = [13, 14, 16]; let rede = null, plan = [], zuletzt = -1;
+const male = i => { const b = S.kopf.b.get(i); if (!b || i === zuletzt) return; zuletzt = i; kopf.globalCompositeOperation = 'copy'; kopf.drawImage(b, 0, 0); kopf.globalCompositeOperation = 'destination-in'; kopf.drawImage(maske, 0, 0); };
+function kuhtakt(jetzt) {
+if (rede) { const i = Math.floor((jetzt - rede.t0) / 1000 * 12); if (i < rede.mund.length) return i >= 0 && male(MUND[rede.mund[i]]); plan = [...rede.danach]; rede = null; }
+if (still.matches) return male(plan.shift() ?? 13);
+if (!plan.length) { const z = Math.random(), ruhe = Array.from({ length: 8 + Math.random() * 14 }, (_, i) => ZU[(i / 4 | 0) % 3]); plan = z < .5 ? [...KAUEN, ...KAUEN, ...(z < .25 ? KAUEN : [])] : [...ruhe, 15, 15, ...ruhe.slice(0, 5)]; }
+male(plan.shift());
+}
+{ let letzt = -1; const takt = t => { requestAnimationFrame(takt); const n = Math.floor(t / 1000 * 12); if (n !== letzt) { letzt = n; if (S.kopf.b.size && !welt.hidden && !schnittAn) kuhtakt(performance.now()); } }; requestAnimationFrame(takt); }
+function sprich(n, danach = []) { ton.spiel(n); rede = { mund: TON.mund[n], t0: performance.now() + 20, danach }; return TON.mund[n].length / 12 * 1000; }
+let schnittAn = false; const schnittEl = id('schnitt'), scharf = $('.scharf').getContext('2d'), weich = $('.weich').getContext('2d'); weich.imageSmoothingQuality = 'high';
+const schnittWeg = () => { schnittAn = false; schnittEl.classList.remove('an'); spiel.classList.remove('film'); }, boden = an => id('boden').classList.toggle('aus', !an);
+async function schnitt(w, name, { stimme, von = 0, bis = 1e9, laut, dabei } = {}) {
+const s = S[name]; if (still.matches || (quer.matches && name !== 'finale')) return false; try { await w(Promise.race([s.holen(), schlaf(1500).then(() => { throw 0; })])); } catch (e) { if (e === HALT) throw e; return false; }
+bis = Math.min(bis, s.n); s.vor(von); for (let k = 0; k < 40 && !s.b.get(von); k++) await w(16);
+let da = -1; schnittAn = true; if (stimme) ton.spiel(stimme, { laut }); const t0 = performance.now(); dabei?.();
+for (;;) { const i = Math.min(bis, von + Math.floor((performance.now() - t0) / 1000 * 12)); if (i >= bis) break; if (i !== da) { const b = s.b.get(i); if (b) { scharf.drawImage(b, 0, 0); weich.drawImage(b, 0, 0, 18, 32); if (da < 0) { schnittEl.classList.add('an'); spiel.classList.add('film'); } da = i; } s.vor(i); } await w(new Promise(requestAnimationFrame)); }
+s.leeren(); return true;
+}
+let blick = null, ort = { s: 1, l: 0, t: 0 }; const form = () => quer.matches ? [-623, 95, 1376, 860] : [-82, -87, 680, 1278], H = () => spiel.clientHeight, kasten = e => e.getBoundingClientRect();
+function passe([x0, y0, x1, y1], [l, o, r, u], max) {
+const [fx, fy, fw, fh] = form(), V = innerWidth, h = H(), s = Math.max(Math.min((r - l) / (x1 - x0), (u - o) / (y1 - y0), max), V / fw, h / fh);
+return { s, l: Math.min(0, Math.max(V - fw * s, (l + r) / 2 - ((x0 + x1) / 2 - fx) * s)), t: Math.min(0, Math.max(h - fh * s, (o + u) / 2 - ((y0 + y1) / 2 - fy) * s)) };
+}
+const BLICK = {
+start: () => quer.matches ? passe([80, 180, 450, 720], [innerWidth * .46, H() * .04, innerWidth, H()], 1.9) : passe([84, 188, 434, 596], [0, kasten($('#start h1')).bottom + 2, innerWidth, kasten($('#start .fuss')).top - 4], 1.35),
+frage: () => quer.matches ? passe([80, 180, 450, 610], [innerWidth * .48, H() * .04, innerWidth, H()], 2.2) : passe([98, 214, 424, 530], [0, kasten($('.wort')).bottom - 4, innerWidth, kasten($('.antworten')).top - 2], 1.4),
+nah: () => quer.matches ? passe([110, 250, 420, 590], [innerWidth * .3, 0, innerWidth, H()], 3.4) : passe([120, 230, 410, 570], [0, H() * .1, innerWidth, H()], 2),
+fels: () => quer.matches ? passe([80, 180, 450, 955], [innerWidth * .46, 0, innerWidth, H()], 1.4) : passe([90, 168, 440, 1000], [0, $('.hoehe') ? $('.hoehe').offsetTop + $('.hoehe').offsetHeight + 6 : H() * .2, innerWidth, H()], 1),
+};
+function kamera(name, ms = 0, kurve = 'cubic-bezier(.35,0,.12,1)') { blick = name; ort = BLICK[name](); lw.style.transition = ms && !still.matches ? `transform ${ms}ms ${kurve}` : 'none'; lw.style.transform = `translate3d(${ort.l}px,${ort.t}px,0) scale(${ort.s})`; }
+const aufSchirm = (x, y) => { const [fx, fy] = form(); return [ort.l + (x - fx) * ort.s, ort.t + (y - fy) * ort.s]; };
+function ruck(k = 1) { if (still.matches) return; for (const e of [welt, schnittEl]) e.animate([{ transform: 'none' }, { transform: `translateY(${7 * k}px) scale(${1 + .010 * k})`, offset: .22 }, { transform: `translateY(${-3 * k}px) scale(1.004)`, offset: .55 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); }
+let gr = 0; addEventListener('resize', () => { cancelAnimationFrame(gr); gr = requestAnimationFrame(() => { if (blick && !document.body.classList.contains('tippt') && !welt.hidden) try { kamera(blick); if (blick === 'fels') stelle(mannStufe); } catch {} }); });
+let mannStufe = 0; const hoch = s => -85 + (6 - s) * (quer.matches ? 34 : 46), stelle = (s, extra = 0) => { mannStufe = s; mann.style.transform = `translateY(${hoch(s) + extra}px)`; }, zug = 'cubic-bezier(.2,.75,.35,1)';
+const mannBilder = () => { if (!mann.firstChild) mann.innerHTML = ['haelt', 'faellt-a', 'faellt-b'].map(n => `<picture class="${n}"><source type="image/avif" srcset="bilder/sturz-${n}.avif"><img src="bilder/sturz-${n}.webp" alt=""></picture>`).join(''); };
+async function klettern(w, s, zuege = 4) {
+mann.dataset.bild = 'haelt'; const ziel = hoch(s), von = ziel + 90 + zuege * 78; mannStufe = s; if (still.matches) return stelle(s);
+for (let k = 0; k < zuege; k++) { const a = von + (ziel - von) * k / zuege, b = von + (ziel - von) * (k + 1) / zuege, d = k % 2 ? 1 : -1; mann.animate([{ transform: `translate(${k ? -d * 5 : 0}px,${a}px) rotate(${k ? -d * 2.6 : 0}deg)` }, { transform: `translate(${k < zuege - 1 ? d * 5 : 0}px,${b}px) rotate(${k < zuege - 1 ? d * 2.6 : 0}deg)` }], { duration: 250, easing: zug, fill: 'forwards' }); ton.spiel('griff', { laut: .9, tempo: 1 + .07 * k, in: .10 }); await w(250); }
+stelle(s); mann.getAnimations().forEach(a => a.cancel());
+}
+async function fallen(w) {
+if (still.matches) { mann.dataset.bild = ''; return; }
+const y = hoch(mannStufe), weg = 760; mann.dataset.bild = 'haelt';
+mann.animate([{ transform: `translate(0,${y}px)` }, { transform: `translate(-4px,${y + 2}px) rotate(-3.4deg)`, offset: .3 }, { transform: `translate(4px,${y + 5}px) rotate(3.6deg)`, offset: .7 }, { transform: `translate(0,${y + 8}px) rotate(-1.6deg)` }], { duration: 230, fill: 'forwards' });
+ton.spiel('schrei', { in: .08 }); ton.spiel('wusch', { in: .2, laut: .8 }); await w(230);
+const sn = id('schnee'); sn.style.setProperty('--y', 664 + y); sn.classList.remove('an'); void sn.offsetWidth; sn.classList.add('an'); ruck(.8); zittern(40);
+mann.animate([{ transform: `translate(0,${y + 8}px) rotate(-1.6deg)` }, { transform: `translate(-16px,${y + weg}px) rotate(-22deg)` }], { duration: 560, easing: 'cubic-bezier(.33,0,.67,.33)', fill: 'forwards' });
+for (let k = 0; k < 7; k++) { mann.dataset.bild = k % 2 ? 'b' : 'a'; await w(80); }
+mann.dataset.bild = ''; mann.getAnimations().forEach(a => a.cancel()); sn.classList.remove('an');
+}
+const wortBild = n => WORTE[n].teile.map(([l, t, b, c], i) => `<picture style="--l:${l}%;--t:${t}%;--b:${b}%;--c:${c}%"><source type="image/avif" srcset="bilder/${n}-${i}.avif"><img src="bilder/${n}-${i}.webp" alt=""></picture>`).join('');
+function einschlag(e, maul, k) {
+e.classList.add('da'); if (still.matches) return; const r = kasten(e), dx = maul[0] - r.x - r.width / 2, dy = maul[1] - r.y - r.height / 2;
+e.animate([{ transform: `translate(${dx}px,${dy}px) scale(.06) rotate(${k % 2 ? 14 : -14}deg)`, easing: 'cubic-bezier(.3,.1,.5,1)' }, { transform: `translate(${dx * .02}px,${dy * .02}px) scale(1.34) rotate(${k % 2 ? -4 : 4}deg)`, offset: .52, easing: 'cubic-bezier(.5,0,.8,.6)' }, { transform: 'scale(.93)', offset: .76, easing: 'ease-out' }, { transform: 'scale(1.03)', offset: .9 }, { transform: 'none' }], { duration: 380 });
+setTimeout(() => { if (!e.isConnected) return; ton.spiel('wort', { tempo: 1.12 - k * .05, laut: .8 }); ruck(1); zittern(12); }, 275);
+}
+function wortWeg(gut) { if (still.matches) return; document.querySelectorAll('.wort picture').forEach((e, k) => e.animate(gut ? [{ transform: 'none' }, { transform: 'translateY(10px) scale(1.04)', offset: .25 }, { transform: `translateY(-46svh) scale(.8) rotate(${k % 2 ? 8 : -8}deg)` }] : [{ transform: 'none' }, { transform: `translateY(6px) rotate(${k % 2 ? 7 : -7}deg)`, offset: .2, easing: 'cubic-bezier(.4,0,.8,.4)' }, { transform: `translate(${(k % 2 ? 1 : -1) * 40}px,110svh) rotate(${k % 2 ? 50 : -44}deg)` }], { duration: gut ? 420 : 620, delay: k * 40, easing: 'ease-in', fill: 'both' })); }
+const zeige = html => { tafel.innerHTML = html; }, fokus = s => $(s)?.focus({ preventScroll: true }), stand = id('stand'), setzeStand = s => { stand.textContent = punkt(hoehe(s)) + ' m'; stand.setAttribute('aria-label', `Du bist auf ${punkt(hoehe(s))} Metern`); };
+const weiter = (k, n) => { history.pushState({ k, n }, ''); };
+function grund() { hinten.innerHTML = ''; id('start').hidden = true; welt.hidden = false; schnittWeg(); id('dunkler').classList.remove('an'); boden(true); id('schatten').hidden = false; spiel.style.cssText = ''; document.body.classList.remove('tippt'); ton.ruhe(); rede = null; }
+function startseite() { neu(); grund(); antworten = []; zeige(''); id('start').hidden = false; id('start').classList.remove('weg'); stand.hidden = true; mann.dataset.bild = ''; kamera('start', 0); }
+const frage = los(async (n, erste) => {
+const w = neu(), q = FRAGEN[n]; if (!erste) grund(); antworten.length = n; mann.dataset.bild = ''; setzeStand(stufe()); stand.hidden = id('tonknopf').hidden = false;
+zeige(`<section class="tafel frage" lang="de-CH"><h2 class="nurton" tabindex="-1">Frage ${n + 1} von ${FRAGEN.length}. Die Kuh sagt: <span lang="gsw">${q.text}</span></h2><button type="button" class="wort" style="--form:${WORTE[q.wort].form}" aria-label="Nochmals hören: ${q.text}">${wortBild(q.wort)}</button><div class="antworten warte">${q.wahl.map(t => `<button type="button">${t}</button>`).join('')}</div></section>`);
+const wort = $('.wort'), silben = [...wort.children], box = $('.antworten'), knoepfe = [...box.children]; fokus('.frage h2');
+knoepfe.forEach((k, i) => k.onclick = () => antwort(n, i));
+if (erste) { id('start').classList.add('weg'); kamera('frage', 900); await w(Promise.race([bereit || anfang(), schlaf(3000)])); ton.spiel('glocke', { laut: .7 }); await w(260); sprich('gruezi'); await w(800); id('start').hidden = true; } else { kamera('frage', schnittVorher ? 0 : 700); await w(n === 4 && !quer.matches ? 200 : 520); }
+schnittVorher = false; let film = false; const fliege = maul => q.silben.map(async (t, k) => { await w(t * 1000); einschlag(silben[k], maul, k); }), alle = p => w(Promise.all(p));
+if (n === 4) film = await schnitt(w, 'maul', { stimme: 'isch', dabei: () => { const m = quer.matches ? [innerWidth * .93 - H() * .28, H() * .84] : [innerWidth / 2, H() * .8]; $('.frage').insertAdjacentHTML('beforeend', '<p class="spruch gross" lang="gsw">S Passwort isch</p>'); w(2060).then(() => { $('.spruch')?.remove(); return Promise.all(fliege(m)); }).catch(() => {}); } });
+if (film) schnittWeg(); else {
+if (n === 4) { if (!still.matches) kamera('nah'); sprich('isch'); wort.insertAdjacentHTML('afterend', '<p class="spruch gross" lang="gsw">S Passwort isch</p>'); await w(2060); $('.spruch')?.remove(); } const d = n === 4 ? 1500 : sprich(q.wort);
+await alle(fliege(aufSchirm(270, 498))); await w(Math.max(0, Math.min(420, d - q.silben.at(-1) * 1000))); if (n === 4) { kamera('frage', 500); await w(240); }
+}
+box.classList.remove('warte'); wort.onclick = () => { sprich(q.wort); if (!still.matches) wort.animate([{ transform: 'none' }, { transform: 'scale(1.05)' }, { transform: 'none' }], { duration: 260 }); };
+});
+let schnittVorher = false;
+const antwort = los(async (n, i) => {
+const w = neu(), q = FRAGEN[n], box = $('.antworten'), k = [...box.children]; antworten[n] = i; const gut = richtig(n); ton.wecken();
+box.classList.add('fertig'); k[i].classList.add(gut ? 'gut' : 'falsch'); if (!gut) k[q.gut].classList.add('gut'); $('.wort').onclick = null; zittern(8);
+if (gut) {
+if (n === 4) { await w(420); tafel.firstChild.hidden = true; stand.hidden = true; boden(false); if (quer.matches) await finaleQuer(w); else if (await schnitt(w, 'finale', { stimme: 'finale' })) await schnitt(w, 'guet', { stimme: 'guet' }); return ziel(true); }
+if (n === 3 && i === 1) { wortWeg(true); await w(260); const d = sprich('leid'); tafel.firstChild.insertAdjacentHTML('beforeend', '<p class="spruch gross" lang="gsw">Oh. S tuet mer leid.</p>'); ansage('Die Kuh sagt: Oh. S tuet mer leid.'); await w(d + 150); }
+else { await w(120); sprich('guet', [1, 0, 0, 0, 1, 15]); await w(720); wortWeg(true); }
+box.classList.add('weg'); await w(260);
+} else { wortWeg(false); await w(520); tafel.firstChild.hidden = true; boden(false); if (await schnitt(w, 'nei', { stimme: 'nei' })) schnittVorher = true; else { if (!still.matches) kamera('nah'); await w(sprich('nei')); } }
+await wende(w, n, gut);
+});
+async function finaleQuer(w) {
+if (!await schnitt(w, 'finale', { stimme: 'finale', bis: 10 })) return; schnittWeg(); mann.dataset.bild = 'haelt'; stelle(6); kamera('fels');
+zeige(`<section class="tafel"><div class="wort allein" style="--form:${WORTE.chuchi.form}" aria-hidden="true">${wortBild('chuchi')}</div></section>`);
+await w(Promise.all([...$('.wort').children].map(async (e, k) => { await w([0, 170, 420, 670][k]); einschlag(e, aufSchirm(270, 640), k); }))); await w(1150);
+wortWeg(true); await w(260); kamera('nah'); await w(sprich('guet') + 120);
+}
+let gefallen = 0;
+async function wende(w, n, gut) {
+const alt = stufe(n), neue = stufe(n + 1);
+if (gut) {
+const b = BERGE[neue - 1]; zeige(`<section class="tafel"><p class="hoehe"><b><i style="font-style:normal">${punkt(hoehe(alt))}</i><small>m</small></b><span>${b.berg}</span></p></section>`); ansage(`Richtig. Du bist auf ${punkt(b.hoehe)} Metern, ${b.berg}.`); stand.hidden = true; boden(false); kamera('fels', 640);
+zaehle($('.hoehe i'), hoehe(alt), b.hoehe, 1050); await w(180); const k = klettern(w, neue); ton.spiel('hoch', { in: .75, laut: .9 }); await w(k); await w(oderTippen(900)); return naechste(n);
+}
+schnittWeg(); mann.dataset.bild = 'haelt'; stelle(alt); kamera('fels', 0); zeige(''); ansage(`Nein. ${FRAGEN[n].sinn} Du bleibst auf ${punkt(hoehe(alt))} Metern.`);
+await w(300); await fallen(w); if (!gefallen++ || n === 4) { if (await schnitt(w, 'sturz', { von: 2, dabei: () => { ton.spiel('puff', { in: .42 }); } })) await w(200); }
+if (n < 4) schnittWeg(); id('dunkler').classList.add('an'); zeige(`<section class="tafel"><div class="erklaerung"><p class="gross">${FRAGEN[n].sinn}</p><button type="button" class="knopf">${n < 4 ? 'Weiter' : 'Wie hoch bin ich?'}</button></div></section>`); $('.erklaerung button').onclick = () => naechste(n); fokus('.erklaerung button');
+if (n < 4) { await w(350); await klettern(w, alt); }
+}
+function naechste(n) { if (n < 4) { weiter('frage', n + 1); frage(n + 1); } else ziel(true); }
+function zaehle(e, von, bis, ms) { if (still.matches || von === bis) { e.textContent = punkt(bis); return; } const t0 = performance.now(), f = t => { const x = Math.min(1, Math.max(0, (t - t0) / ms)), y = 1 - (1 - x) ** 3; e.textContent = punkt(Math.round(von + (bis - von) * y)); if (x < 1 && e.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const bergBild = (b, nach) => `<picture><source type="image/avif" media="(max-aspect-ratio:4/5),(max-width:559px)" srcset="../bilder/${b.id}-hoch-620${nach}.avif 620w,../bilder/${b.id}-hoch-930${nach}.avif 930w" sizes="max(103vw,64vh)"><source type="image/webp" media="(max-aspect-ratio:4/5),(max-width:559px)" srcset="../bilder/${b.id}-hoch-620${nach}.webp 620w,../bilder/${b.id}-hoch-930${nach}.webp 930w" sizes="max(103vw,64vh)"><source type="image/avif" srcset="../bilder/${b.id}-breit-1680${nach}.avif"><img src="../bilder/${b.id}-breit-1680${nach}.webp" alt=""></picture>`;
+async function nebel(w, f) { const e = id('nebel'); if (still.matches) return f(); await w(e.animate([{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-in', fill: 'forwards' }).finished); f(); await w(60); e.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 800, easing: 'cubic-bezier(.2,.5,.3,1)' }); e.getAnimations()[0]?.cancel(); }
+const SENDEN = () => EIN.sender ? 'Platz sichern' : 'Anmeldung öffnet bald';
+const ziel = los(async neuDa => {
+const w = neu(), s = stufe(5) || 1, b = BERGE[s - 1]; if (neuDa) weiter('ziel');
+const bauen = () => {
+grund(); welt.hidden = true; stand.hidden = true; id('schatten').hidden = true; ton.spiel('gipfel', { laut: .8 }); hinten.innerHTML = `<div class="berg" aria-hidden="true"><div>${bergBild(b, '')}</div><p class="zahl">${punkt(b.hoehe)}<small>m</small></p><div class="vorn">${bergBild(b, '-vorn')}</div></div>`;
+zeige(`<section class="tafel ziel"><p class="du" aria-hidden="true">Kein Sprachtest: Du stehst auf</p><p class="gipfel" aria-hidden="true">${b.berg}</p><div class="inhalt"><h2 class="gross" tabindex="-1"><span class="nurton">Nur zum Spass, kein Sprachtest: Du stehst auf ${punkt(b.hoehe)} Metern, ${b.berg}. </span>${s === 6 ? 'Du bist oben. Wir schreiben dir, sobald die App da ist.' : 'Willst du ganz nach oben? Wir schreiben dir, sobald die App da ist.'}</h2>
+<form novalidate><label class="nurton" for="mail">Deine E-Mail</label><input class="feld" id="mail" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="deine@mail.ch" enterkeyhint="send" aria-describedby="meldung klein"><div class="falle" aria-hidden="true"><label>Webseite<input type="text" name="webseite" tabindex="-1" autocomplete="off"></label></div><button class="knopf"${EIN.sender ? '' : ' aria-disabled="true"'}>${SENDEN()}</button><p class="meldung" id="meldung" role="alert"></p></form>
+<p class="klein" id="klein">Nur zwei Mails, abmelden jederzeit. <a href="../datenschutz.html">Datenschutz</a></p>
+<button type="button" class="knopf zweiter weg-beim-tippen" id="teilen">Freunde herausfordern</button><a class="leise weg-beim-tippen" href="../">Ohne E-Mail weiter</a></div></section>`);
+$('form').onsubmit = absenden; id('teilen').onclick = teilen; tastatur(id('mail')); fokus('.ziel h2');
+};
+await nebel(w, bauen);
+});
+const teilen = async e => { const t = `Ich bin auf ${punkt(hoehe(stufe(5) || 1))} m. Und du?`, url = EIN.adresse + '/test/', k = e.currentTarget; try { if (navigator.share) return await navigator.share({ text: t, url }); await navigator.clipboard.writeText(`${t} ${url}`); k.textContent = 'Link kopiert'; } catch (f) { if (f.name !== 'AbortError') { k.textContent = url.replace('https://', ''); k.style.userSelect = 'all'; } } };
+function tastatur(feld) {
+const v = window.visualViewport, setze = () => { if (!document.body.classList.contains('tippt') || !v) return; spiel.style.height = v.height + 'px'; spiel.style.top = v.offsetTop + 'px'; };
+feld.onfocus = () => { if (!matchMedia('(pointer:coarse)').matches) return; document.body.classList.add('tippt'); setze(); v?.addEventListener('resize', setze); v?.addEventListener('scroll', setze); };
+feld.onblur = () => setTimeout(() => { if (document.activeElement === feld) return; document.body.classList.remove('tippt'); spiel.style.height = spiel.style.top = ''; v?.removeEventListener('resize', setze); v?.removeEventListener('scroll', setze); }, 120);
+}
+const kampagne = (() => { const p = new URLSearchParams(location.search), n = k => (p.get(k) || '').slice(0, 100); return { utm_source: n('utm_source'), utm_campaign: n('utm_campaign'), utm_content: n('utm_content') }; })(); let mail = '', unterwegs = false, bot = false;
+async function senden(adresse) {
+if (bot) return;
+const { ziel, felder, fest, json, blind } = EIN.sender, werte = { mail: adresse, meter: String(hoehe(stufe(5) || 1)), quelle: Object.values(kampagne).filter(Boolean).join(' / '), ...kampagne }, paare = [...Object.entries(fest || {}), ...Object.entries(werte).filter(([k, v]) => felder[k] && v).map(([k, v]) => [felder[k], v])], halt = new AbortController(), u = setTimeout(() => halt.abort(), 12000);
+try { const r = await fetch(ziel, { method: 'POST', mode: blind ? 'no-cors' : 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: halt.signal, headers: { 'Content-Type': json ? 'application/json' : 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: json ? JSON.stringify(Object.fromEntries(paare)) : new URLSearchParams(paare).toString() }); if (!blind && (!r.ok || (await r.json().catch(() => null))?.success === false)) throw Error('Antwort ' + r.status); } finally { clearTimeout(u); }
+}
+const absenden = async e => {
+e.preventDefault(); const f = e.target, feld = id('mail'), m = id('meldung'), k = $('.knopf', f), sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); }; if (!EIN.sender || unterwegs) return;
+const a = feld.value.trim(); if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch etwas in der Adresse.' : 'Trag hier deine E-Mail ein.', true); feld.focus(); return; }
+sag(''); if (f.webseite.value) { mail = a; bot = true; weiter('post'); return post(); }
+if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
+unterwegs = true; k.disabled = true; k.textContent = 'Moment'; try { await senden(a); mail = a; messung.lead(); feld.blur(); weiter('post'); post(); } catch { sag('Das hat nicht geklappt. Prüf dein Netz und versuch es nochmals.'); } finally { unterwegs = false; k.disabled = false; k.textContent = SENDEN(); }
+};
+const POST = [['Gmail', 'https://mail.google.com/', /@(gmail|googlemail)\./i], ['Outlook', 'https://outlook.live.com/mail/', /@(outlook|hotmail|live|msn)\./i], ['iCloud', 'https://www.icloud.com/mail', /@(icloud|me|mac)\.com$/i], ['GMX', 'https://www.gmx.ch/', /@gmx\./i], ['Bluewin', 'https://webmail.bluewin.ch/', /@bluewin\.ch$/i]];
+const post = los(async () => {
+const w = neu(); await nebel(w, () => {
+grund(); welt.hidden = true; stand.hidden = true; id('schatten').hidden = true; const liste = [...POST].sort((a, b) => b[2].test(mail) - a[2].test(mail));
+hinten.innerHTML = '<div class="fast" aria-hidden="true"><picture><source type="image/avif" srcset="bilder/fast-720.avif 720w,bilder/fast-1080.avif 1080w" sizes="max(100vw,48vh)"><img src="bilder/fast-1080.webp" alt=""></picture></div>';
+zeige(`<section class="tafel post"><div class="inhalt"><h2 class="gross" tabindex="-1">Fast oben.</h2><p class="satz">Klick den Link in deiner Mail.</p><nav class="anbieter" aria-label="Postfach öffnen">${liste.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}<span class="nurton"> öffnen</span></a>`).join('')}</nav><p class="klein" role="status">Nichts da? Schau im Spam nach oder <button type="button" id="nochmal">schick sie nochmals</button>.</p></div></section>`); fokus('.post h2');
+id('nochmal').onclick = async e => { const p = e.target.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail); p.textContent = 'Nochmals geschickt. Schau auch im Spam nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } };
+});
+});
+const messung = {
+ja: false, rein() { if (this.ja || !EIN.pixel) return; this.ja = true; const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); }; window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); f('set', 'autoConfig', false, EIN.pixel); f('init', EIN.pixel); this.melde('PageView'); if (this.begonnen) this.start(); },
+melde(was) { if (this.ja) window.fbq('track', was, {}, { eventID: window.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2) }); },
+start() { if (this.ja && this.begonnen !== 2) { this.begonnen = 2; this.melde('ViewContent'); } else this.begonnen ||= 1; },
+lead() { let da = this.gezaehlt; try { da ||= sessionStorage.getItem('lead'); sessionStorage.setItem('lead', '1'); } catch {} this.gezaehlt = true; if (!da) this.melde('Lead'); },
+};
+{ const m = $('.messen'), merk = v => { try { sessionStorage.setItem('messen', v); } catch {} }; let v = null; try { v = sessionStorage.getItem('messen'); } catch {} if (m) { if (v) m.remove(); if (v === 'ja') messung.rein(); m.onclick = e => { const b = e.target.closest('button'); if (!b) return; merk(b.value); if (b.value === 'ja') messung.rein(); m.remove(); kamera('start', 400); }; } }
+id('los').onclick = () => { ton.wecken(); messung.start(); weiter('frage', 0); vorrat(); frage(0, true); };
+id('tonknopf').onclick = e => { ton.an = !ton.an; e.currentTarget.setAttribute('aria-pressed', ton.an); if (!ton.an) ton.ruhe(); else ton.wecken(); };
+addEventListener('popstate', e => { const z = e.state || { k: 'start' }; if (z.k === 'frage' && antworten.length >= z.n) frage(z.n); else if (z.k === 'ziel' && antworten.length === 5) ziel(false); else if (z.k === 'post' && mail) post(); else startseite(); });
+addEventListener('keydown', e => { const k = document.querySelectorAll('.antworten:not(.warte):not(.fertig) button')[+e.key - 1]; if (k && !e.metaKey && !e.ctrlKey && !e.altKey) k.click(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) ton.ruhe(); else if (ton.ctx) ton.wecken(); });
+history.replaceState({ k: 'start' }, ''); kamera('start', 0); document.fonts?.ready.then(() => blick === 'start' && kamera('start', 0));
+const foto = u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; }); let geladen = false;
+async function vorrat() { if (geladen) return; geladen = true; for (const n of quer.matches ? ['finale'] : ['nei', 'maul', 'sturz', 'finale', 'guet']) await S[n].holen().catch(() => {}); S.guet.leeren(); }
+const wortFotos = q => Promise.all(WORTE[q.wort].teile.map((_, i) => foto(`bilder/${q.wort}-${i}.${art}`))); let bereit;
+async function anfang() { const f = id('fels'); if (!f.complete) await new Promise(r => { f.onload = f.onerror = r; }); if (/\.webp/.test(f.currentSrc)) art = 'webp'; await (bereit = Promise.all([ton.holen().catch(() => {}), wortFotos(FRAGEN[0]), S.kopf.holen().catch(() => {})])); mannBilder(); for (const q of FRAGEN.slice(1)) await wortFotos(q); await schlaf(1200); vorrat(); }
+if (document.readyState === 'complete') anfang(); else addEventListener('load', anfang);
+window.kuhtest = { S, ton, get stufe() { return stufe(5); }, ziel(a) { antworten = a; ziel(true); } };
+})();
