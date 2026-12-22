@@ -87,11 +87,13 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 .zeile{display:block;position:relative}.zeile i{position:absolute;left:50%;top:14px;width:3px;height:32px;margin-left:-1px;border-radius:2px;background:var(--abend);opacity:0;pointer-events:none}#wort:placeholder-shown:not(:focus)~i{opacity:1;animation:blink 1.15s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .tor.ja #wort{color:var(--abend);border-color:transparent}
 .silben{display:flex;gap:8px;margin-top:14px}.silben button{flex:1 1 auto;min-height:58px;padding:0 4px;border-radius:16px;background:#fff;color:#1d1014;font-size:20px;font-weight:760;letter-spacing:-.035em;transition:opacity .2s,transform .2s var(--ruhig)}.silben button:active{transform:scale(.95)}.silben button:disabled{opacity:.28;cursor:default}
-.tipp{margin-top:14px;text-align:center;font-size:15.5px;color:#ffffffe0;min-height:1.35em}
+.tipp{margin-top:14px;text-align:center;font-size:15.5px;color:#ffffffe0;min-height:1.35em}.tipp a{position:relative;color:#fff;font-weight:680;text-underline-offset:4px;text-decoration-thickness:1.5px}.tipp a::after{content:"";position:absolute;inset:-14px -12px}
 @media (min-aspect-ratio:4/5){.torgrund{background:radial-gradient(70cqw 62cqh at 8% 104%,#0c080ce6,#0c080c8c 48%,#0c080c00),linear-gradient(#0c080c00 74%,#0c080c99)}.anrede{left:var(--rand);right:auto;top:19cqh;text-align:left}.frage{font-size:min(10cqw,20cqh)}.bitte{margin:1.6cqh 0 0 .25em;font-size:clamp(19px,1.75cqw,28px)}.eingabe{left:var(--rand);right:auto;bottom:calc(var(--unten) + 4cqh);width:min(38cqw,540px);margin:0}.zeile i{left:1px;top:14px;height:46px}#wort{text-align:left;height:72px;font-size:clamp(34px,3.5cqw,54px)}.silben{margin-top:20px}.silben button{min-height:68px;font-size:clamp(19px,1.7cqw,26px)}.silben button:hover:not(:disabled){transform:translateY(-3px)}.tipp{text-align:left;font-size:17px;margin-top:18px}}
 @media (min-aspect-ratio:4/5) and (max-height:520px){.leinwand{top:calc((100cqh - var(--bh))*.4)}.anrede{top:62px}.frage{font-size:min(9cqw,17cqh)}.bitte{margin-top:4px;font-size:16px}.eingabe{bottom:36px;width:min(46cqw,400px)}#wort{height:46px;font-size:28px}.zeile i{top:9px;height:28px}.silben{margin-top:10px}.silben button{min-height:46px;font-size:17px;border-radius:13px}.tipp{margin-top:8px;font-size:14px}}
-.wiehoch{position:absolute;inset:15cqh var(--rand) calc(var(--unten) + 34px);display:flex;flex-direction:column;justify-content:space-between}.wiehoch h2{font-size:min(17cqw,12.5cqh);text-shadow:0 0 50px #2a154099}.lauf{font-size:19px;font-weight:560;line-height:1.3;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 0 20px #3a1848a6}
+.wiehoch{position:absolute;inset:15cqh var(--rand) calc(var(--unten) + 34px);display:flex;flex-direction:column;justify-content:space-between}.wiehoch h2{font-size:min(17cqw,12.5cqh);text-shadow:0 0 50px #2a154099}.lauf{font-size:19px;font-weight:560;line-height:1.3;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 0 20px #3a1848a6}.wiehoch .knopf{margin-top:16px}
 @media (min-aspect-ratio:4/5){.wiehoch{top:19cqh}.wiehoch h2{font-size:min(10.6cqw,19cqh);max-width:8.2em}.lauf{font-size:clamp(20px,1.75cqw,27px)}}
+@media (max-aspect-ratio:4/5) and (max-width:560px){.wiehoch .knopf{width:100%}}
+@media (max-height:520px){.wiehoch{top:62px}.wiehoch .knopf{min-height:48px;margin-top:10px;font-size:17px}}
 .appteil{background:#5d4f6f url(bilder/himmel-breit-800.webp) 50% 50%/cover}
 .appteil .innen{position:absolute;inset:calc(env(safe-area-inset-top) + 88px) var(--rand) calc(var(--unten) + 24px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px}
 .appsatz{align-self:stretch;font-size:10.6cqw;text-shadow:0 0 34px #4a3c5c66}.appsatz .gross{line-height:.98}.appsatz span{display:block;text-wrap:balance}.appsatz.eins{font-size:13.4cqw}.appklein{margin-top:12px;font-size:min(17px,4.35cqw);font-weight:580;letter-spacing:-.025em;line-height:1.32;text-wrap:balance}
@@ -153,7 +155,7 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 <button type="button" data-silbe="chäsch">CHÄSCH</button><button type="button" data-silbe="chu">CHU</button><button type="button" data-silbe="tli">TLI</button><button type="button" data-silbe="chi">CHI</button>
 </div>
 <a class="knopf hinauf" id="hinauf" href="#app" hidden>Weiter hinauf</a>
-<p class="tipp" id="tipp">Kein Passwort? Scroll einfach weiter.</p>
+<p class="tipp" id="tipp">Kein Passwort? <a href="test/?utm_source=startseite">Mach den Kuh-Test.</a></p>
 </div>
 </form>
 </section>
@@ -166,7 +168,7 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 
 <section class="teil" id="wiehoch" style="background:linear-gradient(#6d5283,#866a92,#9c7897,#a66a71,#2a2444)">
 <div class="bild" aria-hidden="true"><picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="bilder/abend-hoch-570.avif 570w, bilder/abend-hoch-851.avif 851w" sizes="max(108vw,68vh)"><source type="image/webp" media="(max-aspect-ratio:4/5)" srcset="bilder/abend-hoch-570.webp 570w, bilder/abend-hoch-851.webp 851w" sizes="max(108vw,68vh)"><source type="image/avif" srcset="bilder/abend-breit-1080.avif 1080w, bilder/abend-breit-1600.avif 1600w, bilder/abend-breit-2195.avif 2195w" sizes="max(108vw,175vh)"><source type="image/webp" srcset="bilder/abend-breit-1080.webp 1080w, bilder/abend-breit-1600.webp 1600w, bilder/abend-breit-2195.webp 2195w" sizes="max(108vw,175vh)"><img src="bilder/abend-breit-1600.webp" alt="" width="1600" height="1000" decoding="async" loading="lazy"></picture></div>
-<div class="wiehoch auf"><h2 class="gross">Wie hoch kommst du?</h2><p class="lauf">Sechs Stufen, sechs Berge.</p></div>
+<div class="wiehoch auf"><h2 class="gross">Wie hoch kommst du?</h2><div><p class="lauf">Sechs Stufen, sechs Berge.</p><a class="knopf" href="test/?utm_source=startseite">Mach den Kuh-Test</a></div></div>
 </section>
 
 <section class="teil gipfel" id="aufstieg" aria-label="A1, Uetliberg" style="background:linear-gradient(#526d87,#718fa3,#3b6e83,#39634b,#1e3c2a);--rueck:0.022;--zf:1.42;--zb:1.12;--mx:-.34em">
@@ -239,6 +241,6 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 <nav aria-label="Rechtliches"><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="support.html">Hilfe</a><a href="support.html#impressum">Impressum</a><a href="support.html#bilder">Bildnachweise</a><a href="https://www.instagram.com/swisstalk_switzerland/" rel="noopener">Instagram</a></nav>
 </footer>
 <div class="saum o" aria-hidden="true"></div><div class="saum u" aria-hidden="true"></div>
-<script src="seite.js?f76bd213" defer></script>
+<script src="seite.js?1ff57227" defer></script>
 </body>
 </html>

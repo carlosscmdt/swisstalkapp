@@ -42,7 +42,7 @@ const e = document.createElement('div'); e.className = 'leiste'; streifen = docu
 }
 if (iphone || matchMedia('(pointer:coarse)').matches) addEventListener('scroll', () => raender(), { passive: true });
 addEventListener('resize', messen); addEventListener('load', messen); messen();
-const frage = $('#frage'), wort = $('#wort'), silben = $$('#silben button'), tipp = $('#tipp'), kuhbild = $('.kuhbild'), filme = Object.fromEntries($$('.kuhbild video').map(v => [v.dataset.film, v])), WEITER = tipp.textContent;
+const frage = $('#frage'), wort = $('#wort'), silben = $$('#silben button'), tipp = $('#tipp'), kuhbild = $('.kuhbild'), filme = Object.fromEntries($$('.kuhbild video').map(v => [v.dataset.film, v])), WEITER = tipp.innerHTML;
 const klar = t => t.toLowerCase().normalize('NFC').replace(/ae/g, 'ä').replace(/[^a-zäöü]/g, ''), RICHTIG = ['chuchichäschtli', 'chuchichaschtli', 'chuchichästli', 'chuchichastli', 'chuchichäschtly', 'chuchichäschli'];
 let falsch = 0, offen = true, uhr;
 function bergsteiger(leinwand) {
@@ -79,7 +79,7 @@ offen = false; clearTimeout(uhr); frage.textContent = 'Guet.'; wort.value = 'Chu
 $('#silben').hidden = true; hinauf.hidden = false; hinauf.focus({ preventScroll: true });
 }
 const hinauf = $('#hinauf'); hinauf.addEventListener('click', e => { e.preventDefault(); teile[1].scrollIntoView({ behavior: ruhe.matches ? 'auto' : 'smooth' }); });
-new IntersectionObserver(l => { if (l[0].isIntersecting || hinauf.hidden) return; frage.textContent = 'Passwort?'; tor.classList.remove('ja'); hinauf.hidden = true; $('#silben').hidden = false; leeren(); tipp.textContent = WEITER; falsch = 0; offen = true; film('wartet'); }, { rootMargin: '-60px 0px 0px 0px' }).observe(teile[0]);
+new IntersectionObserver(l => { if (l[0].isIntersecting || hinauf.hidden) return; frage.textContent = 'Passwort?'; tor.classList.remove('ja'); hinauf.hidden = true; $('#silben').hidden = false; leeren(); tipp.innerHTML = WEITER; falsch = 0; offen = true; film('wartet'); }, { rootMargin: '-60px 0px 0px 0px' }).observe(teile[0]);
 silben.forEach(b => b.addEventListener('click', () => { if (!offen) return; wort.value += b.dataset.silbe; b.disabled = true; const t = klar(wort.value); if (t === RICHTIG[0]) guet(); else if (!RICHTIG[0].startsWith(t)) nei(); }));
 wort.addEventListener('input', () => { if (offen && RICHTIG.slice(0, 2).includes(klar(wort.value))) guet(); });
 tor.addEventListener('submit', e => { e.preventDefault(); if (!offen || !wort.value.trim()) return; RICHTIG.includes(klar(wort.value)) ? guet() : nei(); });
