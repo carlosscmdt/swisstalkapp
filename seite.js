@@ -4,6 +4,9 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const klemm = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, teil = (x, a, b) => klemm((x - a) / (b - a)), mix = (a, b, x) => a + (b - a) * x;
 const st = (x, a, b) => { x = teil(x, a, b); return x * x * (3 - 2 * x); }, huegel = (x, a, b, c, d) => st(x, a, b) * (1 - st(x, c, d));
 const ruhe = matchMedia('(prefers-reduced-motion:reduce)');
+const nochmal = i => { const n = i.versuch = (i.versuch || 0) + 1; if (n < 3) setTimeout(() => { i.src = i.src; }, 900 * n); };
+addEventListener('error', e => { if (e.target.tagName === 'IMG') nochmal(e.target); }, true);
+for (const i of document.images) if (i.complete && i.currentSrc && !i.naturalWidth) nochmal(i);
 const buehne = $('.buehne'), reise = $('.reise'), abend = $('#abend'), kuhwelt = $('.kuhwelt'), berge = $('#berge'), zahl = $('#zahl'), ziffern = $('#zahl span'), meter = $('#zahl small'), grund = $('#grund'), torgrund = $('#torgrund'), dunst = $('.dunst'), nebel = $$('.buehne>.nebel'), innen = $('#berge>.nebel'), tor = $('#tor'), wiehoch = $('#wiehoch'), hinten = $$('.berg.hinten'), vorn = $$('.berg.vorn'), saetze = $$('.satz'), geraet = $('#geraet'), eins = $('.schirm>picture'), zwei = $('#zwei'), kopfknopf = $('.kopf .knopf'), marke = $('.kopf .marke'), appsatz = $$('.appsatz'), staedte = $('#staedte'), stadt = $$('.stadt'), worte = $('#worte'), paare = $$('.wechsel').map(e => [...e.children]), schluss = $('#schluss');
 const RUECK = [[.022, .012, .040, .058, .036, .004], [0, 0, 0, 0, 0, 0]];
 const N = HOEHEN.length, L = Z.stehen + Z.steigen, anfang = i => Z.erster + i * L;
