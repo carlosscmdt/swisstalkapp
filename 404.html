@@ -36,11 +36,10 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 #kuh{--unten:calc(100lvh - 100svh + max(46px,env(safe-area-inset-bottom)))}
 .teil+.teil{margin-top:-28px;border-radius:28px 28px 0 0}
 .buehne{position:relative;height:100vh;height:100lvh;overflow:hidden;container-type:size;background:var(--tief)}   
-.bild,.bild img{position:absolute;inset:0;width:100%;height:100%}.bild{inset:-4.5% 0;height:109%}.bild img{object-fit:cover;object-position:50% 40%}
+.bild,.bild img{position:absolute;inset:0;width:100%;height:100%}.bild img{object-fit:cover;object-position:50% 40%}
 .grund{position:absolute;inset:0;background:linear-gradient(#0c080c00 46%,#0c080c73 65%,#0c080cd9 84%,#0c080cf5);pointer-events:none}
 .kopfgrund{position:absolute;inset:0 0 auto;height:20cqh;background:linear-gradient(#170b1ca6,#170b1c73 38%,#170b1c00);pointer-events:none}
-.js .auf{transition:opacity .4s ease-out,transform .4s ease-out}.js .auf:not(.da){opacity:0;transform:translateY(16px)}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.teil{view-timeline:--teil}.bild,.berg{animation:langsam linear both;animation-timeline:--teil}@keyframes langsam{from{transform:translate3d(0,-4vh,0) scale(var(--gr,1))}to{transform:translate3d(0,4vh,0) scale(var(--gr,1))}}}}
+.js .auf{transition:opacity .4s ease-out}.js .auf:not(.da){opacity:0}
 .kuhwelt{position:absolute;inset:0}
 .leinwand{--r:.48276;--bw:max(100cqw,100cqh*var(--r));--bh:calc(var(--bw)/var(--r));position:absolute;width:var(--bw);height:var(--bh);left:calc((100cqw - var(--bw))/2);top:calc((100cqh - var(--bh))*.32)}
 .darueber,.darueber img{position:absolute;left:0;width:100%}.darueber{bottom:calc(100% - 1px);height:100%}.darueber img{height:100%}
@@ -55,7 +54,7 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 .berg{position:absolute;left:calc((100cqw - var(--bw))/2);top:calc((100cqh - var(--bh))*.4);width:var(--bw);height:var(--bh);transform:scale(var(--gr))}.berg.vorn{height:calc(var(--bh)*var(--st));transform-origin:50% calc(var(--bh)/2)}
 .berg img{width:100%;height:100%}
 .zahl{position:absolute;left:0;right:0;top:calc(45.3cqh - .72em - var(--rueck,0)*100cqh);height:.72em;line-height:.72;font-size:calc(31.5cqw*var(--zf,1));font-weight:760;letter-spacing:-.058em;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
-.zahl small{display:inline-block;font-size:.26em;font-weight:680;letter-spacing:-.04em;margin-left:.16em;position:relative;top:-1.86em;transform:translateX(var(--mx,0))}.zahl small{transition:transform .3s}.zaehlt small{transform:none}
+.zahl small{display:inline-block;font-size:.26em;font-weight:680;letter-spacing:-.04em;margin-left:.16em;position:relative;top:-1.86em;transform:translateX(var(--mx,0))}
 @media (min-aspect-ratio:4/5){.gipfel{--r:1.6;--st:.6}.berg{top:calc((100cqh - var(--bh))*.42)}.zahl{font-size:calc(min(26.5cqw,47cqh)*var(--zb,1));top:calc(52.8cqh - .72em)}}
 .satz{position:absolute;left:var(--rand);right:var(--rand);bottom:calc(var(--unten) + 34px)}
 .stufe{font-size:16px;font-weight:620;letter-spacing:-.02em;color:#fffffff0}
@@ -85,6 +84,11 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 .schirm{position:relative;width:var(--g);height:calc(var(--g)*2.1741);border-radius:calc(var(--g)*.150);overflow:hidden;background:#201b2a}.schirm img{width:100%;height:100%}
 @media (min-aspect-ratio:4/5){.appteil .innen{inset:0 var(--rand);flex-direction:row;justify-content:space-between}.appteil.links .innen{flex-direction:row-reverse}.geraet{--g:37cqh;margin:0 9cqw 0 0}.links .geraet{margin:0 0 0 9cqw}.appsatz{align-self:center;width:48cqw;font-size:min(7.2cqw,14.5cqh)}.appsatz.eins{font-size:min(8.2cqw,17cqh)}.appklein{margin-top:20px;font-size:clamp(20px,1.75cqw,27px)}}
 @media (max-height:520px) and (min-aspect-ratio:4/5){.appteil .innen,.appteil.links .innen{flex-direction:row-reverse}.appteil .geraet{margin:0 9cqw 0 0}}
+.schirm img{object-fit:cover;object-position:50% 0}.schirm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s}.da iframe{opacity:1;visibility:visible}.laeuft iframe{pointer-events:auto}
+.los{display:none;position:absolute;inset:0;width:100%;padding:0 20px 22px;border:0;background:linear-gradient(#0c101a00 42%,#0c101ad9 78%,#0c101af2);cursor:pointer;-webkit-tap-highlight-color:transparent}.los .knopf{position:absolute;left:20px;right:20px;bottom:22px;min-height:58px}.dreh,.appsatz .amhandy{display:none}.appsatz .amcomputer{display:inline}.hinauf{width:100%;margin-top:14px;background:#fff;color:#111}
+@media (max-aspect-ratio:4/5){#probe{height:auto;container-type:inline-size;padding-bottom:calc(var(--unten) + 46px)}#probe .innen{position:static;padding:calc(env(safe-area-inset-top) + 88px) 16px 0;gap:26px}#probe .appsatz{font-size:17cqw;padding:0 4px}#probe .appklein{margin-top:.95em;font-size:clamp(17px,2.7cqw,23px)}
+.probe{--g:min(100cqw - 32px,460px);padding:0;border-radius:30px;background:#10141e;box-shadow:0 26px 60px #1a0f2273}.probe .schirm{height:min(100svh - 110px,var(--g)*1.72);border-radius:30px}.js .probe:not(.laeuft) .los{display:block}.appsatz .amcomputer{display:none}.appsatz .amhandy{display:inline}}
+@media (max-height:520px) and (min-aspect-ratio:4/5){.mitjs{display:none}.dreh{display:block}}
 .staedte{position:absolute;inset:0;display:grid;grid:1fr 1fr/1fr}
 .stadt{position:relative;overflow:hidden;overflow:clip}.stadt picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stadt:first-child img{object-position:0 62%}.stadt:last-child img{object-position:50% 46%}
 .stadt:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c080c14,#0c080c6b 48%,#0c080cd9)}
