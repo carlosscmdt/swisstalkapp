@@ -1824,7 +1824,7 @@ html:not(.drin) #showcase{top:calc(52px + env(safe-area-inset-top));bottom:0}
 .webMelden .meldung:empty{display:none}
 .webMelden .klein{margin:10px 0 4px;font-size:14px;line-height:1.4;text-wrap:balance}
 .webMelden .klein :is(a,button){text-decoration:underline;text-underline-offset:3px}
-.webMelden .fast{margin:2px 0 14px;font-size:23px;font-weight:680;letter-spacing:-.9px;line-height:1.15;text-wrap:balance}
-.webMelden .fast:focus{outline:0}
-.webMelden a.main{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:18px;font-size:18px;font-weight:650;text-decoration:none}
+.webMelden .meldung button{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.webMelden .dabei{margin:2px 0 6px;font-size:27px;font-weight:700;letter-spacing:-1.1px;line-height:1.1}
+.webMelden .dabei:focus{outline:0}
 noscript{position:absolute;inset:40% 10% auto;text-align:center;color:#fff;font-size:20px}

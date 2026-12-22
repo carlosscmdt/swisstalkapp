@@ -6479,12 +6479,10 @@ let webEtappe=false,webGefragt=false;
 function webMelden(text,weg){
 const feld=document.querySelector('#melden')?.innerHTML;webGefragt=true;
 sheet('Bald im App Store',`<p>${text}</p>`+(feld?`<div class="webMelden">${feld}</div>${btn('dismiss',weg,'ghost')}`:primary('dismiss',weg)));
-const box=$('#overlay .webMelden'),werte=()=>({quelle:'website-app'});if(!box)return;
-anmelden.binde(box.querySelector('form'),werte,()=>{
+const box=$('#overlay .webMelden');if(!box)return;
+anmelden.binde(box.querySelector('form'),()=>({quelle:'website-app'}),()=>{
 mem.webDabei=true;persist();box.nextElementSibling.textContent='Weiterspielen';box.previousElementSibling.remove();
-const post=anmelden.postfaecher()[0];
-box.innerHTML=`<p class="fast" tabindex="-1">Fast oben. Klick den Link in deiner Mail.</p>${post.passt?`<a class="main" href="${post.url}" target="_blank" rel="noopener noreferrer">${post.name} öffnen</a>`:''}<p class="klein" role="status">Nichts da? Schau im Spam nach oder <button type="button">schick sie nochmals</button>.</p>`;
-anmelden.nochmal(box.querySelector('button'),werte);box.firstChild.focus({preventScroll:true})
+box.innerHTML='<p class="dabei" lang="gsw" tabindex="-1">Du bisch dine.</p><p role="status">Wir schreiben dir, sobald die App da ist.</p>';box.firstChild.focus({preventScroll:true})
 })
 }
 function queueMoment(m){if(m?.type==='stage')webEtappe=true;queueMoment_app(m)}

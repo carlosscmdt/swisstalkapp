@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const EIN = {"pixel":"1950236349683582","adresse":"https://swisstalkapp.ch","stand":"ca3749c4","vorschau":"16faf650"}, WORTE = {"saeckli":{"form":2.8561,"teile":[[-3.01,-6.57,71.88,118.69],[59.68,8.08,43.32,102.53]]},"kanton":{"form":2.1469,"teile":[[-3.02,-4.77,20.18,42.18],[15.2,-4.77,43.2,42.18],[56.36,-4.96,46.67,42.37],[0.62,39.5,56.18,69.66],[59.2,39.5,40.27,69.27]]},"chuchi":{"form":1.7712,"teile":[[9.56,-4.08,48.41,58.62],[48.85,-3.76,41.42,58.31],[-3.01,47.96,90.27,59.56],[79.47,54.86,23.54,51.88]]}}, TON = {"teile":[["gruezi",6896],["saeckli",5642],["kanton",19435],["leid",17763],["chuchi",14001],["nei",7105],["guet",7314],["isch",31137],["schrei",18808],["wort",5224],["griff",3134],["glocke",19435],["puff",5015],["wusch",3552],["hoch",17136],["gipfel",47438],["finale",24450]],"mund":{"gruezi":[5,5,5,1,2,3,2,2,0,0],"saeckli":[1,4,5,0,4,5,3,0,0],"kanton":[5,4,5,5,4,1,2,4,3,3,3,0,5,4,3,0,3,3,4,4,3,5,4,2,4,5,3,0,0],"leid":[4,5,4,4,2,2,2,1,0,0,0,1,5,3,5,4,5,4,4,5,4,2,0,1,1,0,0],"chuchi":[1,2,3,5,5,4,3,4,4,4,4,4,5,5,2,3,3,2,1,0,0],"nei":[3,4,5,5,5,4,3,2,0,0,0],"guet":[4,3,5,5,4,0,0,2,1,0,0],"isch":[0,3,4,3,2,1,0,0,0,0,2,2,3,5,4,5,5,2,5,5,5,5,5,3,0,0,0,2,3,5,4,3,3,3,3,3,3,3,5,5,2,2,2,1,0,0,0]},"stand":"92aab045"}, BERGE = [{"id":"uetliberg","berg":"Uetliberg","hoehe":871},{"id":"rigi","berg":"Rigi","hoehe":1797},{"id":"saentis","berg":"Säntis","hoehe":2502},{"id":"titlis","berg":"Titlis","hoehe":3238},{"id":"jungfrau","berg":"Jungfrau","hoehe":4158},{"id":"matterhorn","berg":"Matterhorn","hoehe":4478}];
+const EIN = {"pixel":"1950236349683582","adresse":"https://swisstalkapp.ch","stand":"767d4f31","vorschau":"16faf650","oben":"<picture class=\"ganz\"><source type=\"image/avif\" media=\"(max-aspect-ratio:4/5),(max-width:559px)\" srcset=\"bilder/oben-hoch-1080.avif 1080w, bilder/oben-hoch-1360.avif 1360w\" sizes=\"max(100vw,54vh)\"><source type=\"image/webp\" media=\"(max-aspect-ratio:4/5),(max-width:559px)\" srcset=\"bilder/oben-hoch-1080.webp 1080w, bilder/oben-hoch-1360.webp 1360w\" sizes=\"max(100vw,54vh)\"><source type=\"image/avif\" srcset=\"bilder/oben-breit-1920.avif 1920w, bilder/oben-breit-2752.avif 2752w\" sizes=\"max(100vw,160vh)\"><source type=\"image/webp\" srcset=\"bilder/oben-breit-1920.webp 1920w, bilder/oben-breit-2752.webp 2752w\" sizes=\"max(100vw,160vh)\"><img src=\"bilder/oben-hoch-1080.webp\" alt=\"\" fetchpriority=\"high\"></picture>"}, WORTE = {"saeckli":{"form":2.8561,"teile":[[-3.01,-6.57,71.88,118.69],[59.68,8.08,43.32,102.53]]},"kanton":{"form":2.1469,"teile":[[-3.02,-4.77,20.18,42.18],[15.2,-4.77,43.2,42.18],[56.36,-4.96,46.67,42.37],[0.62,39.5,56.18,69.66],[59.2,39.5,40.27,69.27]]},"chuchi":{"form":1.7712,"teile":[[9.56,-4.08,48.41,58.62],[48.85,-3.76,41.42,58.31],[-3.01,47.96,90.27,59.56],[79.47,54.86,23.54,51.88]]}}, TON = {"teile":[["gruezi",6896],["saeckli",5642],["kanton",19435],["leid",17763],["chuchi",14001],["nei",7105],["guet",7314],["isch",31137],["schrei",18808],["wort",5224],["griff",3134],["glocke",19435],["puff",5015],["wusch",3552],["hoch",17136],["gipfel",47438],["finale",24450]],"mund":{"gruezi":[5,5,5,1,2,3,2,2,0,0],"saeckli":[1,4,5,0,4,5,3,0,0],"kanton":[5,4,5,5,4,1,2,4,3,3,3,0,5,4,3,0,3,3,4,4,3,5,4,2,4,5,3,0,0],"leid":[4,5,4,4,2,2,2,1,0,0,0,1,5,3,5,4,5,4,4,5,4,2,0,1,1,0,0],"chuchi":[1,2,3,5,5,4,3,4,4,4,4,4,5,5,2,3,3,2,1,0,0],"nei":[3,4,5,5,5,4,3,2,0,0,0],"guet":[4,3,5,5,4,0,0,2,1,0,0],"isch":[0,3,4,3,2,1,0,0,0,0,2,2,3,5,4,5,5,2,5,5,5,5,5,3,0,0,0,2,3,5,4,3,3,3,3,3,3,3,5,5,2,2,2,1,0,0,0]},"stand":"92aab045"}, BERGE = [{"id":"uetliberg","berg":"Uetliberg","hoehe":871},{"id":"rigi","berg":"Rigi","hoehe":1797},{"id":"saentis","berg":"Säntis","hoehe":2502},{"id":"titlis","berg":"Titlis","hoehe":3238},{"id":"jungfrau","berg":"Jungfrau","hoehe":4158},{"id":"matterhorn","berg":"Matterhorn","hoehe":4478}];
 const $ = (s, w = document) => w.querySelector(s), id = n => document.getElementById(n), spiel = id('spiel'), tafel = id('tafel'), hinten = id('hinten'), welt = $('.welt'), lw = $('.leinwand'), mann = id('mann');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), quer = matchMedia('(min-aspect-ratio:4/5) and (min-width:560px)'), punkt = n => String(n).replace(/\B(?=(\d{3})+$)/g, '’'), ansage = t => { id('ansage').textContent = t; };
 const FRAGEN = [
@@ -164,9 +164,9 @@ const bauen = () => {
 grund(); welt.hidden = true; stand.hidden = true; id('schatten').hidden = true; ton.spiel('gipfel', { laut: .8 }); hinten.innerHTML = `<div class="berg" aria-hidden="true"><div>${bergBild(b, '')}</div><p class="zahl">${punkt(b.hoehe)}<small>m</small></p><div class="vorn">${bergBild(b, '-vorn')}</div></div>`;
 zeige(`<section class="tafel ziel"><p class="du" aria-hidden="true">Kein Sprachtest: Du stehst auf</p><p class="zahl breit" aria-hidden="true">${punkt(b.hoehe)}<small>m</small></p><p class="gipfel" aria-hidden="true">${b.berg}</p><div class="inhalt"><h2 class="gross" tabindex="-1"><span class="nurton">Nur zum Spass, kein Sprachtest: Du stehst auf ${punkt(b.hoehe)} Metern, ${b.berg}. </span>${s === 6 ? 'Du bist oben. Wir schreiben dir, sobald die App da ist.' : 'Willst du ganz nach oben? Wir schreiben dir, sobald die App da ist.'}</h2>
 <form novalidate><label class="nurton" for="mail">Deine E-Mail</label><input class="feld" id="mail" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="deine@mail.ch" enterkeyhint="send" aria-describedby="meldung klein"><div class="falle" aria-hidden="true"><label>Webseite<input type="text" name="webseite" tabindex="-1" autocomplete="off"></label></div><button class="knopf">Platz sichern</button><p class="meldung" id="meldung" role="alert"></p></form>
-<p class="klein" id="klein">Nur zwei Mails, abmelden jederzeit. <a href="../datenschutz.html">Datenschutz</a></p></div>${vorschau.html(b)}
+<p class="klein" id="klein">Kein Spam, abmelden jederzeit. <a href="../datenschutz.html">Datenschutz</a></p></div>${vorschau.html(b)}
 <div class="danach weg-beim-tippen">${anmelden.offen ? '<button type="button" class="knopf" id="hin">Platz sichern</button>' : ''}<button type="button" class="knopf zweiter" id="teilen">Freunde herausfordern</button><a class="leise" href="../">Ohne E-Mail weiter</a></div></section>`);
-document.documentElement.classList.add('lang'); vorschau.zeigen(); anmelden.binde($('form'), werte, bot => { bot || messung.lead(); weiter('post'); post(); }); id('teilen').onclick = teilen; if (id('hin')) id('hin').onclick = () => { scrollTo(0, 0); id('mail').focus(); }; tastatur(id('mail')); fokus('.ziel h2');
+document.documentElement.classList.add('lang'); vorschau.zeigen(); anmelden.binde($('form'), werte, bot => { bot || messung.lead(); weiter('dabei'); dabei(); }); id('teilen').onclick = teilen; id('mail').addEventListener('focus', () => { document.createElement('div').innerHTML = EIN.oben; }, { once: true }); if (id('hin')) id('hin').onclick = () => { scrollTo(0, 0); id('mail').focus(); }; tastatur(id('mail')); fokus('.ziel h2');
 };
 await nebel(w, bauen);
 });
@@ -177,38 +177,37 @@ feld.onfocus = () => { if (!matchMedia('(pointer:coarse)').matches) return; docu
 feld.onblur = () => setTimeout(() => { if (document.activeElement === feld) return; document.body.classList.remove('tippt'); if ($('.ziel')) document.documentElement.classList.add('lang'); spiel.style.height = spiel.style.top = ''; v?.removeEventListener('resize', setze); v?.removeEventListener('scroll', setze); }, 120);
 }
 const anmelden = (S => {
-let unterwegs = false, bot = false, mail = '';
-const POST = [['Gmail', 'https://mail.google.com/', /@(gmail|googlemail)\./i], ['Outlook', 'https://outlook.live.com/mail/', /@(outlook|hotmail|live|msn)\./i], ['iCloud', 'https://www.icloud.com/mail', /@(icloud|me|mac)\.com$/i], ['GMX', 'https://www.gmx.ch/', /@gmx\./i], ['Bluewin', 'https://webmail.bluewin.ch/', /@bluewin\.ch$/i]];
+let unterwegs = false, dabei = false;
+const ANBIETER = 'gmail.com googlemail.com hotmail.com hotmail.ch hotmail.de outlook.com outlook.de icloud.com gmx.ch gmx.de gmx.at gmx.net gmx.com bluewin.ch sunrise.ch hispeed.ch yahoo.com yahoo.de web.de proton.me protonmail.com'.split(' '), ECHT = ['mail.com', 'email.com', 'ymail.com'];
+const vertippt = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
+const gemeint = a => { const i = a.lastIndexOf('@') + 1, d = a.slice(i).toLowerCase(), g = !ANBIETER.includes(d) && !ECHT.includes(d) && ANBIETER.find(x => vertippt(d, x)); return g ? a.slice(0, i) + g : ''; };
 async function senden(adresse, mehr) {
-if (bot) return;
 const { ziel, felder, fest, json, blind } = S, werte = { mail: adresse, ...mehr }, paare = [...Object.entries(fest || {}), ...Object.entries(werte).filter(([k, v]) => felder[k] && v).map(([k, v]) => [felder[k], v])], halt = new AbortController(), u = setTimeout(() => halt.abort(), 12000);
 try { const r = await fetch(ziel, { method: 'POST', mode: blind ? 'no-cors' : 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: halt.signal, headers: { 'Content-Type': json ? 'application/json' : 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: json ? JSON.stringify(Object.fromEntries(paare)) : new URLSearchParams(paare).toString() }); if (!blind && (!r.ok || (await r.json().catch(() => null))?.success === false)) throw Error('Antwort ' + r.status); } finally { clearTimeout(u); }
 }
 return {
-offen: !!S, get mail() { return mail; },
+offen: !!S, get dabei() { return dabei; },
 binde(f, werte, danach) {
-const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), steht = k.textContent, sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };
+const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), steht = k.textContent; let gefragt = '';
+const sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };
 f.onsubmit = async e => {
 e.preventDefault(); if (!S || unterwegs) return;
 const a = feld.value.trim(); if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch etwas in der Adresse.' : 'Trag hier deine E-Mail ein.', true); feld.focus(); return; }
-sag(''); if (f.webseite.value) { mail = a; bot = true; return danach(true); }
+sag(''); if (f.webseite.value) { dabei = true; return danach(true); }
+const besser = gemeint(a); if (besser && gefragt !== a) { gefragt = a; const b = document.createElement('button'); b.type = 'button'; b.textContent = besser; b.onclick = () => { feld.value = besser; k.click(); }; sag('Meinst du ', true); m.append(b, '? Sonst nochmals senden.'); return; }
 if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
 let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
 try { await senden(a, werte()); gut = true; } catch { sag('Das hat nicht geklappt. Prüf dein Netz und versuch es nochmals.'); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; }
-if (gut) { mail = a; feld.blur(); danach(false); }
+if (gut) { dabei = true; feld.blur(); danach(false); }
 };
 },
-postfaecher: () => POST.map(([name, url, art]) => ({ name, url, passt: art.test(mail) })).sort((a, b) => b.passt - a.passt),
-nochmal(knopf, werte) { knopf.onclick = async () => { const p = knopf.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail, werte()); p.textContent = 'Nochmals geschickt. Schau auch bei Spam und Werbung nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } }; },
 };
 })({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","kanton":"{$kanton}","quelle":"{$quelle}"},"json":true,"blind":false});
 const kampagne = (() => { const p = new URLSearchParams(location.search), n = k => (p.get(k) || '').slice(0, 100); return { utm_source: n('utm_source'), utm_campaign: n('utm_campaign'), utm_content: n('utm_content') }; })(), werte = () => ({ meter: String(hoehe(stufe(FRAGEN.length) || 1)), kanton: FRAGEN[KANTON].wahl[antworten[KANTON]], quelle: Object.values(kampagne).filter(Boolean).join(' / '), ...kampagne });
-const post = los(async () => {
+const dabei = los(async () => {
 const w = neu(); await nebel(w, () => {
-grund(); welt.hidden = true; stand.hidden = true; id('schatten').hidden = true;
-hinten.innerHTML = '<div class="fast" aria-hidden="true"><picture><source type="image/avif" srcset="bilder/fast-720.avif 720w,bilder/fast-1080.avif 1080w" sizes="max(100vw,48vh)"><img src="bilder/fast-1080.webp" alt=""></picture></div>';
-zeige(`<section class="tafel post"><div class="inhalt"><h2 class="gross" tabindex="-1">Fast oben.</h2><p class="satz">Klick den Link in deiner Mail.</p><nav class="anbieter" aria-label="Postfach öffnen">${anmelden.postfaecher().map(p => `<a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name}<span class="nurton"> öffnen</span></a>`).join('')}</nav><p class="klein" role="status">Nichts da? Schau auch bei Spam und Werbung nach oder <button type="button" id="nochmal">schick sie nochmals</button>.</p></div></section>`); fokus('.post h2');
-anmelden.nochmal(id('nochmal'), werte);
+grund(); welt.hidden = true; stand.hidden = true; hinten.innerHTML = `<div class="welt" aria-hidden="true"><div class="atem">${EIN.oben}</div></div><div class="schatten"></div><div class="boden"></div>`;
+zeige(`<section class="tafel start dabei"><h1 class="gross" lang="gsw" tabindex="-1">Du bisch dine.</h1><div class="fuss"><p>Wir schreiben dir, sobald die App da ist. Die Gratis-Stufen kannst du jetzt schon hier&nbsp;spielen.</p><a class="knopf" href="../#app">Jetzt spielen</a><button type="button" class="knopf zweiter" id="teilen">Freunde herausfordern</button></div></section>`); id('teilen').onclick = teilen; fokus('.dabei h1');
 });
 });
 const messung = {
@@ -220,7 +219,7 @@ lead() { let da = this.gezaehlt; try { da ||= sessionStorage.getItem('lead'); se
 { const m = $('.messen'), merk = v => { try { sessionStorage.setItem('messen', v); } catch {} }; let v = null; try { v = sessionStorage.getItem('messen'); } catch {} if (m) { if (v) m.remove(); if (v === 'ja') messung.rein(); m.onclick = e => { const b = e.target.closest('button'); if (!b) return; merk(b.value); if (b.value === 'ja') messung.rein(); m.remove(); kamera('start', 400); }; } }
 id('los').onclick = () => { ton.wecken(); messung.start(); weiter('frage', 0); vorrat(); frage(0, true); };
 id('tonknopf').onclick = e => { ton.an = !ton.an; e.currentTarget.setAttribute('aria-pressed', ton.an); if (!ton.an) ton.ruhe(); else ton.wecken(); };
-addEventListener('popstate', e => { const z = e.state || { k: 'start' }; if (z.k === 'frage' && antworten.length >= z.n) frage(z.n); else if (z.k === 'ziel' && antworten.length === FRAGEN.length) ziel(false); else if (z.k === 'post' && anmelden.mail) post(); else startseite(); });
+addEventListener('popstate', e => { const z = e.state || { k: 'start' }; if (z.k === 'frage' && antworten.length >= z.n) frage(z.n); else if (z.k === 'ziel' && antworten.length === FRAGEN.length) ziel(false); else if (z.k === 'dabei' && anmelden.dabei) dabei(); else startseite(); });
 addEventListener('keydown', e => { const k = document.querySelectorAll('.antworten:not(.warte):not(.fertig) button')[+e.key - 1]; if (k && !e.metaKey && !e.ctrlKey && !e.altKey) k.click(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) ton.ruhe(); else if (ton.ctx) ton.wecken(); });
 history.scrollRestoration = 'manual'; history.replaceState({ k: 'start' }, ''); kamera('start', 0); document.fonts?.ready.then(() => blick === 'start' && kamera('start', 0));
