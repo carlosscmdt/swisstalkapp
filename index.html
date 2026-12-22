@@ -52,6 +52,7 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 .nebel.n2{background-image:url(bilder/nebel-2.webp);background-image:image-set(url(bilder/nebel-2.avif) type("image/avif"),url(bilder/nebel-2.webp) type("image/webp"))}
 .grund{position:absolute;inset:0;opacity:0;visibility:hidden;background:linear-gradient(#0c080c00 48%,#0c080c73 66%,#0c080cd9 84%,#0c080cf2);pointer-events:none}
 .kopfgrund{position:absolute;inset:0 0 auto;height:20cqh;background:linear-gradient(#170b1ca6,#170b1c73 38%,#170b1c00);pointer-events:none}
+.saum{display:none;position:absolute;left:0;right:0;pointer-events:none}.leisten .saum{display:block}.saum.o{top:0;height:56px}.saum.u{bottom:0;height:calc(84px + 100lvh - 100svh)}
 .torgrund{position:absolute;inset:0;background:linear-gradient(#0c080c00 66%,#0c080c8c 82%,#0c080ce0);pointer-events:none}
 .tor{position:absolute;inset:0;will-change:transform,opacity}
 .anrede{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 78px);text-align:center}.frage{font-size:min(19.4cqw,14cqh);text-shadow:0 0 40px #3a184866}.bitte{margin-top:10px;font-size:18px;font-weight:560;letter-spacing:-.025em;text-shadow:0 0 20px #3a1848a6}
@@ -98,7 +99,7 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 @media (min-aspect-ratio:4/5){.schluss .gross{top:19cqh;font-size:min(10.6cqw,19cqh);max-width:7em}.unten{right:auto;max-width:none;bottom:calc(var(--unten) + 4cqh);display:grid;grid-template-columns:auto auto;align-items:center;column-gap:26px}.unten p{grid-column:1/-1;font-size:clamp(20px,1.75cqw,27px)}.unten .preis{max-width:27em;font-size:clamp(16px,1.2cqw,20px);margin-top:9px}.unten .knopf{width:auto}.weiter{margin:16px 0 0}}
 @media (min-aspect-ratio:4/5) and (min-width:1000px) and (min-height:560px) and (hover:hover){.qr{display:block;position:absolute;right:var(--rand);bottom:calc(var(--unten) + 4cqh);width:clamp(132px,11cqw,190px);text-align:center;font-size:15px}.qr svg{width:100%;height:auto;border-radius:16px}.qr p{margin-top:10px}}
 @media (min-aspect-ratio:4/5) and (max-height:520px){.schluss .gross{top:62px;font-size:min(9cqw,16cqh)}.unten{bottom:16px}.unten p{font-size:18px}.unten .preis{font-size:14.5px;margin-top:4px;max-width:none}.unten .knopf{min-height:48px;margin-top:11px;font-size:17px}.weiter{margin-top:11px}}
-.fuss{padding:10px max(20px,min(5vw,88px)) calc(env(safe-area-inset-bottom) + 26px)}.fuss nav{display:flex;flex-wrap:wrap;gap:0 26px}.fuss a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--weich);text-decoration:none}.fuss a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.fuss{position:relative;background:var(--tief);padding:10px max(20px,min(5vw,88px)) calc(env(safe-area-inset-bottom) + 26px)}.fuss nav{display:flex;flex-wrap:wrap;gap:0 26px}.fuss a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--weich);text-decoration:none}.fuss a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}#wort:placeholder-shown:not(:focus)~i{opacity:1}}</style>
 <noscript><style>.reise,.buehne{height:auto;contain:none;container-type:inline-size;position:static;overflow:visible}
 .kuhwelt{position:relative;height:100vh;overflow:hidden}.berge,.saetze,.app,.worte,.schluss{position:static;display:block;opacity:1;visibility:visible}
@@ -151,7 +152,7 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 <div class="grund" id="grund" aria-hidden="true"></div><div class="torgrund" id="torgrund" aria-hidden="true"></div>
 <div class="dunst" aria-hidden="true"></div>
 <div class="nebel" aria-hidden="true"></div><div class="nebel n2" aria-hidden="true"></div><div class="nebel" aria-hidden="true"></div>
-<div class="kopfgrund" aria-hidden="true"></div>
+<div class="kopfgrund" aria-hidden="true"></div><div class="saum o" aria-hidden="true"></div><div class="saum u" aria-hidden="true"></div>
 
 <form class="tor" id="tor" novalidate>
 <div class="anrede"><p class="gross frage" id="frage" role="status">Passwort?</p><p class="bitte" id="bitte">Auf Schweizerdeutsch, bitte.</p></div>
@@ -179,7 +180,7 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 <section class="app" id="app" aria-label="Die App">
 <div class="appsatz"><h2 class="gross"><span>336 Etappen.</span> <span>Jede bringt dich höher.</span></h2></div>
 <div class="appsatz"><h2 class="gross"><span>Mia grüsst.</span> <span>Was sagst du?</span></h2></div>
-<div class="geraet" id="geraet"><div class="schirm"><picture><source type="image/avif" srcset="bilder/app-gipfel-560.avif 560w, bilder/app-gipfel-804.avif 804w, bilder/app-gipfel-1080.avif 1080w" sizes="(max-aspect-ratio:4/5) min(68vw,33vh), 37vh"><source type="image/webp" srcset="bilder/app-gipfel-560.webp 560w, bilder/app-gipfel-804.webp 804w, bilder/app-gipfel-1080.webp 1080w" sizes="(max-aspect-ratio:4/5) min(68vw,33vh), 37vh"><img src="bilder/app-gipfel-804.webp" alt="Startbildschirm der App: Matterhorn, 4’478 m, Gipfel erreicht. 56 von 56 Etappen. Du bist oben." width="402" height="874" decoding="async" loading="lazy"></picture><div class="zwei" id="zwei"><picture><source type="image/avif" srcset="bilder/app-gespraech-560.avif 560w, bilder/app-gespraech-804.avif 804w, bilder/app-gespraech-1080.avif 1080w" sizes="(max-aspect-ratio:4/5) min(68vw,33vh), 37vh"><source type="image/webp" srcset="bilder/app-gespraech-560.webp 560w, bilder/app-gespraech-804.webp 804w, bilder/app-gespraech-1080.webp 1080w" sizes="(max-aspect-ratio:4/5) min(68vw,33vh), 37vh"><img src="bilder/app-gespraech-804.webp" alt="Eine Übung in der App. Mia sagt: Guete Morge! Zur Wahl stehen: Grüezi mitenand! und Tschau!" width="402" height="874" decoding="async" loading="lazy"></picture></div></div></div>
+<div class="geraet" id="geraet"><div class="schirm"><picture><source type="image/avif" srcset="bilder/app-gipfel-560.avif 560w, bilder/app-gipfel-804.avif 804w, bilder/app-gipfel-1080.avif 1080w" sizes="(max-aspect-ratio:4/5) min(76vw,35vh), 37vh"><source type="image/webp" srcset="bilder/app-gipfel-560.webp 560w, bilder/app-gipfel-804.webp 804w, bilder/app-gipfel-1080.webp 1080w" sizes="(max-aspect-ratio:4/5) min(76vw,35vh), 37vh"><img src="bilder/app-gipfel-804.webp" alt="Startbildschirm der App: Matterhorn, 4’478 m, Gipfel erreicht. 56 von 56 Etappen. Du bist oben." width="402" height="874" decoding="async" loading="lazy"></picture><div class="zwei" id="zwei"><picture><source type="image/avif" srcset="bilder/app-gespraech-560.avif 560w, bilder/app-gespraech-804.avif 804w, bilder/app-gespraech-1080.avif 1080w" sizes="(max-aspect-ratio:4/5) min(76vw,35vh), 37vh"><source type="image/webp" srcset="bilder/app-gespraech-560.webp 560w, bilder/app-gespraech-804.webp 804w, bilder/app-gespraech-1080.webp 1080w" sizes="(max-aspect-ratio:4/5) min(76vw,35vh), 37vh"><img src="bilder/app-gespraech-804.webp" alt="Eine Übung in der App. Mia sagt: Guete Morge! Zur Wahl stehen: Grüezi mitenand! und Tschau!" width="402" height="874" decoding="async" loading="lazy"></picture></div></div></div>
 </section>
 
 <section class="worte" id="worte" aria-label="Zwei Dialekte">
@@ -208,6 +209,6 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 <footer class="fuss">
 <nav aria-label="Rechtliches"><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="support.html">Hilfe</a><a href="support.html#impressum">Impressum</a><a href="support.html#bilder">Bildnachweise</a><a href="https://www.instagram.com/swisstalk_switzerland/" rel="noopener">Instagram</a></nav>
 </footer>
-<script src="seite.js?e2d543ff" defer></script>
+<script src="seite.js?5f66a4df" defer></script>
 </body>
 </html>
