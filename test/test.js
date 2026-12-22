@@ -1,16 +1,14 @@
 (() => {
 'use strict';
-const EIN = {"pixel":"1950236349683582","adresse":"https://swisstalkapp.ch","stand":"9ed7047c"}, WORTE = {"saeckli":{"form":2.8561,"teile":[[-3.01,-6.57,71.88,118.69],[59.68,8.08,43.32,102.53]]},"quittig":{"form":3.4482,"teile":[[-3.01,-7.93,57.91,122.56],[46.68,-7.32,56.32,118.29]]},"maerkli":{"form":3.0213,"teile":[[-3.0,-6.93,73.61,119.73],[61.61,7.73,41.39,104.0]]},"kanton":{"form":2.1469,"teile":[[-3.02,-4.77,20.18,42.18],[15.2,-4.77,43.2,42.18],[56.36,-4.96,46.67,42.37],[0.62,39.5,56.18,69.66],[59.2,39.5,40.27,69.27]]},"chuchi":{"form":1.7712,"teile":[[9.56,-4.08,48.41,58.62],[48.85,-3.76,41.42,58.31],[-3.01,47.96,90.27,59.56],[79.47,54.86,23.54,51.88]]}}, TON = {"teile":[["gruezi",6896],["saeckli",5642],["maerkli",5851],["quittig",7105],["kanton",19435],["leid",17763],["chuchi",14001],["nei",7105],["guet",7314],["isch",31137],["next",11075],["schrei",18808],["wort",5224],["griff",3134],["glocke",19435],["puff",5015],["wusch",3552],["hoch",17136],["gipfel",47438],["finale",24450]],"mund":{"gruezi":[5,5,5,1,2,3,2,2,0,0],"saeckli":[1,4,5,0,4,5,3,0,0],"maerkli":[3,4,4,2,5,5,5,0,0],"quittig":[3,4,5,2,0,5,2,2,0,0,0],"kanton":[5,4,5,5,4,1,2,4,3,3,3,0,5,4,3,0,3,3,4,4,3,5,4,2,4,5,3,0,0],"leid":[4,5,4,4,2,2,2,1,0,0,0,1,5,3,5,4,5,4,4,5,4,2,0,1,1,0,0],"chuchi":[1,2,3,5,5,4,3,4,4,4,4,4,5,5,2,3,3,2,1,0,0],"nei":[3,4,5,5,5,4,3,2,0,0,0],"guet":[4,3,5,5,4,0,0,2,1,0,0],"isch":[0,3,4,3,2,1,0,0,0,0,2,2,3,5,4,5,5,2,5,5,5,5,5,3,0,0,0,2,3,5,4,3,3,3,3,3,3,3,5,5,2,2,2,1,0,0,0],"next":[5,5,5,4,4,5,2,1,2,0,2,2,0,0,0,0,0]},"stand":"bdcc2ccd"}, BERGE = [{"id":"uetliberg","berg":"Uetliberg","hoehe":871},{"id":"rigi","berg":"Rigi","hoehe":1797},{"id":"saentis","berg":"Säntis","hoehe":2502},{"id":"titlis","berg":"Titlis","hoehe":3238},{"id":"jungfrau","berg":"Jungfrau","hoehe":4158},{"id":"matterhorn","berg":"Matterhorn","hoehe":4478}];
+const EIN = {"pixel":"1950236349683582","adresse":"https://swisstalkapp.ch","stand":"ca3749c4","vorschau":"16faf650"}, WORTE = {"saeckli":{"form":2.8561,"teile":[[-3.01,-6.57,71.88,118.69],[59.68,8.08,43.32,102.53]]},"kanton":{"form":2.1469,"teile":[[-3.02,-4.77,20.18,42.18],[15.2,-4.77,43.2,42.18],[56.36,-4.96,46.67,42.37],[0.62,39.5,56.18,69.66],[59.2,39.5,40.27,69.27]]},"chuchi":{"form":1.7712,"teile":[[9.56,-4.08,48.41,58.62],[48.85,-3.76,41.42,58.31],[-3.01,47.96,90.27,59.56],[79.47,54.86,23.54,51.88]]}}, TON = {"teile":[["gruezi",6896],["saeckli",5642],["kanton",19435],["leid",17763],["chuchi",14001],["nei",7105],["guet",7314],["isch",31137],["schrei",18808],["wort",5224],["griff",3134],["glocke",19435],["puff",5015],["wusch",3552],["hoch",17136],["gipfel",47438],["finale",24450]],"mund":{"gruezi":[5,5,5,1,2,3,2,2,0,0],"saeckli":[1,4,5,0,4,5,3,0,0],"kanton":[5,4,5,5,4,1,2,4,3,3,3,0,5,4,3,0,3,3,4,4,3,5,4,2,4,5,3,0,0],"leid":[4,5,4,4,2,2,2,1,0,0,0,1,5,3,5,4,5,4,4,5,4,2,0,1,1,0,0],"chuchi":[1,2,3,5,5,4,3,4,4,4,4,4,5,5,2,3,3,2,1,0,0],"nei":[3,4,5,5,5,4,3,2,0,0,0],"guet":[4,3,5,5,4,0,0,2,1,0,0],"isch":[0,3,4,3,2,1,0,0,0,0,2,2,3,5,4,5,5,2,5,5,5,5,5,3,0,0,0,2,3,5,4,3,3,3,3,3,3,3,5,5,2,2,2,1,0,0,0]},"stand":"92aab045"}, BERGE = [{"id":"uetliberg","berg":"Uetliberg","hoehe":871},{"id":"rigi","berg":"Rigi","hoehe":1797},{"id":"saentis","berg":"Säntis","hoehe":2502},{"id":"titlis","berg":"Titlis","hoehe":3238},{"id":"jungfrau","berg":"Jungfrau","hoehe":4158},{"id":"matterhorn","berg":"Matterhorn","hoehe":4478}];
 const $ = (s, w = document) => w.querySelector(s), id = n => document.getElementById(n), spiel = id('spiel'), tafel = id('tafel'), hinten = id('hinten'), welt = $('.welt'), lw = $('.leinwand'), mann = id('mann');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), quer = matchMedia('(min-aspect-ratio:4/5) and (min-width:560px)'), punkt = n => String(n).replace(/\B(?=(\d{3})+$)/g, '’'), ansage = t => { id('ansage').textContent = t; };
 const FRAGEN = [
-{ wort: 'saeckli', text: 'Säckli?', silben: [0, .24], wahl: ['Frische Socken?', 'Eine Tragtasche?', 'Ein Sakko?'], gut: 1, zaehlt: 1, sinn: 'Das Säckli ist die Tragtasche an der Kasse.' },
-{ wort: 'quittig', text: 'Quittig?', silben: [0, .3], wahl: ['Den Kassenzettel?', 'Eine Quitte?', 'Die Kündigung?'], gut: 0, zaehlt: 1, sinn: 'D Quittig ist die Quittung, also der Kassenzettel.' },
-{ wort: 'maerkli', text: 'Märkli?', silben: [0, .26], wahl: ['Einen Flohmarkt?', 'Eine Briefmarke?', 'Treuepunkte?'], gut: 2, zaehlt: 1, sinn: 'Märkli sind Treuepunkte zum Einkleben.' },
+{ wort: 'saeckli', text: 'Säckli?', silben: [0, .24], wahl: ['Frische Socken?', 'Eine Tragtasche?', 'Ein Sakko?'], gut: 1, zaehlt: 2, sinn: 'Das Säckli ist die Tragtasche an der Kasse.' },
 { wort: 'kanton', text: 'Us welem Kanton sind Si?', silben: [0, .2, .72, 1.42, 1.74], wahl: ['Zürich', 'Aargau', 'Bern'], gut: null, zaehlt: 1 },
-{ wort: 'chuchi', text: 'Chuchichäschtli', silben: [0, .2, .46, .86], wahl: ['Kuchenkiste', 'Kirchenkasse', 'Küchenschrank'], gut: 2, zaehlt: 2, sinn: 'Das Chuchichäschtli ist der Küchenschrank.' },
+{ wort: 'chuchi', text: 'Chuchichäschtli', silben: [0, .2, .46, .86], wahl: ['Kuchenkiste', 'Kirchenkasse', 'Küchenschrank'], gut: 2, zaehlt: 3, sinn: 'Das Chuchichäschtli ist der Küchenschrank.' },
 ];
-let antworten = [];
+const LETZTE = FRAGEN.length - 1, KANTON = FRAGEN.findIndex(q => q.gut === null); let antworten = [];
 const richtig = n => FRAGEN[n].gut === null || antworten[n] === FRAGEN[n].gut, stufe = (bis = antworten.length) => FRAGEN.slice(0, bis).reduce((s, q, n) => s + (n in antworten && richtig(n) ? q.zaehlt : 0), 0), hoehe = s => s ? BERGE[s - 1].hoehe : 400;
 let lauf = 0; const HALT = Symbol(), schlaf = ms => new Promise(r => setTimeout(r, ms));
 const neu = () => { const ich = ++lauf; return async x => { const r = await (typeof x === 'number' ? schlaf(x) : x); if (ich !== lauf) throw HALT; return r; }; };
@@ -99,29 +97,29 @@ setTimeout(() => { if (!e.isConnected) return; ton.spiel('wort', { tempo: 1.12 -
 function wortWeg(gut) { if (still.matches) return; document.querySelectorAll('.wort picture').forEach((e, k) => e.animate(gut ? [{ transform: 'none' }, { transform: 'translateY(10px) scale(1.04)', offset: .25 }, { transform: `translateY(-46svh) scale(.8) rotate(${k % 2 ? 8 : -8}deg)` }] : [{ transform: 'none' }, { transform: `translateY(6px) rotate(${k % 2 ? 7 : -7}deg)`, offset: .2, easing: 'cubic-bezier(.4,0,.8,.4)' }, { transform: `translate(${(k % 2 ? 1 : -1) * 40}px,110svh) rotate(${k % 2 ? 50 : -44}deg)` }], { duration: gut ? 420 : 620, delay: k * 40, easing: 'ease-in', fill: 'both' })); }
 const zeige = html => { tafel.innerHTML = html; }, fokus = s => $(s)?.focus({ preventScroll: true }), stand = id('stand'), setzeStand = s => { stand.textContent = punkt(hoehe(s)) + ' m'; stand.setAttribute('aria-label', `Du bist auf ${punkt(hoehe(s))} Metern`); };
 const weiter = (k, n) => { history.pushState({ k, n }, ''); };
-function grund() { hinten.innerHTML = ''; id('start').hidden = true; welt.hidden = false; schnittWeg(); id('dunkler').classList.remove('an'); boden(true); id('schatten').hidden = false; spiel.style.cssText = ''; document.body.classList.remove('tippt'); ton.ruhe(); rede = null; }
+function grund() { document.documentElement.classList.remove('lang'); scrollTo(0, 0); hinten.innerHTML = ''; id('start').hidden = true; welt.hidden = false; schnittWeg(); id('dunkler').classList.remove('an'); boden(true); id('schatten').hidden = false; spiel.style.cssText = ''; document.body.classList.remove('tippt'); ton.ruhe(); rede = null; }
 function startseite() { neu(); grund(); antworten = []; zeige(''); id('start').hidden = false; id('start').classList.remove('weg'); stand.hidden = true; mann.dataset.bild = ''; kamera('start', 0); }
 const frage = los(async (n, erste) => {
 const w = neu(), q = FRAGEN[n]; if (!erste) grund(); antworten.length = n; mann.dataset.bild = ''; setzeStand(stufe()); stand.hidden = id('tonknopf').hidden = false;
 zeige(`<section class="tafel frage" lang="de-CH"><h2 class="nurton" tabindex="-1">Frage ${n + 1} von ${FRAGEN.length}. Die Kuh sagt: <span lang="gsw">${q.text}</span></h2><button type="button" class="wort" style="--form:${WORTE[q.wort].form}" aria-label="Nochmals hören: ${q.text}">${wortBild(q.wort)}</button><div class="antworten warte">${q.wahl.map(t => `<button type="button">${t}</button>`).join('')}</div></section>`);
 const wort = $('.wort'), silben = [...wort.children], box = $('.antworten'), knoepfe = [...box.children]; fokus('.frage h2');
 knoepfe.forEach((k, i) => k.onclick = () => antwort(n, i));
-if (erste) { id('start').classList.add('weg'); kamera('frage', 900); await w(Promise.race([bereit || anfang(), schlaf(3000)])); ton.spiel('glocke', { laut: .7 }); await w(260); sprich('gruezi'); await w(800); id('start').hidden = true; } else { kamera('frage', schnittVorher ? 0 : 700); await w(n === 4 && !quer.matches ? 200 : 520); }
+if (erste) { id('start').classList.add('weg'); kamera('frage', 900); await w(Promise.race([bereit || anfang(), schlaf(3000)])); ton.spiel('glocke', { laut: .7 }); await w(260); sprich('gruezi'); await w(800); id('start').hidden = true; } else { kamera('frage', schnittVorher ? 0 : 700); await w(n === LETZTE && !quer.matches ? 200 : 520); }
 schnittVorher = false; let film = false; const fliege = maul => q.silben.map(async (t, k) => { await w(t * 1000); einschlag(silben[k], maul, k); }), alle = p => w(Promise.all(p));
-if (n === 4) film = await schnitt(w, 'maul', { stimme: 'isch', dabei: () => { const m = quer.matches ? [innerWidth * .93 - H() * .28, H() * .84] : [innerWidth / 2, H() * .8]; $('.frage').insertAdjacentHTML('beforeend', '<p class="spruch gross" lang="gsw">S Passwort isch</p>'); w(2060).then(() => { $('.spruch')?.remove(); return Promise.all(fliege(m)); }).catch(() => {}); } });
+if (n === LETZTE) film = await schnitt(w, 'maul', { stimme: 'isch', dabei: () => { const m = quer.matches ? [innerWidth * .93 - H() * .28, H() * .84] : [innerWidth / 2, H() * .8]; $('.frage').insertAdjacentHTML('beforeend', '<p class="spruch gross" lang="gsw">S Passwort isch</p>'); w(2060).then(() => { $('.spruch')?.remove(); return Promise.all(fliege(m)); }).catch(() => {}); } });
 if (film) schnittWeg(); else {
-if (n === 4) { if (!still.matches) kamera('nah'); sprich('isch'); wort.insertAdjacentHTML('afterend', '<p class="spruch gross" lang="gsw">S Passwort isch</p>'); await w(2060); $('.spruch')?.remove(); } const d = n === 4 ? 1500 : sprich(q.wort);
-await alle(fliege(aufSchirm(270, 498))); await w(Math.max(0, Math.min(420, d - q.silben.at(-1) * 1000))); if (n === 4) { kamera('frage', 500); await w(240); }
+if (n === LETZTE) { if (!still.matches) kamera('nah'); sprich('isch'); wort.insertAdjacentHTML('afterend', '<p class="spruch gross" lang="gsw">S Passwort isch</p>'); await w(2060); $('.spruch')?.remove(); } const d = n === LETZTE ? 1500 : sprich(q.wort);
+await alle(fliege(aufSchirm(270, 498))); await w(Math.max(0, Math.min(420, d - q.silben.at(-1) * 1000))); if (n === LETZTE) { kamera('frage', 500); await w(240); }
 }
 box.classList.remove('warte'); wort.onclick = () => { sprich(q.wort); if (!still.matches) wort.animate([{ transform: 'none' }, { transform: 'scale(1.05)' }, { transform: 'none' }], { duration: 260 }); };
 });
 let schnittVorher = false;
 const antwort = los(async (n, i) => {
-const w = neu(), q = FRAGEN[n], box = $('.antworten'), k = [...box.children]; antworten[n] = i; const gut = richtig(n); ton.wecken();
+const w = neu(), q = FRAGEN[n], box = $('.antworten'), k = [...box.children]; antworten[n] = i; const gut = richtig(n); if (n === LETZTE) vorschau.holen(BERGE[stufe() - 1]); ton.wecken();
 box.classList.add('fertig'); k[i].classList.add(gut ? 'gut' : 'falsch'); if (!gut) k[q.gut].classList.add('gut'); $('.wort').onclick = null; zittern(8);
 if (gut) {
-if (n === 4) { await w(420); tafel.firstChild.hidden = true; stand.hidden = true; boden(false); if (quer.matches) await finaleQuer(w); else if (await schnitt(w, 'finale', { stimme: 'finale' })) await schnitt(w, 'guet', { stimme: 'guet' }); return ziel(true); }
-if (n === 3 && i === 1) { wortWeg(true); await w(260); const d = sprich('leid'); tafel.firstChild.insertAdjacentHTML('beforeend', '<p class="spruch gross" lang="gsw">Oh. S tuet mer leid.</p>'); ansage('Die Kuh sagt: Oh. S tuet mer leid.'); await w(d + 150); }
+if (n === LETZTE) { await w(420); tafel.firstChild.hidden = true; stand.hidden = true; boden(false); if (quer.matches) await finaleQuer(w); else if (await schnitt(w, 'finale', { stimme: 'finale' })) await schnitt(w, 'guet', { stimme: 'guet' }); return ziel(true); }
+if (n === KANTON && i === 1) { wortWeg(true); await w(260); const d = sprich('leid'); tafel.firstChild.insertAdjacentHTML('beforeend', '<p class="spruch gross" lang="gsw">Oh. S tuet mer leid.</p>'); ansage('Die Kuh sagt: Oh. S tuet mer leid.'); await w(d + 150); }
 else { await w(120); sprich('guet', [1, 0, 0, 0, 1, 15]); await w(720); wortWeg(true); }
 box.classList.add('weg'); await w(260);
 } else { wortWeg(false); await w(520); tafel.firstChild.hidden = true; boden(false); if (await schnitt(w, 'nei', { stimme: 'nei' })) schnittVorher = true; else { if (!still.matches) kamera('nah'); await w(sprich('nei')); } }
@@ -141,31 +139,42 @@ const b = BERGE[neue - 1]; zeige(`<section class="tafel"><p class="hoehe"><b><i 
 zaehle($('.hoehe i'), hoehe(alt), b.hoehe, 1050); await w(180); const k = klettern(w, neue); ton.spiel('hoch', { in: .75, laut: .9 }); await w(k); await w(oderTippen(900)); return naechste(n);
 }
 schnittWeg(); mann.dataset.bild = 'haelt'; stelle(alt); kamera('fels', 0); zeige(''); ansage(`Nein. ${FRAGEN[n].sinn} Du bleibst auf ${punkt(hoehe(alt))} Metern.`);
-await w(300); await fallen(w); if (!gefallen++ || n === 4) { if (await schnitt(w, 'sturz', { von: 2, dabei: () => { ton.spiel('puff', { in: .42 }); } })) await w(200); }
-if (n < 4) schnittWeg(); id('dunkler').classList.add('an'); zeige(`<section class="tafel"><div class="erklaerung"><p class="gross">${FRAGEN[n].sinn}</p><button type="button" class="knopf">${n < 4 ? 'Weiter' : 'Wie hoch bin ich?'}</button></div></section>`); $('.erklaerung button').onclick = () => naechste(n); fokus('.erklaerung button');
-if (n < 4) { await w(350); await klettern(w, alt); }
+await w(300); await fallen(w); if (!gefallen++ || n === LETZTE) { if (await schnitt(w, 'sturz', { von: 2, dabei: () => { ton.spiel('puff', { in: .42 }); } })) await w(200); }
+if (n < LETZTE) schnittWeg(); id('dunkler').classList.add('an'); zeige(`<section class="tafel"><div class="erklaerung"><p class="gross">${FRAGEN[n].sinn}</p><button type="button" class="knopf">${n < LETZTE ? 'Weiter' : 'Wie hoch bin ich?'}</button></div></section>`); $('.erklaerung button').onclick = () => naechste(n); fokus('.erklaerung button');
+if (n < LETZTE) { await w(350); await klettern(w, alt); }
 }
-function naechste(n) { if (n < 4) { weiter('frage', n + 1); frage(n + 1); } else ziel(true); }
+function naechste(n) { if (n < LETZTE) { weiter('frage', n + 1); frage(n + 1); } else ziel(true); }
 function zaehle(e, von, bis, ms) { if (still.matches || von === bis) { e.textContent = punkt(bis); return; } const t0 = performance.now(), f = t => { const x = Math.min(1, Math.max(0, (t - t0) / ms)), y = 1 - (1 - x) ** 3; e.textContent = punkt(Math.round(von + (bis - von) * y)); if (x < 1 && e.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const vorschau = {
+pfad: e => `vorschau/${vorschau.berg}.${e}?${EIN.vorschau}`,
+holen(b) {
+if (this.berg === b.id) return; this.berg = b.id; this.film = null; foto(this.pfad(art)); if (still.matches || navigator.connection?.saveData) return;
+const v = this.film = document.createElement('video'); for (const k of ['muted', 'defaultMuted', 'loop', 'playsInline', 'disablePictureInPicture', 'disableRemotePlayback']) v[k] = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; v.tabIndex = -1; v.onplaying = () => v.classList.add('da'); v.src = this.pfad('mp4'); v.load();
+},
+html(b) { return `<div class="vorschau weg-beim-tippen" role="img" aria-label="Die App im Handy: Du steigst auf den Berg, drehst eine Karteikarte um und schreibst ein Wort."><div class="geraet"><div class="schirm"><picture><source type="image/avif" srcset="${this.pfad('avif')}"><img src="${this.pfad('webp')}" width="402" height="874" alt=""></picture></div></div></div>`; },
+zeigen() {
+const v = this.film; if (!v) return; this.sicht?.disconnect(); $('.schirm').append(v); this.sicht = new IntersectionObserver(l => l.at(-1).isIntersecting ? v.play().catch(() => {}) : v.pause()); this.sicht.observe(v);
+},
+};
 const bergBild = (b, nach) => `<picture><source type="image/avif" media="(max-aspect-ratio:4/5),(max-width:559px)" srcset="../bilder/${b.id}-hoch-620${nach}.avif 620w,../bilder/${b.id}-hoch-930${nach}.avif 930w" sizes="max(103vw,64vh)"><source type="image/webp" media="(max-aspect-ratio:4/5),(max-width:559px)" srcset="../bilder/${b.id}-hoch-620${nach}.webp 620w,../bilder/${b.id}-hoch-930${nach}.webp 930w" sizes="max(103vw,64vh)"><source type="image/avif" srcset="../bilder/${b.id}-breit-1680${nach}.avif"><img src="../bilder/${b.id}-breit-1680${nach}.webp" alt=""></picture>`;
 async function nebel(w, f) { const e = id('nebel'); if (still.matches) return f(); await w(e.animate([{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-in', fill: 'forwards' }).finished); f(); await w(60); e.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 800, easing: 'cubic-bezier(.2,.5,.3,1)' }); e.getAnimations()[0]?.cancel(); }
 const ziel = los(async neuDa => {
-const w = neu(), s = stufe(5) || 1, b = BERGE[s - 1]; if (neuDa) weiter('ziel');
+const w = neu(), s = stufe(FRAGEN.length) || 1, b = BERGE[s - 1]; vorschau.holen(b); if (neuDa) weiter('ziel');
 const bauen = () => {
 grund(); welt.hidden = true; stand.hidden = true; id('schatten').hidden = true; ton.spiel('gipfel', { laut: .8 }); hinten.innerHTML = `<div class="berg" aria-hidden="true"><div>${bergBild(b, '')}</div><p class="zahl">${punkt(b.hoehe)}<small>m</small></p><div class="vorn">${bergBild(b, '-vorn')}</div></div>`;
-zeige(`<section class="tafel ziel"><p class="du" aria-hidden="true">Kein Sprachtest: Du stehst auf</p><p class="gipfel" aria-hidden="true">${b.berg}</p><div class="inhalt"><h2 class="gross" tabindex="-1"><span class="nurton">Nur zum Spass, kein Sprachtest: Du stehst auf ${punkt(b.hoehe)} Metern, ${b.berg}. </span>${s === 6 ? 'Du bist oben. Wir schreiben dir, sobald die App da ist.' : 'Willst du ganz nach oben? Wir schreiben dir, sobald die App da ist.'}</h2>
+zeige(`<section class="tafel ziel"><p class="du" aria-hidden="true">Kein Sprachtest: Du stehst auf</p><p class="zahl breit" aria-hidden="true">${punkt(b.hoehe)}<small>m</small></p><p class="gipfel" aria-hidden="true">${b.berg}</p><div class="inhalt"><h2 class="gross" tabindex="-1"><span class="nurton">Nur zum Spass, kein Sprachtest: Du stehst auf ${punkt(b.hoehe)} Metern, ${b.berg}. </span>${s === 6 ? 'Du bist oben. Wir schreiben dir, sobald die App da ist.' : 'Willst du ganz nach oben? Wir schreiben dir, sobald die App da ist.'}</h2>
 <form novalidate><label class="nurton" for="mail">Deine E-Mail</label><input class="feld" id="mail" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="deine@mail.ch" enterkeyhint="send" aria-describedby="meldung klein"><div class="falle" aria-hidden="true"><label>Webseite<input type="text" name="webseite" tabindex="-1" autocomplete="off"></label></div><button class="knopf">Platz sichern</button><p class="meldung" id="meldung" role="alert"></p></form>
-<p class="klein" id="klein">Nur zwei Mails, abmelden jederzeit. <a href="../datenschutz.html">Datenschutz</a></p>
-<button type="button" class="knopf zweiter weg-beim-tippen" id="teilen">Freunde herausfordern</button><a class="leise weg-beim-tippen" href="../">Ohne E-Mail weiter</a></div></section>`);
-anmelden.binde($('form'), werte, bot => { bot || messung.lead(); weiter('post'); post(); }); id('teilen').onclick = teilen; tastatur(id('mail')); fokus('.ziel h2');
+<p class="klein" id="klein">Nur zwei Mails, abmelden jederzeit. <a href="../datenschutz.html">Datenschutz</a></p></div>${vorschau.html(b)}
+<div class="danach weg-beim-tippen">${anmelden.offen ? '<button type="button" class="knopf" id="hin">Platz sichern</button>' : ''}<button type="button" class="knopf zweiter" id="teilen">Freunde herausfordern</button><a class="leise" href="../">Ohne E-Mail weiter</a></div></section>`);
+document.documentElement.classList.add('lang'); vorschau.zeigen(); anmelden.binde($('form'), werte, bot => { bot || messung.lead(); weiter('post'); post(); }); id('teilen').onclick = teilen; if (id('hin')) id('hin').onclick = () => { scrollTo(0, 0); id('mail').focus(); }; tastatur(id('mail')); fokus('.ziel h2');
 };
 await nebel(w, bauen);
 });
-const teilen = async e => { const t = `Ich bin auf ${punkt(hoehe(stufe(5) || 1))} m. Und du?`, url = EIN.adresse + '/test/', k = e.currentTarget; try { if (navigator.share) return await navigator.share({ text: t, url }); await navigator.clipboard.writeText(`${t} ${url}`); k.textContent = 'Link kopiert'; } catch (f) { if (f.name !== 'AbortError') { k.textContent = url.replace('https://', ''); k.style.userSelect = 'all'; } } };
+const teilen = async e => { const t = `Ich bin auf ${punkt(hoehe(stufe(FRAGEN.length) || 1))} m. Und du?`, url = EIN.adresse + '/test/', k = e.currentTarget; try { if (navigator.share) return await navigator.share({ text: t, url }); await navigator.clipboard.writeText(`${t} ${url}`); k.textContent = 'Link kopiert'; } catch (f) { if (f.name !== 'AbortError') { k.textContent = url.replace('https://', ''); k.style.userSelect = 'all'; } } };
 function tastatur(feld) {
 const v = window.visualViewport, setze = () => { if (!document.body.classList.contains('tippt') || !v) return; spiel.style.height = v.height + 'px'; spiel.style.top = v.offsetTop + 'px'; };
-feld.onfocus = () => { if (!matchMedia('(pointer:coarse)').matches) return; document.body.classList.add('tippt'); setze(); v?.addEventListener('resize', setze); v?.addEventListener('scroll', setze); };
-feld.onblur = () => setTimeout(() => { if (document.activeElement === feld) return; document.body.classList.remove('tippt'); spiel.style.height = spiel.style.top = ''; v?.removeEventListener('resize', setze); v?.removeEventListener('scroll', setze); }, 120);
+feld.onfocus = () => { if (!matchMedia('(pointer:coarse)').matches) return; document.body.classList.add('tippt'); document.documentElement.classList.remove('lang'); setze(); v?.addEventListener('resize', setze); v?.addEventListener('scroll', setze); };
+feld.onblur = () => setTimeout(() => { if (document.activeElement === feld) return; document.body.classList.remove('tippt'); if ($('.ziel')) document.documentElement.classList.add('lang'); spiel.style.height = spiel.style.top = ''; v?.removeEventListener('resize', setze); v?.removeEventListener('scroll', setze); }, 120);
 }
 const anmelden = (S => {
 let unterwegs = false, bot = false, mail = '';
@@ -190,15 +199,15 @@ if (gut) { mail = a; feld.blur(); danach(false); }
 };
 },
 postfaecher: () => POST.map(([name, url, art]) => ({ name, url, passt: art.test(mail) })).sort((a, b) => b.passt - a.passt),
-nochmal(knopf, werte) { knopf.onclick = async () => { const p = knopf.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail, werte()); p.textContent = 'Nochmals geschickt. Schau auch im Spam nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } }; },
+nochmal(knopf, werte) { knopf.onclick = async () => { const p = knopf.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail, werte()); p.textContent = 'Nochmals geschickt. Schau auch bei Spam und Werbung nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } }; },
 };
-})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","quelle":"{$quelle}"},"json":true,"blind":false});
-const kampagne = (() => { const p = new URLSearchParams(location.search), n = k => (p.get(k) || '').slice(0, 100); return { utm_source: n('utm_source'), utm_campaign: n('utm_campaign'), utm_content: n('utm_content') }; })(), werte = () => ({ meter: String(hoehe(stufe(5) || 1)), quelle: Object.values(kampagne).filter(Boolean).join(' / '), ...kampagne });
+})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","kanton":"{$kanton}","quelle":"{$quelle}"},"json":true,"blind":false});
+const kampagne = (() => { const p = new URLSearchParams(location.search), n = k => (p.get(k) || '').slice(0, 100); return { utm_source: n('utm_source'), utm_campaign: n('utm_campaign'), utm_content: n('utm_content') }; })(), werte = () => ({ meter: String(hoehe(stufe(FRAGEN.length) || 1)), kanton: FRAGEN[KANTON].wahl[antworten[KANTON]], quelle: Object.values(kampagne).filter(Boolean).join(' / '), ...kampagne });
 const post = los(async () => {
 const w = neu(); await nebel(w, () => {
 grund(); welt.hidden = true; stand.hidden = true; id('schatten').hidden = true;
 hinten.innerHTML = '<div class="fast" aria-hidden="true"><picture><source type="image/avif" srcset="bilder/fast-720.avif 720w,bilder/fast-1080.avif 1080w" sizes="max(100vw,48vh)"><img src="bilder/fast-1080.webp" alt=""></picture></div>';
-zeige(`<section class="tafel post"><div class="inhalt"><h2 class="gross" tabindex="-1">Fast oben.</h2><p class="satz">Klick den Link in deiner Mail.</p><nav class="anbieter" aria-label="Postfach öffnen">${anmelden.postfaecher().map(p => `<a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name}<span class="nurton"> öffnen</span></a>`).join('')}</nav><p class="klein" role="status">Nichts da? Schau im Spam nach oder <button type="button" id="nochmal">schick sie nochmals</button>.</p></div></section>`); fokus('.post h2');
+zeige(`<section class="tafel post"><div class="inhalt"><h2 class="gross" tabindex="-1">Fast oben.</h2><p class="satz">Klick den Link in deiner Mail.</p><nav class="anbieter" aria-label="Postfach öffnen">${anmelden.postfaecher().map(p => `<a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name}<span class="nurton"> öffnen</span></a>`).join('')}</nav><p class="klein" role="status">Nichts da? Schau auch bei Spam und Werbung nach oder <button type="button" id="nochmal">schick sie nochmals</button>.</p></div></section>`); fokus('.post h2');
 anmelden.nochmal(id('nochmal'), werte);
 });
 });
@@ -211,14 +220,14 @@ lead() { let da = this.gezaehlt; try { da ||= sessionStorage.getItem('lead'); se
 { const m = $('.messen'), merk = v => { try { sessionStorage.setItem('messen', v); } catch {} }; let v = null; try { v = sessionStorage.getItem('messen'); } catch {} if (m) { if (v) m.remove(); if (v === 'ja') messung.rein(); m.onclick = e => { const b = e.target.closest('button'); if (!b) return; merk(b.value); if (b.value === 'ja') messung.rein(); m.remove(); kamera('start', 400); }; } }
 id('los').onclick = () => { ton.wecken(); messung.start(); weiter('frage', 0); vorrat(); frage(0, true); };
 id('tonknopf').onclick = e => { ton.an = !ton.an; e.currentTarget.setAttribute('aria-pressed', ton.an); if (!ton.an) ton.ruhe(); else ton.wecken(); };
-addEventListener('popstate', e => { const z = e.state || { k: 'start' }; if (z.k === 'frage' && antworten.length >= z.n) frage(z.n); else if (z.k === 'ziel' && antworten.length === 5) ziel(false); else if (z.k === 'post' && anmelden.mail) post(); else startseite(); });
+addEventListener('popstate', e => { const z = e.state || { k: 'start' }; if (z.k === 'frage' && antworten.length >= z.n) frage(z.n); else if (z.k === 'ziel' && antworten.length === FRAGEN.length) ziel(false); else if (z.k === 'post' && anmelden.mail) post(); else startseite(); });
 addEventListener('keydown', e => { const k = document.querySelectorAll('.antworten:not(.warte):not(.fertig) button')[+e.key - 1]; if (k && !e.metaKey && !e.ctrlKey && !e.altKey) k.click(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) ton.ruhe(); else if (ton.ctx) ton.wecken(); });
-history.replaceState({ k: 'start' }, ''); kamera('start', 0); document.fonts?.ready.then(() => blick === 'start' && kamera('start', 0));
+history.scrollRestoration = 'manual'; history.replaceState({ k: 'start' }, ''); kamera('start', 0); document.fonts?.ready.then(() => blick === 'start' && kamera('start', 0));
 const foto = u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; }); let geladen = false;
 async function vorrat() { if (geladen) return; geladen = true; for (const n of quer.matches ? ['finale'] : ['nei', 'maul', 'sturz', 'finale', 'guet']) await S[n].holen().catch(() => {}); S.guet.leeren(); }
 const wortFotos = q => Promise.all(WORTE[q.wort].teile.map((_, i) => foto(`bilder/${q.wort}-${i}.${art}`))); let bereit;
 async function anfang() { const f = id('fels'); if (!f.complete) await new Promise(r => { f.onload = f.onerror = r; }); if (/\.webp/.test(f.currentSrc)) art = 'webp'; await (bereit = Promise.all([ton.holen().catch(() => {}), wortFotos(FRAGEN[0]), S.kopf.holen().catch(() => {})])); mannBilder(); for (const q of FRAGEN.slice(1)) await wortFotos(q); await schlaf(1200); vorrat(); }
 if (document.readyState === 'complete') anfang(); else addEventListener('load', anfang);
-window.kuhtest = { S, ton, get stufe() { return stufe(5); }, ziel(a) { antworten = a; ziel(true); } };
+window.kuhtest = { S, ton, get stufe() { return stufe(FRAGEN.length); }, ziel(a) { antworten = a; ziel(true); } };
 })();

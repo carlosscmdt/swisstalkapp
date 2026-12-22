@@ -21,6 +21,6 @@ if (gut) { mail = a; feld.blur(); danach(false); }
 };
 },
 postfaecher: () => POST.map(([name, url, art]) => ({ name, url, passt: art.test(mail) })).sort((a, b) => b.passt - a.passt),
-nochmal(knopf, werte) { knopf.onclick = async () => { const p = knopf.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail, werte()); p.textContent = 'Nochmals geschickt. Schau auch im Spam nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } }; },
+nochmal(knopf, werte) { knopf.onclick = async () => { const p = knopf.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail, werte()); p.textContent = 'Nochmals geschickt. Schau auch bei Spam und Werbung nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } }; },
 };
-})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","quelle":"{$quelle}"},"json":true,"blind":false});
+})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","kanton":"{$kanton}","quelle":"{$quelle}"},"json":true,"blind":false});

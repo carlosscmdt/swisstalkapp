@@ -124,15 +124,15 @@ if (gut) { mail = a; feld.blur(); danach(false); }
 };
 },
 postfaecher: () => POST.map(([name, url, art]) => ({ name, url, passt: art.test(mail) })).sort((a, b) => b.passt - a.passt),
-nochmal(knopf, werte) { knopf.onclick = async () => { const p = knopf.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail, werte()); p.textContent = 'Nochmals geschickt. Schau auch im Spam nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } }; },
+nochmal(knopf, werte) { knopf.onclick = async () => { const p = knopf.closest('p'); if (unterwegs) return; unterwegs = true; try { await senden(mail, werte()); p.textContent = 'Nochmals geschickt. Schau auch bei Spam und Werbung nach.'; } catch { p.firstChild.textContent = 'Das hat nicht geklappt. Prüf dein Netz und '; } finally { unterwegs = false; } }; },
 };
-})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","quelle":"{$quelle}"},"json":true,"blind":false});
+})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","kanton":"{$kanton}","quelle":"{$quelle}"},"json":true,"blind":false});
 const melden = $('.melden');
 if (melden) {
 const werte = () => ({ quelle: 'website' });
 anmelden.binde(melden.querySelector('form'), werte, () => {
 const post = anmelden.postfaecher()[0];
-melden.innerHTML = `<p class="fast" tabindex="-1">Fast oben. Klick den Link in deiner Mail.</p>${post.passt ? `<a class="knopf" href="${post.url}" target="_blank" rel="noopener noreferrer">${post.name} öffnen</a>` : ''}<p class="klein" role="status">Nichts da? Schau im Spam nach oder <button type="button">schick sie nochmals</button>.</p>`;
+melden.innerHTML = `<p class="fast" tabindex="-1">Fast oben. Klick den Link in deiner Mail.</p>${post.passt ? `<a class="knopf" href="${post.url}" target="_blank" rel="noopener noreferrer">${post.name} öffnen</a>` : ''}<p class="klein" role="status">Nichts da? Schau auch bei Spam und Werbung nach oder <button type="button">schick sie nochmals</button>.</p>`;
 anmelden.nochmal(melden.querySelector('button'), werte); melden.firstChild.focus({ preventScroll: true });
 });
 }
