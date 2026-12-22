@@ -1796,6 +1796,9 @@ html,body{position:static;height:100%;min-height:0;background:#10141e}
 #phone:focus{outline:none}
 #phone.keys{display:block;transition:none}
 #case.frei #phone{border-radius:40px;overflow:hidden}
+.drin #case{--ecke:59px}#case.frei{--ecke:40px}
+#overlay{border-radius:var(--ecke,0)}
+#overlay .sheet{border-bottom-left-radius:var(--ecke,0);border-bottom-right-radius:var(--ecke,0)}
 a.pmGo{text-decoration:none}
 .closedPeak .toward small{display:none}
 [hidden]{display:none!important}
