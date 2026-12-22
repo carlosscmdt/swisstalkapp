@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://stats.sender.net; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#10141e">
 <title>SwissTalk ausprobieren</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?52a261bb">
+<link rel="stylesheet" href="app.css?03378537">
 </head>
 <body>
-<nav id="leiste" aria-label="Website"><a href="../#app" id="zurueck">Zurück zur Website</a><span>Bald im App Store</span></nav>
+<nav id="leiste" aria-label="Website"><a href="../#app" id="zurueck">Zurück zur Website</a><button type="button" data-do="webBald">Bald im App Store</button></nav>
 <header id="tools">
   <div class="brand"><img width="32" height="32" alt="">SwissTalk</div>
   <div id="connection" role="status"><i></i><span>Live</span></div>
@@ -39,6 +39,9 @@
 </footer>
 <dialog id="choose" aria-label="Ansicht auswählen"></dialog>
 <noscript>Die App braucht JavaScript.</noscript>
-<script src="app.js?52a261bb"></script>
+<template id="melden"><form novalidate><label for="mail">Sag mir Bescheid, wenn die App da ist.</label><input class="feld" id="mail" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="deine@mail.ch" enterkeyhint="send" aria-describedby="meldung klein"><div class="falle" aria-hidden="true"><label>Webseite<input type="text" name="webseite" tabindex="-1" autocomplete="off"></label></div><button class="knopf">Eintragen</button><p class="meldung" id="meldung" role="alert"></p></form>
+<p class="klein" id="klein">Nur zwei Mails, abmelden jederzeit. <a target="_blank" href="../datenschutz.html">Datenschutz</a></p></template>
+<script src="anmelden.js?9d61df9a"></script>
+<script src="app.js?03378537"></script>
 </body>
 </html>

@@ -4208,7 +4208,7 @@ const lastStep=n=>[...streakSteps].reverse().find(s=>s<=n)||0;
 const momentRank={summit:0,border:1,stage:2,day:3,goal:4,quests:5,pin:6,rest:7};
 const restingPlaces=['start','fortschritt','woerter','tag','training','hoehe','mitreden','studio'];
 let moments=[],momentTotal=0,momentBack='start';
-function queueMoment(m){
+function queueMoment_app(m){
 if(!m||!Object.hasOwn(momentRank,m.type))return;
 const same=moments.find(x=>x.type===m.type);
 if(same&&m.type==='pin')same.ids=[...new Set([...same.ids,...m.ids])];
@@ -6473,7 +6473,24 @@ function premiumOn(){return false}
 const webKnopf=()=>D.store?`<a class="pmGo" href="${esc(D.store)}" target="_blank" rel="noopener">Im App Store laden</a>`:btn('webBald','Bald im App Store','pmGo');
 function webBald(){
 if(D.store){open(D.store,'_blank','noopener');return}
-sheet('Bald im App Store',`<p>SwissTalk kommt als App für das iPhone. A1 und A2 kannst du hier schon ganz spielen.</p>${primary('dismiss','Weiterspielen')}`)
+webMelden('SwissTalk kommt als App für das iPhone. A1 und A2 kannst du hier schon ganz spielen.','Weiterspielen')
+}
+let webEtappe=false,webGefragt=false;
+function webMelden(text,weg){
+const feld=document.querySelector('#melden')?.innerHTML;webGefragt=true;
+sheet('Bald im App Store',`<p>${text}</p>`+(feld?`<div class="webMelden">${feld}</div>${btn('dismiss',weg,'ghost')}`:primary('dismiss',weg)));
+const box=$('#overlay .webMelden'),werte=()=>({quelle:'website-app'});if(!box)return;
+anmelden.binde(box.querySelector('form'),werte,()=>{
+mem.webDabei=true;persist();box.nextElementSibling.textContent='Weiterspielen';box.previousElementSibling.remove();
+const post=anmelden.postfaecher()[0];
+box.innerHTML=`<p class="fast" tabindex="-1">Fast oben. Klick den Link in deiner Mail.</p>${post.passt?`<a class="main" href="${post.url}" target="_blank" rel="noopener noreferrer">${post.name} öffnen</a>`:''}<p class="klein" role="status">Nichts da? Schau im Spam nach oder <button type="button">schick sie nochmals</button>.</p>`;
+anmelden.nochmal(box.querySelector('button'),werte);box.firstChild.focus({preventScroll:true})
+})
+}
+function queueMoment(m){if(m?.type==='stage')webEtappe=true;queueMoment_app(m)}
+function webFrage(){
+const darf=()=>webEtappe&&!webGefragt&&!mem.webDabei&&!D.store&&document.querySelector('#melden')&&place==='start'&&!$('#overlay').childElementCount;
+if(darf())setTimeout(()=>{if(darf())webMelden('SwissTalk kommt als App für das iPhone.','Später')},1600)
 }
 function storeBuy(){webBald()}
 function pmBuy(){const o=storeOffer(cadence);return `${webKnopf()}<p class="pmTerms">${o.trial?o.trial+' Tage gratis. ':''}${o.terms}</p>`}
@@ -6485,7 +6502,7 @@ const theme=wkThemes[peak*4];return pmTaste[id]={lang:dialect,peak:hier,n:0,pick
 }finally{peak=hier}
 }
 const webNurOffen=new Set(['mitreden','frei','studio','nachsprechen']);
-function go(page,push=true){go_app(webNurOffen.has(page)&&!levelOpen(peak)?'premium':page,push)}
+function go(page,push=true){go_app(webNurOffen.has(page)&&!levelOpen(peak)?'premium':page,push);if(page==='start')webFrage()}
 function stagePhrase(u){return levelOpen(u.levelIndex)?stagePhrase_app(u):u.topic}
 function levelsSheet(n,step){if(levelOpen(peak))levelsSheet_app(n,step);else go('premium')}
 function practiceNode(idx,node=null){if(levelOpen(peak))practiceNode_app(idx,node);else go('premium')}
