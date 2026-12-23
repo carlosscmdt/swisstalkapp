@@ -117,7 +117,7 @@ satz: satz[geraet || 'sonst'], get dann() { return heikel ? satz.dann.replace(sa
 testen: (weg, woher) => geraet === 'Android' && S ? `<p class="testen">Für Android suchen wir gerade Testleute.</p><a class="knopf" href="${weg}android/?utm_source=${woher}" target="_top">Auf Android mittesten</a>` : '',
 get dabei() { return dabei; }, set dabei(j) { dabei = j; },
 binde(f, werte, danach) {
-const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'), steht = k.textContent; let gefragt = '', seit = 0;
+const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'); let gefragt = '', seit = 0;
 const sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };
 if (oben) oben.textContent = this.satz;
 f.onsubmit = async e => {
@@ -127,9 +127,9 @@ if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch et
 sag(''); if (f.webseite.value) { dabei = true; return danach(true); }
 const neu = gefragt !== a, frage = neu || Date.now() - seit < 900, merke = () => { if (neu) seit = Date.now(); gefragt = a; };
 const besser = gemeint(a); if (besser && frage) { merke(); const b = document.createElement('button'); b.type = 'button'; b.textContent = besser; b.onclick = () => { feld.value = besser; k.click(); }; sag('Meinst du ', true); m.append(b, '? Sonst nochmals senden.'); return; }
-if (this.nurGoogle && frage && !/@(gmail|googlemail)\.com$/i.test(a)) { merke(); return sag('Es geht nur mit der Adresse aus deinem Play Store. Ist es diese? Dann tippe nochmals auf «' + steht + '».', true); }
+if (this.vorher && !this.vorher(a)) return;
 if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
-let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
+const steht = k.textContent; let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
 try { await senden(a, werte()); gut = true; } catch { sag(`Das hat nicht geklappt. Versuch es nochmals oder schreib an ${satz.dann.match(/\S+@[\w.]+\w/)[0]}.`); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; if (!gut) k.focus({ preventScroll: true }); }
 if (gut) { dabei = true; heikel = /@(hotmail|outlook|live|msn|yahoo|ymail|aol)\.[a-z.]+$/i.test(a); feld.blur(); danach(false); }
 };

@@ -16,7 +16,7 @@ satz: satz[geraet || 'sonst'], get dann() { return heikel ? satz.dann.replace(sa
 testen: (weg, woher) => geraet === 'Android' && S ? `<p class="testen">Für Android suchen wir gerade Testleute.</p><a class="knopf" href="${weg}android/?utm_source=${woher}" target="_top">Auf Android mittesten</a>` : '',
 get dabei() { return dabei; }, set dabei(j) { dabei = j; },
 binde(f, werte, danach) {
-const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'), steht = k.textContent; let gefragt = '', seit = 0;
+const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'); let gefragt = '', seit = 0;
 const sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };
 if (oben) oben.textContent = this.satz;
 f.onsubmit = async e => {
@@ -26,9 +26,9 @@ if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch et
 sag(''); if (f.webseite.value) { dabei = true; return danach(true); }
 const neu = gefragt !== a, frage = neu || Date.now() - seit < 900, merke = () => { if (neu) seit = Date.now(); gefragt = a; };
 const besser = gemeint(a); if (besser && frage) { merke(); const b = document.createElement('button'); b.type = 'button'; b.textContent = besser; b.onclick = () => { feld.value = besser; k.click(); }; sag('Meinst du ', true); m.append(b, '? Sonst nochmals senden.'); return; }
-if (this.nurGoogle && frage && !/@(gmail|googlemail)\.com$/i.test(a)) { merke(); return sag('Es geht nur mit der Adresse aus deinem Play Store. Ist es diese? Dann tippe nochmals auf «' + steht + '».', true); }
+if (this.vorher && !this.vorher(a)) return;
 if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
-let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
+const steht = k.textContent; let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
 try { await senden(a, werte()); gut = true; } catch { sag(`Das hat nicht geklappt. Versuch es nochmals oder schreib an ${satz.dann.match(/\S+@[\w.]+\w/)[0]}.`); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; if (!gut) k.focus({ preventScroll: true }); }
 if (gut) { dabei = true; heikel = /@(hotmail|outlook|live|msn|yahoo|ymail|aol)\.[a-z.]+$/i.test(a); feld.blur(); danach(false); }
 };
@@ -62,20 +62,26 @@ const zeig = (id, a, b, frisch) => { kopf(a, b); titel.classList.add('lang'); do
 const dabei = (n, frisch) => { weit = schritt ? n : 2; try { sessionStorage.setItem('android-test', weit); } catch {} if (schritt && (app || p.has('weiter'))) try { history.replaceState(null, '', app ? '?weiter' : location.pathname); } catch {} weit < 2 ? zeig(schritt, 'Merci!', 'Eins noch.', frisch) : zeig('dabei', 'Merci!', 'Du bist dabei.', frisch); };
 const app = gruppe('https://swisstalkapp.ch/android/?weiter', () => { if (weit === 1) { $('gruppe').classList.add('war'); zeig('gruppe', 'Und?', 'Bist du drin?', true); } });
 if (app || anmelden.geraet === 'iPhone') for (const a of document.querySelectorAll('#dabei [href="test/#annehmen"]')) a.href = 'test/';
-const notiert = $('notiert');
-const zeigAdresse = a => { if (!notiert) return; const b = notiert.querySelector('b'); b.replaceChildren(...a.split(/(?=[@.\-_])/).flatMap((x, i) => i ? [document.createElement('wbr'), x] : [x])); b.parentElement.classList.toggle('lang', a.length > 24); notiert.hidden = !a; document.documentElement.classList.toggle('mit', !!a); };
+const stueck = s => { const e = document.createElement('span'); e.append(...s.split(/(?=[.\-_])/).flatMap((x, i) => i ? [document.createElement('wbr'), x] : [x])); return e; };
+const notiert = $('notiert'), setz = (kasten, a) => { const b = kasten.querySelector('b'); b.replaceChildren(...a.split(/(?=@)/).map(stueck)); b.parentElement.classList.toggle('lang', a.length > 24); kasten.hidden = !a; };
+const zeigAdresse = a => { if (!notiert) return; setz(notiert, a); document.documentElement.classList.toggle('mit', !!a); };
 if (notiert) notiert.querySelector('button').onclick = () => { neu = ' / korrigiert' + gesendet; zeigAdresse(''); kopf('Android?', 'Du zuerst.'); titel.classList.remove('lang'); document.documentElement.classList.remove('fertig'); for (const x of document.querySelectorAll('.erst .fuss')) x.hidden = x.id !== 'eintragen'; scrollTo(0, 0); $('mail').focus({ preventScroll: true }); $('mail').select(); };
 for (const k of document.querySelectorAll('.drin')) k.onclick = () => dabei(2, true);
 if (weit) dabei(weit, false);
 else if (anmelden.geraet === 'iPhone') { const wechsel = eigen => { kopf(...eigen ? ['iPhone?', 'Hier lang.'] : ['Android?', 'Du zuerst.']); document.documentElement.classList.toggle('fertig', eigen); $('eintragen').hidden = eigen; $('iphone').hidden = !eigen; };
 wechsel(true); $('auch').onclick = () => { wechsel(false); $('mail').focus({ preventScroll: true }); }; }
-if (form) { anmelden.nurGoogle = true; anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle: quelle + neu }), () => { gesendet = ' statt ' + new Date().toTimeString().slice(0, 5); zeigAdresse($('mail').value); dabei(1, true); });
+let gefragt = '', seit = 0; const genau = $('genau'), knopf = form?.querySelector('.knopf'), knopfText = knopf?.textContent;
+const frage = a => { gefragt = a; seit = Date.now(); setz(genau, a); document.documentElement.classList.toggle('fragt', !!a); knopf.textContent = a ? 'Ja, eintragen' : knopfText;
+genau.querySelector('.klein').textContent = (/@(gmail|googlemail)\.com$/i.test(a) ? 'Jeder Buchstabe zählt, sonst lässt dich Google nicht in den Test. Im Play\u00a0Store siehst du deine Adresse' : 'Das ist keine Gmail-Adresse. Steht genau diese im Play\u00a0Store? Dort siehst du sie') + ', wenn du oben rechts auf dein Bild\u00a0tippst.'; };
+if (form) { genau.querySelector('button').onclick = () => { const a = gefragt, f = $('mail'); frage(''); kopf('Android?', 'Du zuerst.'); $('meldung').textContent = ''; scrollTo(0, 0); f.value = ''; f.value = a; f.focus({ preventScroll: true }); };
+anmelden.vorher = a => { if (a === gefragt) return Date.now() - seit > 900; frage(a); kopf('Stimmt', 'das genau?'); $('mail').blur(); scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); titel.focus({ preventScroll: true }); return false; };
+anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle: quelle + neu }), () => { gesendet = ' statt ' + new Date().toTimeString().slice(0, 5); frage(''); zeigAdresse($('mail').value); dabei(1, true); });
 const m = $('meldung'); new MutationObserver(() => { if (m.textContent) m.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' }); }).observe(m, { childList: true });
 if (!$('mail').value) try { $('mail').value = JSON.parse(sessionStorage.getItem('resultat')).getippt || ''; } catch {} }
 for (const k of document.querySelectorAll('.teilen')) { const url = k.dataset.was || 'https://swisstalkapp.ch/android/?utm_source=geteilt', steht = k.textContent; let uhr; k.onclick = async () => {
 if (navigator.share) try { return await navigator.share({ title: 'SwissTalk auf Android testen', url }); } catch (e) { if (e.name === 'AbortError') return; }
 clearTimeout(uhr); try { await navigator.clipboard.writeText(url); k.textContent = 'Link kopiert'; uhr = setTimeout(() => { k.textContent = steht; }, 2600); } catch { k.textContent = url.replace(/^https:\/\/|\/(\?.*)?$/g, ''); }
 }; }
-for (const a of document.querySelectorAll('.hinauf')) a.onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); const f = $('eintragen').hidden ? titel : $('mail'); f.focus({ preventScroll: true }); };
+for (const a of document.querySelectorAll('.hinauf')) a.onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); const f = $('eintragen').hidden || gefragt ? titel : $('mail'); f.focus({ preventScroll: true }); };
 if ('IntersectionObserver' in window) { document.documentElement.classList.add('js'); const o = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('da'); o.unobserve(x.target); } }), { threshold: .12 }); document.querySelectorAll('.auf').forEach(x => o.observe(x)); }
 })();
