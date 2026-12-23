@@ -112,7 +112,8 @@ const { ziel, felder, fest, json, blind } = S, werte = { mail: adresse, ...mehr,
 try { const r = await fetch(ziel, { method: 'POST', mode: blind ? 'no-cors' : 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: halt.signal, headers: { 'Content-Type': json ? 'application/json' : 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: json ? JSON.stringify(Object.fromEntries(paare)) : new URLSearchParams(paare).toString() }); if (!blind && (!r.ok || (await r.json().catch(() => null))?.success === false)) throw Error('Antwort ' + r.status); } finally { clearTimeout(u); }
 }
 return {
-offen: !!S, satz: satz[geraet || 'sonst'], dann: satz.dann, get dabei() { return dabei; }, set dabei(j) { dabei = j; },
+offen: !!S, geraet, laden: geraet === 'Android' ? '' : "",
+satz: satz[geraet || 'sonst'], dann: satz.dann, get dabei() { return dabei; }, set dabei(j) { dabei = j; },
 binde(f, werte, danach) {
 const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'), steht = k.textContent; let gefragt = '';
 const sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };
@@ -130,6 +131,8 @@ if (gut) { dabei = true; feld.blur(); danach(false); }
 },
 };
 })({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","kanton":"{$kanton}","quelle":"{$quelle}"},"json":true,"blind":false});
+const vorlage = $('#android');
+if (vorlage && anmelden.geraet === 'Android') { vorlage.previousElementSibling.replaceWith(vorlage.content.cloneNode(true)); $$('.knopf.klein').forEach(k => { k.textContent = 'Bald für Android'; k.href = '#laden'; }); }
 const melden = $('.melden');
 if (melden) {
 anmelden.binde(melden.querySelector('form'), () => ({ quelle: 'website' }), () => {

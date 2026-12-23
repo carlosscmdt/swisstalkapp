@@ -6762,15 +6762,17 @@ function settingWipe(){
 settingWipe_app();wipedState=draftPlan=null;delete mem.walk;webNeu(mem);trail=[];persist();go('start',false);note('Du startest wieder ganz unten.')
 }
 function premiumOn(){return false}
-const webKnopf=()=>D.store?`<a class="pmGo" href="${esc(D.store)}" target="_blank" rel="noopener">Im App Store laden</a>`:btn('webBald','Bald im App Store','pmGo');
+const webStore=D.store&&!(typeof anmelden!=='undefined'&&anmelden.geraet==='Android')?D.store:'',webNoch=D.store?'Bald für Android':'Bald im App Store';
+if(D.store&&!webStore){const a=document.querySelector('#leiste a:not(#zurueck)'),b=document.createElement('button');b.type='button';b.dataset.do='webBald';b.textContent=webNoch;a?.replaceWith(b)}
+const webKnopf=()=>webStore?`<a class="pmGo" href="${esc(webStore)}" target="_blank" rel="noopener">Im App Store laden</a>`:btn('webBald',webNoch,'pmGo');
 function webBald(){
-if(D.store){open(D.store,'_blank','noopener');return}
+if(webStore){open(webStore,'_blank','noopener');return}
 webMelden('A1 und A2 kannst du hier schon ganz spielen. In der App geht es weiter bis C2.','Weiterspielen')
 }
 let webEtappe=false,webGefragt=false;
 function webMelden(text,weg){
 const feld=document.querySelector('#melden')?.innerHTML;webGefragt=true;
-sheet('Bald im App Store',`<p>${text}</p>`+(feld?`<div class="webMelden">${feld}</div>${btn('dismiss',weg,'ghost')}`:primary('dismiss',weg)));
+sheet(webNoch,`<p>${text}</p>`+(feld?`<div class="webMelden">${feld}</div>${btn('dismiss',weg,'ghost')}`:primary('dismiss',weg)));
 const box=$('#overlay .webMelden');if(!box)return;
 anmelden.binde(box.querySelector('form'),()=>({quelle:'website-app'}),()=>{
 mem.webDabei=true;persist();$('#overlay .ghost').textContent='Weiterspielen';box.previousElementSibling.remove();
@@ -6779,7 +6781,7 @@ box.innerHTML='<p class="dabei" lang="gsw" tabindex="-1">Du bisch debii.</p><p r
 }
 function queueMoment(m){if(m?.type==='stage')webEtappe=true;queueMoment_app(m)}
 function webFrage(){
-const darf=()=>webEtappe&&!webGefragt&&!mem.webDabei&&!D.store&&document.querySelector('#melden')&&place==='start'&&!$('#overlay').childElementCount;
+const darf=()=>webEtappe&&!webGefragt&&!mem.webDabei&&!webStore&&document.querySelector('#melden')&&place==='start'&&!$('#overlay').childElementCount;
 if(darf())setTimeout(()=>{if(darf())webMelden('In der App geht es weiter bis C2.','Später')},1600)
 }
 function storeBuy(){webBald()}
@@ -6816,7 +6818,7 @@ return levelOpen(p.start)?text:text.replace(/<button data-do="walkReveal"[\s\S]*
 function size(){
 const flaeche=$('#showcase'),w=flaeche.clientWidth,h=flaeche.clientHeight,box=$('#case');if(!w||!h)return;
 const breit=!webDrin&&w>h*.72,frei=breit&&h>560?16:0,hoch=h-frei*2,z=scaleFactor=breit?Math.min(1.25,hoch/874):Math.min(w/402,h/620),kurz=hoch/z<828;
-box.classList.toggle('short',kurz);box.classList.toggle('frei',!!frei);box.style.height=hoch/z+'px';box.style.top=frei+'px';box.style.left=Math.max(0,(w-402*z)/2)+'px';
+box.classList.toggle('short',kurz);box.classList.toggle('flach',hoch/z<700);box.classList.toggle('frei',!!frei);box.style.height=hoch/z+'px';box.style.top=frei+'px';box.style.left=Math.max(0,(w-402*z)/2)+'px';
 box.style.setProperty('--zoom',z);box.style.setProperty('--top',(!webDrin?12:kurz?28:55)+'px');box.style.setProperty('--bottom',(kurz?12:26)+'px');
 adjustForKeyboard()
 }
