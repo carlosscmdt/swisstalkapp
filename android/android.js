@@ -1,0 +1,47 @@
+(() => {
+'use strict';
+const anmelden = (S => {
+let unterwegs = false, dabei = false;
+const satz = {"iPhone":"Wir schreiben dir, sobald die App fürs iPhone da ist.","Android":"Zuerst kommt das iPhone. Wir schreiben dir, sobald die App für Android da ist.","sonst":"Wir schreiben dir, sobald die App da ist. Zuerst kommt das iPhone.","dann":"Wir schreiben dir von info@swisstalkapp.ch, sobald die App da ist. Speichere die Adresse, damit nichts im Spam landet."}, wer = navigator.userAgent, geraet = /iPhone|iPad|iPod/.test(wer) || /Macintosh/.test(wer) && navigator.maxTouchPoints > 1 ? 'iPhone' : /Android/.test(wer) ? 'Android' : '';
+const ANBIETER = 'gmail.com googlemail.com hotmail.com hotmail.ch hotmail.de outlook.com outlook.de icloud.com gmx.ch gmx.de gmx.at gmx.net gmx.com bluewin.ch sunrise.ch hispeed.ch yahoo.com yahoo.de web.de proton.me protonmail.com'.split(' '), ECHT = ['mail.com', 'email.com', 'ymail.com'];
+const vertippt = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
+const gemeint = a => { const i = a.lastIndexOf('@') + 1, d = a.slice(i).toLowerCase(), g = !ANBIETER.includes(d) && !ECHT.includes(d) && ANBIETER.find(x => vertippt(d, x)); return g ? a.slice(0, i) + g : ''; };
+async function senden(adresse, mehr) {
+const { ziel, felder, fest, json, blind } = S, werte = { mail: adresse, ...mehr, quelle: [mehr.quelle, geraet].filter(Boolean).join(', ') }, paare = [...Object.entries(fest || {}), ...Object.entries(werte).filter(([k, v]) => felder[k] && v).map(([k, v]) => [felder[k], v])], halt = new AbortController(), u = setTimeout(() => halt.abort(), 12000);
+try { const r = await fetch(ziel, { method: 'POST', mode: blind ? 'no-cors' : 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: halt.signal, headers: { 'Content-Type': json ? 'application/json' : 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: json ? JSON.stringify(Object.fromEntries(paare)) : new URLSearchParams(paare).toString() }); if (!blind && (!r.ok || (await r.json().catch(() => null))?.success === false)) throw Error('Antwort ' + r.status); } finally { clearTimeout(u); }
+}
+return {
+offen: !!S, geraet, laden: geraet === 'Android' ? '' : "",
+satz: satz[geraet || 'sonst'], dann: satz.dann, get dabei() { return dabei; }, set dabei(j) { dabei = j; },
+binde(f, werte, danach) {
+const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'), steht = k.textContent; let gefragt = '';
+const sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };
+if (oben) oben.textContent = this.satz;
+f.onsubmit = async e => {
+e.preventDefault(); if (!S || unterwegs) return;
+const a = feld.value.trim(); if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch etwas in der Adresse.' : 'Trag hier deine E-Mail ein.', true); feld.focus(); return; }
+sag(''); if (f.webseite.value) { dabei = true; return danach(true); }
+const besser = gemeint(a); if (besser && gefragt !== a) { gefragt = a; const b = document.createElement('button'); b.type = 'button'; b.textContent = besser; b.onclick = () => { feld.value = besser; k.click(); }; sag('Meinst du ', true); m.append(b, '? Sonst nochmals senden.'); return; }
+if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
+let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
+try { await senden(a, werte()); gut = true; } catch { sag('Das hat nicht geklappt. Prüf dein Netz und versuch es nochmals.'); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; }
+if (gut) { dabei = true; feld.blur(); danach(false); }
+};
+},
+};
+})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","kanton":"{$kanton}","quelle":"{$quelle}"},"json":true,"blind":false});
+const $ = id => document.getElementById(id), form = document.querySelector('form'), titel = $('titel'), p = new URLSearchParams(location.search), n = k => (p.get(k) || '').slice(0, 60);
+const quelle = ['Android-Test', n('utm_source'), n('utm_campaign'), n('utm_content')].filter(Boolean).join(' / ');
+const kopf = (a, b) => { titel.innerHTML = `<span>${a}</span> <span>${b}</span>`; }, merke = () => { try { sessionStorage.setItem('android-test', '1'); } catch {} }, war = () => { try { return sessionStorage.getItem('android-test') === '1'; } catch { return false; } };
+const dabei = frisch => { kopf('Merci!', 'Du bist dabei.'); titel.classList.add('lang'); document.documentElement.classList.add('fertig'); $('eintragen').hidden = true; $('dabei').hidden = false; if (frisch) { scrollTo({ top: 0, behavior: 'smooth' }); titel.focus({ preventScroll: true }); } };
+if (anmelden.geraet === 'iPhone') { kopf('iPhone?', 'Hier lang.'); document.documentElement.classList.add('fertig'); $('eintragen').hidden = true; $('iphone').hidden = false; }
+else if (war()) dabei(false);
+if (form) { anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle }), () => { merke(); dabei(true); }); }
+for (const k of document.querySelectorAll('.teilen')) k.onclick = async () => {
+const url = 'https://swisstalkapp.ch/android/?utm_source=geteilt', steht = k.textContent;
+try { if (navigator.share) return await navigator.share({ title: 'SwissTalk auf Android testen', url }); await navigator.clipboard.writeText(url); k.textContent = 'Link kopiert'; } catch (e) { if (e.name === 'AbortError') return; k.textContent = 'swisstalkapp.ch/android'; }
+setTimeout(() => { k.textContent = steht; }, 2600);
+};
+for (const a of document.querySelectorAll('.hinauf')) a.onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); const f = $('eintragen').hidden ? titel : $('mail'); f.focus({ preventScroll: true }); };
+if ('IntersectionObserver' in window) { document.documentElement.classList.add('js'); const o = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('da'); o.unobserve(x.target); } }), { threshold: .12 }); document.querySelectorAll('.auf').forEach(x => o.observe(x)); }
+})();
