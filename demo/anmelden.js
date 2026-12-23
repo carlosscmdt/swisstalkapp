@@ -1,6 +1,6 @@
 const anmelden = (S => {
 let unterwegs = false, dabei = false;
-const satz = {"iPhone":"Wir schreiben dir, sobald die App fürs iPhone da ist.","Android":"Zuerst kommt das iPhone. Wir schreiben dir, sobald die App für Android da ist.","sonst":"Wir schreiben dir, sobald die App da ist. Zuerst kommt das iPhone.","dann":"Wir schreiben dir von info@swisstalkapp.ch, sobald die App da ist. Speichere die Adresse, damit nichts im Spam landet."}, wer = navigator.userAgent, geraet = /iPhone|iPad|iPod/.test(wer) || /Macintosh/.test(wer) && navigator.maxTouchPoints > 1 ? 'iPhone' : /Android/.test(wer) ? 'Android' : '';
+const satz = {"iPhone":"Wir schreiben dir, sobald die App fürs iPhone da ist.","Android":"Zuerst kommt das iPhone. Wir schreiben dir, sobald die App für Android da ist.","sonst":"Wir schreiben dir, sobald die App da ist. Zuerst kommt das iPhone.","dann":"Wir schreiben dir von info@swisstalkapp.ch, sobald die App da ist. Landet die Mail im Spam, siehst du den Start auch auf Instagram."}, wer = navigator.userAgent, geraet = /iPhone|iPad|iPod/.test(wer) || /Macintosh/.test(wer) && navigator.maxTouchPoints > 1 ? 'iPhone' : /Android/.test(wer) ? 'Android' : '';
 const ANBIETER = 'gmail.com googlemail.com hotmail.com hotmail.ch hotmail.de outlook.com outlook.de icloud.com gmx.ch gmx.de gmx.at gmx.net gmx.com bluewin.ch sunrise.ch hispeed.ch yahoo.com yahoo.de web.de proton.me protonmail.com'.split(' '), ECHT = ['mail.com', 'email.com', 'ymail.com'];
 const vertippt = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
 const gemeint = a => { const i = a.lastIndexOf('@') + 1, d = a.slice(i).toLowerCase(), g = !ANBIETER.includes(d) && !ECHT.includes(d) && ANBIETER.find(x => vertippt(d, x)); return g ? a.slice(0, i) + g : ''; };
@@ -10,7 +10,7 @@ try { const r = await fetch(ziel, { method: 'POST', mode: blind ? 'no-cors' : 'c
 }
 return {
 offen: !!S, geraet, laden: geraet === 'Android' ? '' : "",
-satz: satz[geraet || 'sonst'], dann: satz.dann, get dabei() { return dabei; }, set dabei(j) { dabei = j; },
+satz: satz[geraet || 'sonst'], dann: satz.dann, folgen: "<a class=\"knopf zweiter\" href=\"https://www.instagram.com/swisstalk_switzerland/\" rel=\"noopener\">Auf Instagram folgen</a>", get dabei() { return dabei; }, set dabei(j) { dabei = j; },
 binde(f, werte, danach) {
 const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'), steht = k.textContent; let gefragt = '';
 const sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };

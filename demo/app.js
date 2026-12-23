@@ -6776,7 +6776,7 @@ sheet(webNoch,`<p>${text}</p>`+(feld?`<div class="webMelden">${feld}</div>${btn(
 const box=$('#overlay .webMelden');if(!box)return;
 anmelden.binde(box.querySelector('form'),()=>({quelle:'website-app'}),()=>{
 mem.webDabei=true;persist();$('#overlay .ghost').textContent='Weiterspielen';box.previousElementSibling.remove();
-box.innerHTML='<p class="dabei" lang="gsw" tabindex="-1">Du bisch debii.</p><p role="status">'+anmelden.dann+'</p>';box.firstChild.focus({preventScroll:true})
+box.innerHTML='<p class="dabei" lang="gsw" tabindex="-1">Du bisch debii.</p><p role="status">'+anmelden.dann+'</p>'+anmelden.folgen;box.firstChild.focus({preventScroll:true})
 })
 }
 function queueMoment(m){if(m?.type==='stage')webEtappe=true;queueMoment_app(m)}
