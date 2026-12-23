@@ -7,9 +7,9 @@
 <meta name="description" content="How SwissTalk treats your data.">
 <link rel="canonical" href="https://swisstalkapp.ch/privacy.html"><link rel="alternate" hreflang="en" href="https://swisstalkapp.ch/privacy.html"><link rel="alternate" hreflang="de" href="https://swisstalkapp.ch/datenschutz.html">
 <meta name="theme-color" content="#0c080c"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-2oSgcihGP39j4q+NLoFV6dopQ3+BY9RCNyxm7YMFCqU='; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="icon-180.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="SwissTalk"><meta property="og:locale" content="en_GB"><meta property="og:url" content="https://swisstalkapp.ch/privacy.html"><meta property="og:title" content="Privacy, SwissTalk"><meta property="og:description" content="How SwissTalk treats your data."><meta property="og:image" content="https://swisstalkapp.ch/teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Eine Kuh aus Filz steht über einem Bergsteiger. Hinter ihr das Matterhorn. Sie fragt: Passwort?"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SwissTalk"><meta property="og:locale" content="en_GB"><meta property="og:url" content="https://swisstalkapp.ch/privacy.html"><meta property="og:title" content="Privacy, SwissTalk"><meta property="og:description" content="How SwissTalk treats your data."><meta property="og:image" content="https://swisstalkapp.ch/teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A felt cow stands above a climber, with the Matterhorn behind her. She asks for the password."><meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:dark;--tief:#0c080c;--abend:#ffb48a;--rand:max(20px,min(6vw,88px))}
 *{box-sizing:border-box}
 html{background:var(--tief);-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -23,7 +23,7 @@ img,svg{display:block}h1,h2,h3,p,ul{margin:0}a{color:#fff;text-decoration-color:
 .titel{position:relative}h1{font-size:clamp(40px,10.6vw,112px);font-weight:740;letter-spacing:-.052em;line-height:.96;hyphens:auto;overflow-wrap:anywhere}.ab{margin-top:14px;font-size:17px;color:#ffffffd9}
 main{max-width:calc(720px + 2*var(--rand));padding:6px var(--rand) 30px}section{padding-top:44px;scroll-margin-top:20px}
 h2{color:#fff;font-size:clamp(27px,3.4vw,38px);font-weight:720;letter-spacing:-.042em;line-height:1.06}h3{margin-top:26px;color:#fff;font-size:20px;font-weight:660;letter-spacing:-.028em;line-height:1.25}
-section>p,section>ul{margin-top:12px}.lead{font-size:21px;line-height:1.42;color:#fff}.small{font-size:16px;color:#ffffffb8}ul{padding-left:20px}li{margin-top:8px}li::marker{color:#ffffff80}
+section>p,section>ul{margin-top:12px}#schalter button{min-height:48px;margin:4px 0;padding:0 20px;border:0;border-radius:14px;background:#ffffff24;color:#fff;font:inherit;font-size:17px;font-weight:620;letter-spacing:-.02em;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}.lead{font-size:21px;line-height:1.42;color:#fff}.small{font-size:16px;color:#ffffffb8}ul{padding-left:20px}li{margin-top:8px}li::marker{color:#ffffff80}
 mark{background:var(--abend);color:#2a1008;border-radius:5px;padding:1px 6px;font-weight:650}
 footer{border-top:1px solid #ffffff24;margin-top:34px;padding:16px var(--rand) calc(env(safe-area-inset-bottom) + 34px)}nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{display:flex;align-items:center;min-height:44px;font-size:16px;color:#ffffffc2;text-decoration:none}nav a:hover{color:#fff;text-decoration:underline}</style>
 </head>
@@ -52,9 +52,9 @@ footer{border-top:1px solid #ffffff24;margin-top:34px;padding:16px var(--rand) c
 <li>results and dates of your self-tests</li>
 <li>settings such as appearance, sounds and reminder</li>
 </ul>
-<p>This information is kept in the app's storage. The Home Screen widget only receives your streak, today's minutes and one phrase from the course.</p>
+<p>This information is kept in the app's storage. The Home Screen widget receives your streak, today's minutes, your daily goal, your mountain, dialect and language, and one phrase from the course.</p>
 <p>If you back up your iPhone with iCloud or a computer, the backup may include your progress. That backup belongs to you. We have no access to it.</p>
-<p>You delete everything by starting over in the app's settings or by deleting the app from your iPhone.</p>
+<p>If you start over in the app's settings, your progress is gone. Language, appearance and sounds stay. If you delete the app, everything is gone.</p>
 </section>
 <section>
 <h2>Microphone</h2>
@@ -70,7 +70,7 @@ footer{border-top:1px solid #ffffff24;margin-top:34px;padding:16px var(--rand) c
 </section>
 <section>
 <h2>Reminders</h2>
-<p>There is only a reminder if you switch it on. Your iPhone schedules it by itself. No message goes through a server.</p>
+<p>There is only a reminder if you switch it on. Your iPhone schedules it by itself. No message goes through a server. If you have allowed notifications, the app also sends one note two days before your free week ends.</p>
 </section>
 <section>
 <h2>Sharing and PDF</h2>
@@ -87,15 +87,27 @@ footer{border-top:1px solid #ffffff24;margin-top:34px;padding:16px var(--rand) c
 </section>
 <section>
 <h2>Signing up for the app</h2>
-<p>On this website you can enter your email address: on the home page, in the app in your browser and after the cow test. We then write to you as soon as the app is out.</p>
-<p>We store your address and where you signed up. In the cow test we also store the altitude you reached, the canton you tapped and the ad that brought you here. UAB Sender.lt (Sender.net), Vilnius, Lithuania stores this and sends the emails for us. When you sign up, the service also sees technical details such as your IP address.</p>
-<p>We only do this with your consent. You withdraw it with the unsubscribe link in every email or by writing to us. If you ask, we delete your address completely.</p>
+<p>On this website you can enter your email address: on the home page, in the app in your browser and after the cow test. We then write to you as soon as the app is out. The iPhone comes first, then Android.</p>
+<p>We store your address, where you signed up and whether you use an iPhone or an Android phone. Tablets count too. In the cow test we also store the altitude you reached, the canton you tapped and the ad that brought you here. UAB Sender.lt (Sender.net), Vilnius, Lithuania stores this and sends the emails for us. When you sign up, the service also sees technical details such as your IP address.</p>
+<p>In the cow test your browser remembers your result and the address you typed until you close the tab.</p>
+<p>We only do this with your consent. You withdraw it with the unsubscribe link in every email or by writing to us. We keep your address until you unsubscribe. If you ask, we delete it completely.</p>
 </section>
-<section>
-<h2>Measuring with Meta</h2>
-<p>We advertise on Instagram and Facebook. In the cow test we ask whether we may measure which ad brought you here. Only after a yes does the page load the Meta pixel from Meta Platforms Ireland Ltd., Ireland. Before that, nothing goes to Meta.</p>
-<p>Meta then learns that you opened the page, started the test and signed up, along with technical details such as IP address and browser. Meta may set cookies and link this to your account, including in the USA. We do not give Meta your email address.</p>
-<p>Your answer is valid until you close the tab. You delete Meta's cookies in your browser settings.</p>
+<section id="messung">
+<h2>Measurement with Meta</h2>
+<p>We advertise on Instagram and Facebook. In the cow test we ask whether we may measure with Meta which ad brought you here. Only after a yes does the page load the Meta pixel from Meta Platforms Ireland Ltd., Ireland. Before that, nothing goes to Meta.</p>
+<p>Meta then learns that you opened the page, started the test and signed up, along with technical details such as IP address and browser. Meta may set cookies and link this to your account, including in the USA. Meta also uses this information to choose and show ads. We do not give Meta your email address.</p>
+<p>You can object with «Nein» (no) in the test, in <a href="https://accountscenter.facebook.com/ad_preferences">Meta's ad settings</a> and at <a href="https://www.youronlinechoices.eu">youronlinechoices.eu</a>.</p>
+<p>Your answer is valid until you close the tab. If you tapped «Ja» (yes), you can turn measurement off again here. You delete Meta's cookies in your browser settings.</p>
+<p id="schalter" role="status"><button type="button" hidden>Turn off measurement</button><span hidden>Measurement is off in this tab.</span></p>
+<script>(() => {
+const [knopf, aus] = document.getElementById('schalter').children, zeige = () => { let v = ''; try { v = sessionStorage.getItem('messen'); } catch {} knopf.hidden = v !== 'ja'; aus.hidden = v === 'ja'; };
+knopf.onclick = () => {
+sessionStorage.setItem('messen', 'nein'); const ort = location.hostname;
+for (const name of ['_fbp', '_fbc']) for (const d of ['', `;domain=${ort}`, `;domain=.${ort}`]) document.cookie = `${name}=;path=/;max-age=0${d}`;
+zeige();
+};
+addEventListener('pageshow', zeige); zeige();
+})();</script>
 </section>
 <section>
 <h2>This website</h2>
@@ -109,7 +121,7 @@ footer{border-top:1px solid #ffffff24;margin-top:34px;padding:16px var(--rand) c
 </section>
 <section>
 <h2>Changes</h2>
-<p>If the app changes, we update this page. The date at the top shows since when this version applies.</p>
+<p>If the app changes, we update this page. The date at the top shows when this version took effect.</p>
 </section>
 
 </main>
