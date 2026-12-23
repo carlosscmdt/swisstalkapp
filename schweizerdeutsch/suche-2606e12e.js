@@ -29,7 +29,7 @@ if (satz) { const s = neu('p', 'bsp'); s.append(neu('span', '', satz, true)); if
 if (!w[a]) li.append(neu('p', 'auch', `Das ist ${NAME[ort === 'zh' ? 'be' : 'zh']}. Auf ${NAME[ort]} fehlt uns das Wort noch.`)); else if (w[b] && w[b] !== w[a]) { const s = neu('p', 'auch', `${ort === 'zh' ? 'Bärndütsch' : 'Züridütsch'}: `); s.append(neu('span', '', w[b], true)); li.append(s); }
 return li;
 }));
-stand.textContent = alle.length ? `${alle.length > 24 ? 'Die besten 24 von ' + alle.length + ' Treffern' : alle.length + ' Treffer'} auf ${NAME[ort]}.` : 'Kein Treffer. Versuch es mit der Grundform, zum Beispiel «Karotte» statt «Karotten».';
+stand.textContent = alle.length ? `${alle.length > 24 ? 'Die besten 24 von ' + alle.length + ' Treffern' : alle.length + ' Treffer'} auf ${NAME[ort]}.` : `Kein Treffer. Versuch es mit der Grundform, zum Beispiel «Karotte» statt «Karotten»${q('.stand.ganz') ? ', oder mit dem Übersetzer' : ''}.`;
 }
 const hol = () => { if (hol.lief) return; hol.lief = true; const s = d.createElement('script'); s.src = feld.dataset.worte; s.onload = () => { daten = window.WORTE.map(w => ({ d: w, f: [w[0], w[1], w[2]].filter(Boolean).flatMap(t => [[platt(t), 0], [kahl(t), 1]]).flatMap(([t, e]) => [[t, e], [t.replace(/^(der|die|das|einen|eine|ein|de|dr|d|s|ds|en|es|e|ne|sich|sech) /, ''), e]]) })); suche(); }; d.head.append(s); };
 feld.addEventListener('focus', hol); feld.addEventListener('input', () => { hol(); suche(); }); (window.requestIdleCallback || setTimeout)(hol); zeigeOrt(); suche();
