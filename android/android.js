@@ -39,8 +39,9 @@ const $ = id => document.getElementById(id), form = document.querySelector('form
 const quelle = ['Android-Test', n('utm_source'), n('utm_campaign'), n('utm_content')].filter(Boolean).join(' / ');
 const kopf = (a, b) => { titel.innerHTML = `<span>${a}</span> <span>${b}</span>`; }, merke = () => { try { sessionStorage.setItem('android-test', '1'); } catch {} }, war = () => { try { return sessionStorage.getItem('android-test') === '1'; } catch { return false; } };
 const dabei = frisch => { kopf('Merci!', 'Du bist dabei.'); titel.classList.add('lang'); document.documentElement.classList.add('fertig'); $('eintragen').hidden = true; $('dabei').hidden = false; if (frisch) { scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); titel.focus({ preventScroll: true }); } };
-if (anmelden.geraet === 'iPhone') { kopf('iPhone?', 'Hier lang.'); document.documentElement.classList.add('fertig'); $('eintragen').hidden = true; $('iphone').hidden = false; }
-else if (war()) dabei(false);
+if (war()) dabei(false);
+else if (anmelden.geraet === 'iPhone') { const wechsel = eigen => { kopf(...eigen ? ['iPhone?', 'Hier lang.'] : ['Android?', 'Du zuerst.']); document.documentElement.classList.toggle('fertig', eigen); $('eintragen').hidden = eigen; $('iphone').hidden = !eigen; };
+wechsel(true); $('auch').onclick = () => { wechsel(false); $('mail').focus({ preventScroll: true }); }; }
 if (form) { anmelden.nurGoogle = true; anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle }), () => { merke(); dabei(true); });
 if (!$('mail').value) try { $('mail').value = JSON.parse(sessionStorage.getItem('resultat')).getippt || ''; } catch {} }
 for (const k of document.querySelectorAll('.teilen')) { const url = 'https://swisstalkapp.ch/android/?utm_source=geteilt', steht = k.textContent; let uhr; k.onclick = async () => {
