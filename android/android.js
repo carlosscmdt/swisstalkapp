@@ -26,7 +26,7 @@ if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch et
 sag(''); if (f.webseite.value) { dabei = true; return danach(true); }
 const neu = gefragt !== a, frage = neu || Date.now() - seit < 900, merke = () => { if (neu) seit = Date.now(); gefragt = a; };
 const besser = gemeint(a); if (besser && frage) { merke(); const b = document.createElement('button'); b.type = 'button'; b.textContent = besser; b.onclick = () => { feld.value = besser; k.click(); }; sag('Meinst du ', true); m.append(b, '? Sonst nochmals senden.'); return; }
-if (this.nurGoogle && frage && !/@(gmail|googlemail)\.com$/i.test(a)) { merke(); return sag('Steht diese Adresse so im Play Store? Dann nochmals senden.', true); }
+if (this.nurGoogle && frage && !/@(gmail|googlemail)\.com$/i.test(a)) { merke(); return sag('Steht diese Adresse so im Play Store? Dann tippe nochmals auf «' + steht + '».', true); }
 if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
 let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
 try { await senden(a, werte()); gut = true; } catch { sag(`Das hat nicht geklappt. Versuch es nochmals oder schreib an ${satz.dann.match(/\S+@[\w.]+\w/)[0]}.`); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; if (!gut) k.focus({ preventScroll: true }); }
@@ -56,7 +56,7 @@ const kopf = (a, b) => { titel.innerHTML = `<span>${a}</span> <span>${b}</span>`
 const schritt = $('gruppe') && (anmelden.geraet === 'iPhone' ? 'fern' : 'gruppe');
 let weit = 0; try { weit = +sessionStorage.getItem('android-test') || 0; } catch {}
 if (!weit && schritt && p.has('weiter')) weit = 1;
-let neu = '';
+let neu = '', gesendet = '';
 if (p.has('nochmals')) { weit = 0; neu = ' / korrigiert'; try { sessionStorage.removeItem('android-test'); history.replaceState(null, '', location.pathname); } catch {} }
 const zeig = (id, a, b, frisch) => { kopf(a, b); titel.classList.add('lang'); document.documentElement.classList.add('fertig'); for (const x of document.querySelectorAll('.erst .fuss')) x.hidden = x.id !== id; if (frisch) { scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); titel.focus({ preventScroll: true }); } };
 const dabei = (n, frisch) => { weit = schritt ? n : 2; try { sessionStorage.setItem('android-test', weit); } catch {} if (schritt && (app || p.has('weiter'))) try { history.replaceState(null, '', app ? '?weiter' : location.pathname); } catch {} weit < 2 ? zeig(schritt, 'Merci!', 'Eins noch.', frisch) : zeig('dabei', 'Merci!', 'Du bist dabei.', frisch); };
@@ -64,12 +64,13 @@ const app = gruppe('https://swisstalkapp.ch/android/?weiter', () => { if (weit =
 if (app || anmelden.geraet === 'iPhone') for (const a of document.querySelectorAll('#dabei [href="test/#annehmen"]')) a.href = 'test/';
 const notiert = $('notiert');
 const zeigAdresse = a => { if (!notiert) return; const b = notiert.querySelector('b'); b.replaceChildren(...a.split(/(?=[@.\-_])/).flatMap((x, i) => i ? [document.createElement('wbr'), x] : [x])); b.parentElement.classList.toggle('lang', a.length > 24); notiert.hidden = !a; document.documentElement.classList.toggle('mit', !!a); };
-if (notiert) notiert.querySelector('button').onclick = () => { neu = ' / korrigiert'; zeigAdresse(''); kopf('Android?', 'Du zuerst.'); titel.classList.remove('lang'); document.documentElement.classList.remove('fertig'); for (const x of document.querySelectorAll('.erst .fuss')) x.hidden = x.id !== 'eintragen'; scrollTo(0, 0); $('mail').focus({ preventScroll: true }); $('mail').select(); };
+if (notiert) notiert.querySelector('button').onclick = () => { neu = ' / korrigiert' + gesendet; zeigAdresse(''); kopf('Android?', 'Du zuerst.'); titel.classList.remove('lang'); document.documentElement.classList.remove('fertig'); for (const x of document.querySelectorAll('.erst .fuss')) x.hidden = x.id !== 'eintragen'; scrollTo(0, 0); $('mail').focus({ preventScroll: true }); $('mail').select(); };
 for (const k of document.querySelectorAll('.drin')) k.onclick = () => dabei(2, true);
 if (weit) dabei(weit, false);
 else if (anmelden.geraet === 'iPhone') { const wechsel = eigen => { kopf(...eigen ? ['iPhone?', 'Hier lang.'] : ['Android?', 'Du zuerst.']); document.documentElement.classList.toggle('fertig', eigen); $('eintragen').hidden = eigen; $('iphone').hidden = !eigen; };
 wechsel(true); $('auch').onclick = () => { wechsel(false); $('mail').focus({ preventScroll: true }); }; }
-if (form) { anmelden.nurGoogle = true; anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle: quelle + neu }), () => { zeigAdresse($('mail').value); dabei(1, true); });
+if (form) { anmelden.nurGoogle = true; anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle: quelle + neu }), () => { gesendet = ' statt ' + new Date().toTimeString().slice(0, 5); zeigAdresse($('mail').value); dabei(1, true); });
+const m = $('meldung'); new MutationObserver(() => { if (m.textContent) m.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' }); }).observe(m, { childList: true });
 if (!$('mail').value) try { $('mail').value = JSON.parse(sessionStorage.getItem('resultat')).getippt || ''; } catch {} }
 for (const k of document.querySelectorAll('.teilen')) { const url = k.dataset.was || 'https://swisstalkapp.ch/android/?utm_source=geteilt', steht = k.textContent; let uhr; k.onclick = async () => {
 if (navigator.share) try { return await navigator.share({ title: 'SwissTalk auf Android testen', url }); } catch (e) { if (e.name === 'AbortError') return; }
