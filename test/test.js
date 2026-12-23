@@ -169,7 +169,7 @@ async function nebel(w, f) { const e = id('nebel'); if (still.matches) return f(
 const sofort = f => { f(); for (const e of [hinten, tafel]) for (const a of e.getAnimations({ subtree: true })) a.finish(); };
 let getippt = ''; const sichern = () => { const f = id('mail'); if (f) getippt = f.value; merk.setze('resultat', JSON.stringify({ antworten, getippt, dabei: anmelden.dabei })); };
 addEventListener('pagehide', () => { const f = id('mail'); if (f) { sichern(); f.blur(); } });
-const herkunft = () => [kampagne.utm_source, kampagne.utm_content || kampagne.utm_campaign].join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'kuh-test';
+const herkunft = () => [kampagne.utm_content && /^(fb|ig|msg|an|th)$/.test(kampagne.utm_source) ? 'meta' : kampagne.utm_source, kampagne.utm_content || kampagne.utm_campaign].join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'kuh-test';
 const imStore = () => `<a class="knopf" id="laden" href="${anmelden.laden}${EIN.pt ? `?pt=${EIN.pt}&amp;ct=${herkunft()}&amp;mt=8` : ''}">Im App Store laden</a>`;
 const ziel = los(async (neuDa, wieder) => {
 const w = neu(), s = stufe(FRAGEN.length) || 1, b = BERGE[s - 1]; bergHolen(b); vorschau.holen(b); if (neuDa) weiter('ziel'); sichern();

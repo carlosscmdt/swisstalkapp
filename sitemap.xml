@@ -1,11 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://swisstalkapp.ch/</loc></url>
-<url><loc>https://swisstalkapp.ch/test/</loc></url>
-<url><loc>https://swisstalkapp.ch/datenschutz.html</loc></url>
-<url><loc>https://swisstalkapp.ch/nutzungsbedingungen.html</loc></url>
-<url><loc>https://swisstalkapp.ch/support.html</loc></url>
-<url><loc>https://swisstalkapp.ch/privacy.html</loc></url>
-<url><loc>https://swisstalkapp.ch/terms.html</loc></url>
-<url><loc>https://swisstalkapp.ch/support-en.html</loc></url>
+<url><loc>https://swisstalkapp.ch/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/zuerichdeutsch/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/berndeutsch/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/begruessung/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/danke/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/frohe-weihnachten/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/gipfeli/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/gruezi/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/guten-morgen/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/gutes-neues-jahr/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/rueebli/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/uhrzeit/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/wochentage/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/zahlen/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/znueni/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/test/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/datenschutz.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/nutzungsbedingungen.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/support.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/terms.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://swisstalkapp.ch/support-en.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
