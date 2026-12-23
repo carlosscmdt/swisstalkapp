@@ -7,7 +7,7 @@
 <meta name="description" content="Wie SwissTalk mit deinen Daten umgeht.">
 <link rel="canonical" href="https://swisstalkapp.ch/datenschutz.html"><link rel="alternate" hreflang="de" href="https://swisstalkapp.ch/datenschutz.html"><link rel="alternate" hreflang="en" href="https://swisstalkapp.ch/privacy.html">
 <meta name="theme-color" content="#0c080c"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-2oSgcihGP39j4q+NLoFV6dopQ3+BY9RCNyxm7YMFCqU='; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SwissTalk"><meta property="og:locale" content="de_CH"><meta property="og:url" content="https://swisstalkapp.ch/datenschutz.html"><meta property="og:title" content="Datenschutz, SwissTalk"><meta property="og:description" content="Wie SwissTalk mit deinen Daten umgeht."><meta property="og:image" content="https://swisstalkapp.ch/teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Eine Kuh aus Filz steht über einem Bergsteiger. Hinter ihr das Matterhorn. Sie fragt: Passwort?"><meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:dark;--tief:#0c080c;--abend:#ffb48a;--rand:max(20px,min(6vw,88px))}
@@ -92,26 +92,9 @@ footer{border-top:1px solid #ffffff24;margin-top:34px;padding:16px var(--rand) c
 <p>Im Kuh-Test merkt sich dein Browser dein Resultat und die eingetippte Adresse, bis du den Tab schliesst.</p>
 <p>Wir tun das nur mit deiner Einwilligung. Du ziehst sie zurück mit dem Abmelde-Link in jeder Mail oder mit einer Nachricht an uns. Wir behalten deine Adresse, bis du dich abmeldest. Auf Wunsch löschen wir sie ganz.</p>
 </section>
-<section id="messung">
-<h2>Messung mit Meta</h2>
-<p>Wir werben auf Instagram und Facebook. Im Kuh-Test fragen wir dich, ob wir mit Meta messen dürfen, welche Anzeige dich hergebracht hat. Nur nach einem Ja lädt die Seite den Meta-Pixel von Meta Platforms Ireland Ltd., Irland. Vorher geht nichts an Meta.</p>
-<p>Meta erfährt dann, dass du die Seite geöffnet, den Test begonnen und dich angemeldet hast. Dazu kommen technische Angaben wie IP-Adresse und Browser. Meta kann Cookies setzen und die Angaben mit deinem Konto verbinden, auch in den USA. Meta nutzt diese Angaben auch, um Werbung auszuwählen und zu zeigen. Deine E-Mail-Adresse geben wir Meta nicht.</p>
-<p>Widersprechen kannst du mit «Nein» beim Test, in den <a href="https://accountscenter.facebook.com/ad_preferences">Werbeeinstellungen von Meta</a> und auf <a href="https://www.youronlinechoices.eu">youronlinechoices.eu</a>.</p>
-<p>Deine Antwort gilt, bis du den Tab schliesst. Hast du «Ja» getippt, kannst du die Messung hier wieder ausschalten. Cookies von Meta löschst du in den Einstellungen deines Browsers.</p>
-<p id="schalter" role="status"><button type="button" hidden>Messung ausschalten</button><span hidden>In diesem Tab ist die Messung ausgeschaltet.</span></p>
-<script>(() => {
-const [knopf, aus] = document.getElementById('schalter').children, zeige = () => { let v = ''; try { v = sessionStorage.getItem('messen'); } catch {} knopf.hidden = v !== 'ja'; aus.hidden = v === 'ja'; };
-knopf.onclick = () => {
-sessionStorage.setItem('messen', 'nein'); const ort = location.hostname;
-for (const name of ['_fbp', '_fbc']) for (const d of ['', `;domain=${ort}`, `;domain=.${ort}`]) document.cookie = `${name}=;path=/;max-age=0${d}`;
-zeige();
-};
-addEventListener('pageshow', zeige); zeige();
-})();</script>
-</section>
 <section>
 <h2>Diese Webseite</h2>
-<p>Diese Webseite setzt keine Cookies und lädt nichts von anderen Anbietern. Ausgenommen sind die Anmeldung und die Messung im Kuh-Test, wie oben beschrieben. Sie liegt bei GitHub, Inc., USA. Der Anbieter kann beim Aufruf technische Angaben wie die IP-Adresse protokollieren.</p>
+<p>Diese Webseite setzt keine Cookies und lädt nichts von anderen Anbietern. Ausgenommen ist die Anmeldung, wie oben beschrieben. Sie liegt bei GitHub, Inc., USA. Der Anbieter kann beim Aufruf technische Angaben wie die IP-Adresse protokollieren.</p>
 <p>Wenn du die App hier ausprobierst, bleibt dein Lernstand in deinem Browser. In den Einstellungen löschst du ihn mit «Von vorn beginnen». Aufnahmen bleiben auch im Browser und sind weg, sobald du die Übung verlässt.</p>
 </section>
 <section>
