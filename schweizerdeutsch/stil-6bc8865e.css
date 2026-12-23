@@ -13,11 +13,14 @@ button,input{font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:
 .marke{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}.marke svg{width:30px;height:30px;border-radius:7px;flex:none}.marke span{display:flex;flex-direction:column}.marke b{font-size:18px;font-weight:740;letter-spacing:-.035em;line-height:1.05}.marke small{font-size:12px;white-space:nowrap;line-height:1.2;letter-spacing:-.01em;font-weight:520;color:#ffffffe0}
 .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border-radius:18px;background:var(--abend);color:var(--tinte);font-size:19px;font-weight:700;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}.knopf:hover{background:#ffc3a2}
 .knopf.klein{min-height:44px;padding:0 15px;border-radius:14px;font-size:15px;letter-spacing:-.025em}
+.dateien{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.dateien .knopf{flex-direction:column;min-height:76px;line-height:1.2}.dateien small{margin-top:3px;font-size:15px;font-weight:560;letter-spacing:-.01em}
+@media (max-width:560px){.dateien .knopf{width:100%}}
 @media (max-width:389px){.marke small{display:none}}
 @media (min-width:760px){.vorne{padding:128px var(--rand) 54px}}
 .titel{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(92vh,900px);min-height:min(92svh,900px);padding:150px var(--rand) 58px;overflow:hidden;isolation:isolate}
 .titel .foto,.titel .foto img{position:absolute;inset:0;width:100%;height:100%}.titel .foto{z-index:-1}.titel .foto img{object-fit:cover;object-position:50% 40%}
 .titel .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(#170b1cb8,#170b1c73 110px,#170b1c00 240px),linear-gradient(#0c080c00 24%,#0c080c73 60%,#0c080cd9)}
+@media (max-width:899px){.titel:not(.film) h1{position:relative}.titel:not(.film) h1:before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--rand));right:calc(-1*var(--rand));top:-120px;bottom:-60vh;pointer-events:none;background:linear-gradient(#0c080c00,#0c080c78 120px,#0c080c8c)}}
 .titel h1{font-size:min(calc((100vw - 2*var(--rand))/(.56*var(--n,8))),24vw,30vh,250px)}.titel h1 .gross{display:block;padding-bottom:.1em}
 .titel .ort{display:block;font-size:16px;font-weight:620;letter-spacing:-.02em;line-height:1.3}.titel .ort~.ort{margin-top:.9em}
 .titel .hoch{display:block;margin-top:.6em;font-size:clamp(23px,2.6vw,38px);font-weight:640;letter-spacing:-.035em;line-height:1.12;color:var(--abend)}
@@ -46,13 +49,15 @@ button,input{font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:
 .saetze{margin-top:clamp(28px,4vw,56px)}.saetze li{display:grid;gap:14px;padding:clamp(24px,2.8vw,40px) 0;border-top:1px solid var(--linie)}
 .saetze .sagt{font-size:clamp(27px,3.3vw,50px);font-weight:680;letter-spacing:-.042em;line-height:1.08;text-wrap:balance}.saetze .wo{color:var(--weich);margin-bottom:5px}.saetze .deutsch{font-size:clamp(18px,1.4vw,22px);color:var(--abend);font-weight:540;letter-spacing:-.02em}
 @media (min-width:760px){.saetze li{grid-template-columns:1fr 1fr;column-gap:48px}.saetze .deutsch{grid-column:1/-1}}
-.abschnitte{display:grid;gap:var(--luft)}
+.abschnitte{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--luft)}
 .abschnitt>p,.abschnitt>ul.punkte{max-width:36em;margin-top:20px;font-size:clamp(18px,1.35vw,21px);line-height:1.5;color:#ffffffe0;text-wrap:pretty}.abschnitt h2+p{margin-top:24px}
 .punkte li{position:relative;padding-left:22px;margin-top:10px}.punkte li:before{content:"";position:absolute;left:2px;top:.68em;width:7px;height:2px;background:var(--abend)}
 .liste{margin-top:clamp(26px,3vw,44px)}.liste>li{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding:18px 0;border-top:1px solid var(--linie)}
 .liste .de{grid-column:1/-1;font-size:17px;color:var(--weich)}.liste .m{font-size:clamp(23px,2.1vw,32px);font-weight:690;letter-spacing:-.038em;line-height:1.12}.liste .m small{display:block;font-size:14px;font-weight:560;letter-spacing:-.01em;color:var(--weich);margin-bottom:2px}.liste .bsp{grid-column:1/-1;margin-top:5px;font-size:16.5px;line-height:1.4;color:#ffffffd9}.liste .bsp i{font-style:normal;color:var(--weich)}
 @media (min-width:900px){.liste>li{grid-template-columns:.8fr 1fr 1fr;align-items:baseline;gap:4px 32px;padding:20px 0}.liste .de{grid-column:1;font-size:19px}.liste .bsp{grid-column:2/-1;font-size:17.5px}}
 .tafel{margin-top:28px;overflow-x:auto;max-width:100%}.tafel table{border-collapse:collapse;width:100%;font-size:clamp(17px,1.4vw,21px);line-height:1.3}.tafel th{font-size:15px;font-weight:600;color:var(--weich);text-align:left;padding:0 18px 12px 0}.tafel td{border-top:1px solid var(--linie);padding:15px 18px 15px 0;vertical-align:top}.tafel td:first-child{color:var(--weich)}.tafel td+td{font-weight:640;letter-spacing:-.025em}
+.liste>li{overflow-wrap:anywhere}
+@media(max-width:480px){.tafel table{font-size:16px}.tafel th{padding-right:12px}.tafel td{padding:13px 12px 13px 0}.tafel td:first-child{hyphens:auto}}
 .raten{isolation:isolate;overflow:hidden;overflow:clip;padding-bottom:calc(var(--luft) + 28px)}.raten .foto,.raten .foto img{position:absolute;inset:0;width:100%;height:100%}.raten .foto{z-index:-1}.raten .foto img{object-fit:cover;object-position:50% 60%}.raten .foto:after{content:"";position:absolute;inset:0;background:#0c080c80}
 .raten details{border-top:1px solid #ffffff40}.raten summary{cursor:pointer;padding:22px 0;font-size:clamp(22px,2vw,30px);font-weight:680;letter-spacing:-.035em;line-height:1.15}.raten details p{padding:0 0 24px;font-size:19px}.raten .ohne{margin-top:34px}
 .runde{margin-top:clamp(20px,2.4vw,34px);min-height:360px}.runde .frage{font-size:clamp(25px,2.8vw,42px);font-weight:680;letter-spacing:-.04em;line-height:1.08;text-wrap:balance}.runde .frage:focus{outline:0}
