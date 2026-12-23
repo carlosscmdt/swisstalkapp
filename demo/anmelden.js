@@ -24,7 +24,7 @@ if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch et
 sag(''); if (f.webseite.value) { dabei = true; return danach(true); }
 const neu = gefragt !== a, frage = neu || Date.now() - seit < 900, merke = () => { if (neu) seit = Date.now(); gefragt = a; };
 const besser = gemeint(a); if (besser && frage) { merke(); const b = document.createElement('button'); b.type = 'button'; b.textContent = besser; b.onclick = () => { feld.value = besser; k.click(); }; sag('Meinst du ', true); m.append(b, '? Sonst nochmals senden.'); return; }
-if (this.nurGoogle && frage && !/@(gmail|googlemail)\.com$/i.test(a)) { merke(); return sag('Steht diese Adresse so im Play Store? Dann tippe nochmals auf «' + steht + '».', true); }
+if (this.nurGoogle && frage && !/@(gmail|googlemail)\.com$/i.test(a)) { merke(); return sag('Es geht nur mit der Adresse aus deinem Play Store. Ist es diese? Dann tippe nochmals auf «' + steht + '».', true); }
 if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
 let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
 try { await senden(a, werte()); gut = true; } catch { sag(`Das hat nicht geklappt. Versuch es nochmals oder schreib an ${satz.dann.match(/\S+@[\w.]+\w/)[0]}.`); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; if (!gut) k.focus({ preventScroll: true }); }
