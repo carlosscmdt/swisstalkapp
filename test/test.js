@@ -16,10 +16,15 @@ const neu = () => { const ich = ++lauf; return async x => { const r = await (typ
 const los = f => (...a) => f(...a).catch(e => { if (e !== HALT) throw e; });
 const oderTippen = ms => new Promise(r => { const f = () => { clearTimeout(u); removeEventListener('pointerdown', f); r(); }, u = setTimeout(f, ms); setTimeout(() => addEventListener('pointerdown', f), 350); });
 const ton = {
-an: true, puffer: {}, ctx: null, regler: null,
+an: true, dran: false, puffer: {}, ctx: null, regler: null,
 async holen() { const b = await (await fetch('ton.pack?' + TON.stand)).arrayBuffer(), D = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100); let o = 0; await Promise.all(TON.teile.map(([n, l]) => { const s = b.slice(o, o += l); return new Promise((ok, no) => D.decodeAudioData(s, ok, no)).then(p => { this.puffer[n] = p; }, () => {}); })); },
-wecken() { try { if (!this.ctx) { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.regler = this.ctx.createGain(); this.regler.connect(this.ctx.destination); } if (this.ctx.state !== 'running') this.ctx.resume(); } catch {} },
-spiel(n, { laut = 1, tempo = 1, in: spaeter = 0 } = {}) { const p = this.puffer[n]; if (!p || !this.an || !this.ctx || document.hidden) return; const q = this.ctx.createBufferSource(), g = this.ctx.createGain(); q.buffer = p; q.playbackRate.value = tempo; g.gain.value = laut; q.connect(g).connect(this.regler); q.start(this.ctx.currentTime + spaeter); this.laufen.add(q); q.onended = () => this.laufen.delete(q); },
+wecken() { this.dran = true; this.stelle(); }, schlafen() { this.dran = false; this.stelle(); },
+stelle() {
+const soll = this.dran && this.an && !document.hidden; try { if (navigator.audioSession) navigator.audioSession.type = soll ? 'playback' : 'auto'; } catch {}
+if (!soll) { this.ruhe(); try { this.ctx?.suspend().catch(() => {}); } catch {} return; }
+try { if (!this.ctx) { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.regler = this.ctx.createGain(); this.regler.connect(this.ctx.destination); } if (this.ctx.state !== 'running') this.ctx.resume(); } catch {}
+},
+spiel(n, { laut = 1, tempo = 1, in: spaeter = 0, danach } = {}) { const p = this.puffer[n]; if (!p || !this.an || !this.ctx || document.hidden) return void danach?.(); const q = this.ctx.createBufferSource(), g = this.ctx.createGain(); q.buffer = p; q.playbackRate.value = tempo; g.gain.value = laut; q.connect(g).connect(this.regler); q.start(this.ctx.currentTime + spaeter); this.laufen.add(q); q.onended = () => { if (this.laufen.delete(q)) danach?.(); }; },
 laufen: new Set(), ruhe() { for (const q of this.laufen) try { q.stop(); } catch {} this.laufen.clear(); },
 };
 const zittern = ms => { try { ton.an && navigator.vibrate?.(ms); } catch {} };
@@ -99,9 +104,9 @@ function wortWeg(gut) { if (still.matches) return; document.querySelectorAll('.w
 const zeige = html => { tafel.innerHTML = html; }, fokus = s => $(s)?.focus({ preventScroll: true }), stand = id('stand'), setzeStand = s => { stand.textContent = punkt(hoehe(s)) + ' m'; stand.setAttribute('aria-label', `Du bist auf ${punkt(hoehe(s))} Metern`); };
 const weiter = (k, n) => { history.pushState({ k, n }, ''); };
 function grund() { document.documentElement.classList.remove('lang'); scrollTo(0, 0); hinten.innerHTML = ''; id('start').hidden = true; welt.hidden = false; schnittWeg(); id('dunkler').classList.remove('an'); boden(true); id('schatten').hidden = false; spiel.style.cssText = ''; document.body.classList.remove('tippt'); ton.ruhe(); rede = null; }
-function startseite() { neu(); grund(); antworten = []; zeige(''); id('start').hidden = false; id('start').classList.remove('weg'); stand.hidden = true; mann.dataset.bild = ''; kamera('start', 0); }
+function startseite() { neu(); grund(); ton.schlafen(); antworten = []; zeige(''); id('start').hidden = false; id('start').classList.remove('weg'); stand.hidden = true; mann.dataset.bild = ''; kamera('start', 0); }
 const frage = los(async (n, erste) => {
-const w = neu(), q = FRAGEN[n]; if (!erste) grund(); vorrat(); antworten.length = n; mann.dataset.bild = ''; setzeStand(stufe()); stand.hidden = id('tonknopf').hidden = false;
+const w = neu(), q = FRAGEN[n]; if (!erste) grund(); if (ton.ctx) ton.wecken(); vorrat(); antworten.length = n; mann.dataset.bild = ''; setzeStand(stufe()); stand.hidden = false;
 zeige(`<section class="tafel frage" lang="de-CH"><h2 class="nurton" tabindex="-1">Frage ${n + 1} von ${FRAGEN.length}. Die Kuh sagt: <span lang="gsw">${q.text}</span></h2><button type="button" class="wort" style="--form:${WORTE[q.wort].form}" aria-label="Nochmals hören: ${q.text}">${wortBild(q.wort)}</button><div class="antworten warte${q.wahl.length > 3 ? ' vier' : ''}">${q.wahl.map(t => `<button type="button">${t}</button>`).join('')}</div></section>`);
 const wort = $('.wort'), silben = [...wort.children], box = $('.antworten'), knoepfe = [...box.children]; fokus('.frage h2');
 if (n === LETZTE && !navigator.connection?.saveData) for (const s of [stufe(), stufe() + q.zaehlt]) bergHolen(BERGE[s - 1]);
@@ -169,7 +174,7 @@ const imStore = () => `<a class="knopf" id="laden" href="${anmelden.laden}${EIN.
 const ziel = los(async (neuDa, wieder) => {
 const w = neu(), s = stufe(FRAGEN.length) || 1, b = BERGE[s - 1]; bergHolen(b); vorschau.holen(b); if (neuDa) weiter('ziel'); sichern();
 const bauen = () => {
-grund(); welt.hidden = true; stand.hidden = true; id('schatten').hidden = true; ton.spiel('gipfel', { laut: .8 }); hinten.innerHTML = `<div class="berg" aria-hidden="true"><div>${bergBild(b, '')}</div><p class="zahl">${punkt(b.hoehe)}<small>m</small></p><div class="vorn">${bergBild(b, '-vorn')}</div></div>`;
+grund(); welt.hidden = true; stand.hidden = true; id('schatten').hidden = true; ton.spiel('gipfel', { laut: .8, danach: () => ton.schlafen() }); hinten.innerHTML = `<div class="berg" aria-hidden="true"><div>${bergBild(b, '')}</div><p class="zahl">${punkt(b.hoehe)}<small>m</small></p><div class="vorn">${bergBild(b, '-vorn')}</div></div>`;
 zeige(`<section class="tafel ziel"><p class="du" aria-hidden="true">Kein Sprachtest: Du stehst auf</p><p class="zahl breit" aria-hidden="true">${punkt(b.hoehe)}<small>m</small></p><p class="gipfel" aria-hidden="true">${b.berg}</p><div class="inhalt"><h2 class="gross" tabindex="-1"><span class="nurton">Nur zum Spass, kein Sprachtest: Du stehst auf ${punkt(b.hoehe)} Metern, ${b.berg}. </span>${s === 6 ? 'Du bist oben.' : 'Willst du ganz nach oben?'}</h2><p class="satz">${anmelden.laden ? 'Die App ist da. A1 und A2 sind gratis.' : anmelden.satz}</p>
 ${anmelden.laden ? `<div class="holen">${imStore()}${anmelden.geraet ? '' : EIN.qr}</div>` : `<form novalidate><label class="nurton" for="mail">Deine E-Mail</label><input class="feld" id="mail" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="deine@mail.ch" enterkeyhint="send" aria-describedby="meldung klein"><div class="falle" aria-hidden="true"><label>Webseite<input type="text" name="webseite" tabindex="-1" autocomplete="off"></label></div><button class="knopf">Sag mir Bescheid</button><p class="meldung" id="meldung" role="alert"></p></form>
 <p class="klein" id="klein">Kein Spam, abmelden jederzeit. <a href="../datenschutz.html">Datenschutz</a></p>`}</div>${vorschau.html(b)}
@@ -236,11 +241,11 @@ lead() { this.melde('Lead'); this.einmal('Lead'); },
 { const m = $('.messen'), v = merk.lies('messen'), fertig = v => { if (v !== 'ja') return m.remove(); messung.rein(); m.removeAttribute('role'); m.removeAttribute('aria-labelledby'); m.replaceChildren($('a', m)); }; if (m) { if (v) fertig(v); m.onclick = e => { const b = e.target.closest('button'); if (!b) return; merk.setze('messen', b.value); fertig(b.value); kamera('start', 400); }; } }
 addEventListener('pageshow', e => { if (e.persisted && merk.lies('messen') !== 'ja') messung.raus(); });
 id('los').onclick = () => { ton.wecken(); messung.start(); weiter('frage', 0); frage(0, true); };
-id('tonknopf').onclick = e => { ton.an = !ton.an; e.currentTarget.setAttribute('aria-pressed', ton.an); if (!ton.an) ton.ruhe(); else ton.wecken(); };
+id('tonknopf').onclick = e => { ton.an = !ton.an; e.currentTarget.setAttribute('aria-pressed', ton.an); ton.stelle(); };
 const reicht = n => { if (antworten.length < n) antworten = alle.slice(0, n); return antworten.length >= n; };
 addEventListener('popstate', e => { const z = e.state || { k: 'start' }; if (z.k === 'frage' && reicht(z.n)) frage(z.n); else if (z.k === 'ziel' && reicht(FRAGEN.length)) ziel(false); else if (z.k === 'dabei' && anmelden.dabei) dabei(); else startseite(); });
 addEventListener('keydown', e => { const k = document.querySelectorAll('.antworten:not(.warte):not(.fertig) button')[+e.key - 1]; if (k && !e.metaKey && !e.ctrlKey && !e.altKey) k.click(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) ton.ruhe(); else if (ton.ctx) ton.wecken(); });
+document.addEventListener('visibilitychange', () => ton.stelle());
 history.scrollRestoration = 'manual';
 const foto = u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; }); let geladen = false;
 async function vorrat() { if (geladen) return; geladen = true; for (const n of quer.matches ? ['finale'] : ['nei', 'maul', 'sturz', 'finale', 'guet']) await S[n].holen().catch(() => {}); S.guet.leeren(); }
