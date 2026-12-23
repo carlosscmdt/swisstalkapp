@@ -7,7 +7,7 @@
 <meta name="description" content="How SwissTalk treats your data.">
 <link rel="canonical" href="https://swisstalkapp.ch/privacy.html"><link rel="alternate" hreflang="en" href="https://swisstalkapp.ch/privacy.html"><link rel="alternate" hreflang="de" href="https://swisstalkapp.ch/datenschutz.html">
 <meta name="theme-color" content="#0c080c"><meta name="referrer" content="no-referrer"><meta name="robots" content="max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-lE2aM3jrbx4gxPAiRb4+byziS3MTv0fzdOWZdtv01TQ='; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SwissTalk"><meta property="og:locale" content="en_GB"><meta property="og:url" content="https://swisstalkapp.ch/privacy.html"><meta property="og:title" content="Privacy, SwissTalk"><meta property="og:description" content="How SwissTalk treats your data."><meta property="og:image" content="https://swisstalkapp.ch/teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A felt cow stands above a climber, with the Matterhorn behind her. She asks for the password."><meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:dark;--tief:#0c080c;--abend:#ffb48a;--rand:max(20px,min(6vw,88px))}
@@ -113,9 +113,37 @@ footer{border-top:1px solid #ffffff24;margin-top:34px;padding:16px var(--rand) c
 <p>In the cow test your browser remembers your result and the address you typed until you close the tab. On the page for the Android test it only remembers whether you signed up. If you took the cow test before, your address is already in the field there.</p>
 <p>We only do this with your consent. You withdraw it with a short email to us. For our emails, the unsubscribe link is enough. We keep your address until you unsubscribe. If you ask, we delete it completely.</p>
 </section>
+<section id="messung">
+<h2>Measurement with Meta</h2>
+<p>We advertise on Instagram and Facebook. So that our ads reach the right people, we measure with the Meta pixel on two pages of this website: in the cow test and on the page for the Android test. This happens automatically, and both pages tell you so right at the start. There is no such measurement on any other page or in the SwissTalk app.</p>
+<p>Meta (Meta Platforms Ireland Ltd., Ireland) learns that you opened the page, started the test or the sign-up and signed up. It also gets the address of the page, the ad that brought you here and technical details such as your IP address and browser. Meta may set cookies and link all this to your account, including in the USA. Meta also uses this information to choose and show ads. We do not give Meta your email address.</p>
+<p>We only measure if your device is set to the time zone of Switzerland or Liechtenstein. If your browser sends the “Global Privacy Control” signal, we do not measure.</p>
+<p>You can turn measurement off at any time: here or on the two pages themselves. This applies to this browser until you delete its data. The cookies the pixel stored on our site are then gone. You find more settings in <a href="https://accountscenter.facebook.com/ad_preferences">Meta's ad settings</a> and at <a href="https://www.youronlinechoices.eu">youronlinechoices.eu</a>.</p>
+<p id="schalter" role="status"><button type="button" hidden>Turn off measurement</button><span hidden>Meta does not measure on our site in this browser.</span></p>
+<script>(() => {
+const messSchalter = (() => {
+const lies = (wo, k) => { try { return window[wo].getItem(k); } catch { return null; } };
+const hier = (() => { try { if (!['Europe/Zurich', 'Europe/Vaduz', 'Europe/Busingen'].includes(Intl.DateTimeFormat().resolvedOptions().timeZone) || navigator.globalPrivacyControl) return false; localStorage.setItem('messen-geht', '1'); localStorage.removeItem('messen-geht'); return true; } catch { return false; } })();
+return {
+an: () => hier && lies('localStorage', 'messen') !== 'aus' && lies('sessionStorage', 'messen') !== 'nein',
+aus() {
+try { localStorage.setItem('messen', 'aus'); } catch {}
+this.still();
+},
+still() {
+window.fbq?.('consent', 'revoke'); const ort = location.hostname;
+for (const name of ['_fbp', '_fbc']) for (const d of ['', `;domain=${ort}`, `;domain=.${ort}`]) document.cookie = `${name}=;path=/;max-age=0${d}`;
+},
+};
+})();
+const [knopf, aus] = document.getElementById('schalter').children, zeige = () => { const an = messSchalter.an(); knopf.hidden = !an; aus.hidden = an; };
+knopf.onclick = () => { messSchalter.aus(); zeige(); };
+addEventListener('pageshow', zeige); addEventListener('storage', zeige); zeige();
+})();</script>
+</section>
 <section>
 <h2>This website</h2>
-<p>This website sets no cookies and loads nothing from other providers. The only exception is signing up, as described above. The website is hosted by GitHub, Inc., USA. The provider may log technical details such as the IP address when the page is opened.</p>
+<p>This website sets no cookies and loads nothing from other providers. The only exceptions are signing up and the measurement in the cow test and on the page for the Android test, as described above. The website is hosted by GitHub, Inc., USA. The provider may log technical details such as the IP address when the page is opened.</p>
 <p>When you try the app here, your progress stays in your browser. You can delete it in the settings with «Von vorn beginnen». Recordings also stay in your browser and are gone as soon as you leave the exercise.</p>
 </section>
 <section>

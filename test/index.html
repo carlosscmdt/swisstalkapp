@@ -7,7 +7,7 @@
 <meta name="description" content="Der Schweizerdeutsch-Test in 30 Sekunden: Die Kuh stellt dir drei Fragen, du wählst die Antwort. Gratis. Wie hoch kommst du?">
 <link rel="canonical" href="https://swisstalkapp.ch/test/">
 <meta name="theme-color" content="#0c080c"><meta name="referrer" content="no-referrer"><meta name="robots" content="max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://stats.sender.net; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://www.facebook.com; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://stats.sender.net https://www.facebook.com https://connect.facebook.net; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="../icon-180.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SwissTalk"><meta property="og:locale" content="de_CH"><meta property="og:url" content="https://swisstalkapp.ch/test/"><meta property="og:title" content="Verstehst du die Kuh?"><meta property="og:description" content="Drei Fragen auf Schweizerdeutsch. 30 Sekunden. Wie hoch kommst du?"><meta property="og:image" content="https://swisstalkapp.ch/teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Eine Kuh aus Filz steht über einem Bergsteiger. Hinter ihr das Matterhorn. Sie fragt: Passwort?"><meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:dark;--tief:#0c080c;--abend:#ffb48a;--tinte:#2a1008;--rand:max(20px,min(5vw,88px));--ruhig:cubic-bezier(.16,.7,.2,1);--oben:calc(env(safe-area-inset-top) + 12px);--unten:max(20px,calc(env(safe-area-inset-bottom) + 8px))}
@@ -95,7 +95,7 @@ html.lang,.lang body{height:auto;overflow:visible}.lang body{overflow-x:clip}.la
 .tippt .weg-beim-tippen,.tippt .du,.tippt .gipfel{display:none}.tippt .zahl{visibility:hidden}.tippt .ziel .satz{margin-top:3px;font-size:min(16px,4.6vw);line-height:1.22}
 .dabei h1{position:relative;z-index:1}.dabei h1:focus{outline:0}.dabei .zweiter{margin-top:0}.dabei .leise{align-self:center}.start .fuss .spaeter{font-size:15px;font-weight:540;line-height:1.36;letter-spacing:-.01em;color:#ffffffe0;text-wrap:balance}
 .dabei .fuss{position:relative;isolation:isolate}.dabei .fuss::before{content:"";position:absolute;z-index:-1;inset:-92px calc(var(--rand)*-1) calc(var(--unten)*-1);background:linear-gradient(#0c080c00,#0c080c8c 92px,#0c080cc4 46%,#0c080cf0)}.meldung button{padding:12px 0;margin:-12px 0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.messen{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:#ffffffde}.messen span{margin-right:auto}.messen a{padding:9px 0;color:#fff;text-decoration:underline;text-underline-offset:2px}.messen button{min-width:58px;min-height:44px;border-radius:13px;background:#ffffff24;color:#fff;font-size:15px;font-weight:660}
+.start .fuss .messen{font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.005em;color:#ffffffe0;text-wrap:balance}.messen button,.messen a{padding:13px 4px;margin:-13px -1px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:2px}.messen .wahl{white-space:nowrap}.messen .wahl a:only-child{padding-left:0;margin-left:0}.messen i{font-style:normal}
 @media (min-aspect-ratio:4/5) and (min-width:560px){
 .leinwand{--x0:-623;--y0:95;--w:1376;--h:860}
 .boden{background:linear-gradient(90deg,#0c080cd1,#0c080c80 32%,#0c080c00 62%)}
@@ -108,7 +108,7 @@ html.lang,.lang body{height:auto;overflow:visible}.lang body{overflow-x:clip}.la
 .dunkler{background:linear-gradient(90deg,#0c080cc7,#0c080c00 70%)}
 .schnitt .scharf{width:max(100vw,56.25svh);transform:translate(-50%,-53%)}.querkant{display:inline}.hochkant{display:none}
 .berg{--r:1.6;--st:.6}.berg .zahl{display:none}.berg>div:first-child::after{background:none}.berg::after{background:linear-gradient(90deg,#0c080cd1,#0c080cb0 31%,#0c080c00 62%)}.ziel .inhalt::before{display:none}.ziel h2{font-size:min(2.9vw,5.4svh,44px)}.ziel .satz{font-size:clamp(16px,min(1.7vw,3.1svh),24px)}
-.messen button{background:#170b1cb3}.tippt .ziel .inhalt{margin:auto 0}
+.tippt .ziel .inhalt{margin:auto 0}
 .lang .ziel{display:grid;grid-template:minmax(calc(var(--oben) + 52px),1fr) repeat(5,auto) minmax(20px,1fr)/minmax(0,1fr) auto;column-gap:5vw;padding-block:0}.lang .ziel>*{grid-column:1}.lang .ziel .du,.lang .ziel .gipfel,.lang .ziel .zahl{position:static;text-align:left}
 .lang .ziel .du{grid-row:2;font-size:min(20px,3svh)}.lang .ziel .zahl{grid-row:3;display:block;margin:.12em 0 0 -.03em;font-weight:760;letter-spacing:-.058em;line-height:.8;font-size:min(12.5vw,23svh);white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 40px #0c080c66;animation:rein .7s .15s var(--ruhig) both}.lang .ziel .gipfel{grid-row:4;margin-top:1.6svh;font-size:min(3vw,5svh,42px);line-height:1.1}
 .lang .ziel .inhalt{grid-row:5;min-height:0;margin:2.6svh 0 0;padding:0}.lang .danach{grid-row:6;margin:1.8svh 0 0;padding:0;display:flex;align-items:center;gap:10px}#hin{display:none}.danach .zweiter{width:auto;min-height:52px;margin:0;font-size:17px}.danach .leise{margin:0}
@@ -118,7 +118,7 @@ html.lang,.lang body{height:auto;overflow:visible}.lang body{overflow-x:clip}.la
 @media (max-height:520px) and (min-aspect-ratio:4/5) and (min-width:560px){form:not(.offen){grid-template-columns:1fr auto}form .meldung{grid-column:1/-1}form .knopf{padding:0 16px}.ziel .inhalt,.ziel .danach{width:min(54vw,560px)}}
 @media (max-height:620px) and (max-aspect-ratio:4/5){.knopf{min-height:54px}.feld{min-height:52px}.antworten{gap:8px}.antworten button{min-height:52px;font-size:19px}.berg .zahl{font-size:min(28vw,18svh);top:calc(var(--oben) + 58px)}.du{top:calc(var(--oben) + 36px)}.gipfel{top:calc(var(--oben) + 66px + min(28vw,18svh)*.8);font-size:24px}.klein{font-size:12px;margin-top:7px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}}
-@media (max-width:379px){.messen{font-size:13px;gap:6px}.messen button{min-width:50px}}
+@media (max-width:379px){.start .fuss .messen{font-size:13px}}
 @media (max-height:700px) and (max-width:559px){.hoehe b{font-size:min(25vw,13.5svh)}.hoehe span{margin-top:4px;font-size:22px}}
 @media (min-width:560px) and (max-aspect-ratio:4/5){.hoehe b{font-size:13svh}}
 .danke .nochmal{display:none}.danke h1:focus{outline:0}.danke[data-stand=wartet] .fertig>*{opacity:0;transform:translateY(14px)}.danke[data-stand=offen] .fertig{display:none}.danke[data-stand=offen] .nochmal{display:flex}</style>
@@ -135,12 +135,12 @@ html.lang,.lang body{height:auto;overflow:visible}.lang body{overflow-x:clip}.la
 <div class="schatten" id="schatten"></div><div class="boden" id="boden"></div><div class="dunkler" id="dunkler"></div>
 <div id="hinten"></div>
 <header class="oben"><span class="marke"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#e8202a" d="M0 0h32v32H0z"/><path fill="#fff" d="M13 6.500h6V13h6.500v6H19v6.500h-6V19H6.500v-6H13z"/></svg>SwissTalk</span><span class="stand" id="stand" hidden></span><button type="button" class="tonknopf" id="tonknopf" aria-pressed="true" aria-label="Ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="wellen" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="kreuz" d="m16 9.500 5 5m0-5-5 5"/></svg></button></header>
-<section class="tafel start" id="start"><h1 class="gross">Verstehst <br class="hochkant">du <br class="querkant">die&nbsp;Kuh?</h1><div class="fuss"><p>3 Fragen. 30 Sekunden. Gratis.</p><button type="button" class="knopf" id="los">Los</button><p class="mitton">Ton an: Die Kuh spricht.</p></div></section>
+<section class="tafel start" id="start"><h1 class="gross">Verstehst <br class="hochkant">du <br class="querkant">die&nbsp;Kuh?</h1><div class="fuss"><p>3 Fragen. 30 Sekunden. Gratis.</p><button type="button" class="knopf" id="los">Los</button><p class="mitton">Ton an: Die Kuh spricht.</p><p class="messen" hidden><span role="status">Meta misst hier mit, damit unsere Werbung die Richtigen erreicht.</span> <span class="wahl"><button type="button">Ausschalten</button><i aria-hidden="true">·</i><a href="../datenschutz.html#messung">Mehr dazu</a></span></p></div></section>
 <div id="tafel"></div>
 <div class="nebel" id="nebel"></div>
 <p class="nurton" id="ansage" aria-live="polite"></p>
 </main>
 <noscript><style>.start .fuss{display:none}</style><p class="tafel" style="top:50%">Der Test braucht JavaScript. <a href="../">Zur Startseite</a></p></noscript>
-<script src="test.js?54a8bb45" defer></script>
+<script src="test.js?105f4c3b" defer></script>
 </body>
 </html>

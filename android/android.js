@@ -50,8 +50,41 @@ try { await navigator.clipboard.writeText(k.dataset.was); } catch { const f = do
 clearTimeout(uhr); k.textContent = gut ? 'Kopiert' : 'Halt die Adresse gedrückt'; uhr = setTimeout(() => { k.textContent = steht; }, 2600); }; }
 return app;
 });
+const messSchalter = (() => {
+const lies = (wo, k) => { try { return window[wo].getItem(k); } catch { return null; } };
+const hier = (() => { try { if (!['Europe/Zurich', 'Europe/Vaduz', 'Europe/Busingen'].includes(Intl.DateTimeFormat().resolvedOptions().timeZone) || navigator.globalPrivacyControl) return false; localStorage.setItem('messen-geht', '1'); localStorage.removeItem('messen-geht'); return true; } catch { return false; } })();
+return {
+an: () => hier && lies('localStorage', 'messen') !== 'aus' && lies('sessionStorage', 'messen') !== 'nein',
+aus() {
+try { localStorage.setItem('messen', 'aus'); } catch {}
+this.still();
+},
+still() {
+window.fbq?.('consent', 'revoke'); const ort = location.hostname;
+for (const name of ['_fbp', '_fbc']) for (const d of ['', `;domain=${ort}`, `;domain=.${ort}`]) document.cookie = `${name}=;path=/;max-age=0${d}`;
+},
+};
+})();
+const messen = (seite, lead, danach) => {
+const NR = '1950236349683582', zeile = document.querySelector('.messen'), an = () => !!NR && messSchalter.an(), WANN = ['pointerdown', 'keydown', 'scroll', 'focusin'];
+let uhr;
+const laden = () => { if (window.fbq) return; const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); }; window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+f.disablePushState = true; const s = document.createElement('script'); s.async = true; s.fetchPriority = 'low'; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); f('set', 'autoConfig', false, NR); f('init', NR); };
+const einmal = was => { let weg = []; try { weg = (sessionStorage.getItem('gemeldet') || '').split(' ').filter(Boolean); } catch {} const k = was === 'Lead' ? was : `${seite}:${was}`; if (weg.includes(k)) return false; try { sessionStorage.setItem('gemeldet', [...weg, k].join(' ')); } catch {} return true; };
+const melde = (was, mehr = {}) => { if (!an() || !einmal(was)) return; laden(); window.fbq('track', was, mehr, { eventID: window.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2) }); };
+const halt = () => { clearTimeout(uhr); for (const w of WANN) removeEventListener(w, erst, true); };
+const rein = () => { halt(); melde('PageView'); };
+const erst = e => { if (!e.target.closest?.('.messen')) rein(); };
+const warten = () => { if (document.hidden) return document.addEventListener('visibilitychange', warten, { once: true }); uhr = setTimeout(rein, 2000); };
+if (an()) { if (zeile) zeile.hidden = false; for (const w of WANN) addEventListener(w, erst, { capture: true, passive: true }); warten(); }
+if (zeile) zeile.querySelector('button').onclick = e => { halt(); messSchalter.aus(); zeile.querySelector('span').textContent = 'Ausgeschaltet. Meta misst hier nicht mehr mit.'; const mehr = zeile.querySelector('a'); if (document.activeElement === e.currentTarget) mehr.focus({ preventScroll: true }); for (const x of zeile.querySelectorAll('button,i')) x.remove(); danach?.(); };
+const nach = () => { if (NR && !messSchalter.an()) { halt(); messSchalter.still(); if (zeile?.querySelector('button')) { zeile.hidden = true; danach?.(); } } };
+addEventListener('pageshow', e => { if (e.persisted) nach(); }); addEventListener('storage', nach);
+return { start() { if (an()) rein(); melde('ViewContent'); }, lead() { if (an()) rein(); melde('Lead', { content_name: lead }); einmal('Lead'); } };
+};
 const $ = id => document.getElementById(id), form = document.querySelector('form'), titel = $('titel'), p = new URLSearchParams(location.search), n = k => (p.get(k) || '').slice(0, 60), ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const quelle = ['Android-Test', n('utm_source'), n('utm_campaign'), n('utm_content')].filter(Boolean).join(' / ');
+const messung = messen('android', 'Android-Test'); $('mail')?.addEventListener('focus', () => messung.start(), { once: true });
 const kopf = (a, b) => { titel.innerHTML = `<span>${a}</span> <span>${b}</span>`; };
 const schritt = $('gruppe') && (anmelden.geraet === 'iPhone' ? 'fern' : 'gruppe');
 let weit = 0; try { weit = +sessionStorage.getItem('android-test') || 0; } catch {}
@@ -75,7 +108,7 @@ const frage = a => { gefragt = a; seit = Date.now(); setz(genau, a); document.do
 genau.querySelector('.klein').textContent = (/@(gmail|googlemail)\.com$/i.test(a) ? 'Jeder Buchstabe zählt, sonst lässt dich Google nicht in den Test. Im Play\u00a0Store siehst du deine Adresse' : 'Das ist keine Gmail-Adresse. Steht genau diese im Play\u00a0Store? Dort siehst du sie') + ', wenn du oben rechts auf dein Bild\u00a0tippst.'; };
 if (form) { genau.querySelector('button').onclick = () => { const a = gefragt, f = $('mail'); frage(''); kopf('Android?', 'Du zuerst.'); $('meldung').textContent = ''; scrollTo(0, 0); f.value = ''; f.value = a; f.focus({ preventScroll: true }); };
 anmelden.vorher = a => { if (a === gefragt) return Date.now() - seit > 900; frage(a); kopf('Stimmt', 'das genau?'); $('mail').blur(); scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); titel.focus({ preventScroll: true }); return false; };
-anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle: quelle + neu }), () => { gesendet = ' statt ' + new Date().toTimeString().slice(0, 5); frage(''); zeigAdresse($('mail').value); dabei(1, true); });
+anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle: quelle + neu }), bot => { bot || messung.lead(); gesendet = ' statt ' + new Date().toTimeString().slice(0, 5); frage(''); zeigAdresse($('mail').value); dabei(1, true); });
 const m = $('meldung'); new MutationObserver(() => { if (m.textContent) m.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' }); }).observe(m, { childList: true });
 if (!$('mail').value) try { $('mail').value = JSON.parse(sessionStorage.getItem('resultat')).getippt || ''; } catch {} }
 for (const k of document.querySelectorAll('.teilen')) { const url = k.dataset.was || 'https://swisstalkapp.ch/android/?utm_source=geteilt', steht = k.textContent; let uhr; k.onclick = async () => {

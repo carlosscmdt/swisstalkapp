@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const EIN = {"pixel":"","adresse":"https://swisstalkapp.ch","stand":"767d4f31","vorschau":"3c86b9ff","oben":"<picture class=\"ganz\"><source type=\"image/avif\" media=\"(max-aspect-ratio:4/5),(max-width:559px)\" srcset=\"bilder/oben-hoch-1080.avif 1080w, bilder/oben-hoch-1360.avif 1360w\" sizes=\"max(100vw,54vh)\"><source type=\"image/webp\" media=\"(max-aspect-ratio:4/5),(max-width:559px)\" srcset=\"bilder/oben-hoch-1080.webp 1080w, bilder/oben-hoch-1360.webp 1360w\" sizes=\"max(100vw,54vh)\"><source type=\"image/avif\" srcset=\"bilder/oben-breit-1920.avif 1920w, bilder/oben-breit-2752.avif 2752w\" sizes=\"max(100vw,160vh)\"><source type=\"image/webp\" srcset=\"bilder/oben-breit-1920.webp 1920w, bilder/oben-breit-2752.webp 2752w\" sizes=\"max(100vw,160vh)\"><img src=\"bilder/oben-hoch-1080.webp\" alt=\"\" fetchpriority=\"high\"></picture>","pt":"","qr":""}, WORTE = {"saeckli":{"form":2.8561,"teile":[[-3.01,-6.57,71.88,118.69],[59.68,8.08,43.32,102.53]]},"kanton":{"form":2.1469,"teile":[[-3.02,-4.77,20.18,42.18],[15.2,-4.77,43.2,42.18],[56.36,-4.96,46.67,42.37],[0.62,39.5,56.18,69.66],[59.2,39.5,40.27,69.27]]},"chuchi":{"form":1.7712,"teile":[[9.56,-4.08,48.41,58.62],[48.85,-3.76,41.42,58.31],[-3.01,47.96,90.27,59.56],[79.47,54.86,23.54,51.88]]}}, TON = {"teile":[["gruezi",6896],["saeckli",5642],["kanton",19435],["leid",17763],["chuchi",14001],["nei",7105],["guet",7314],["isch",31137],["schrei",18808],["wort",5224],["griff",3134],["glocke",19435],["puff",5015],["wusch",3552],["hoch",17136],["gipfel",47438],["finale",24450]],"mund":{"gruezi":[5,5,5,1,2,3,2,2,0,0],"saeckli":[1,4,5,0,4,5,3,0,0],"kanton":[5,4,5,5,4,1,2,4,3,3,3,0,5,4,3,0,3,3,4,4,3,5,4,2,4,5,3,0,0],"leid":[4,5,4,4,2,2,2,1,0,0,0,1,5,3,5,4,5,4,4,5,4,2,0,1,1,0,0],"chuchi":[1,2,3,5,5,4,3,4,4,4,4,4,5,5,2,3,3,2,1,0,0],"nei":[3,4,5,5,5,4,3,2,0,0,0],"guet":[4,3,5,5,4,0,0,2,1,0,0],"isch":[0,3,4,3,2,1,0,0,0,0,2,2,3,5,4,5,5,2,5,5,5,5,5,3,0,0,0,2,3,5,4,3,3,3,3,3,3,3,5,5,2,2,2,1,0,0,0]},"stand":"92aab045"}, BERGE = [{"id":"uetliberg","berg":"Uetliberg","hoehe":871},{"id":"rigi","berg":"Rigi","hoehe":1797},{"id":"saentis","berg":"Säntis","hoehe":2502},{"id":"titlis","berg":"Titlis","hoehe":3238},{"id":"jungfrau","berg":"Jungfrau","hoehe":4158},{"id":"matterhorn","berg":"Matterhorn","hoehe":4478}];
+const EIN = {"adresse":"https://swisstalkapp.ch","stand":"767d4f31","vorschau":"3c86b9ff","oben":"<picture class=\"ganz\"><source type=\"image/avif\" media=\"(max-aspect-ratio:4/5),(max-width:559px)\" srcset=\"bilder/oben-hoch-1080.avif 1080w, bilder/oben-hoch-1360.avif 1360w\" sizes=\"max(100vw,54vh)\"><source type=\"image/webp\" media=\"(max-aspect-ratio:4/5),(max-width:559px)\" srcset=\"bilder/oben-hoch-1080.webp 1080w, bilder/oben-hoch-1360.webp 1360w\" sizes=\"max(100vw,54vh)\"><source type=\"image/avif\" srcset=\"bilder/oben-breit-1920.avif 1920w, bilder/oben-breit-2752.avif 2752w\" sizes=\"max(100vw,160vh)\"><source type=\"image/webp\" srcset=\"bilder/oben-breit-1920.webp 1920w, bilder/oben-breit-2752.webp 2752w\" sizes=\"max(100vw,160vh)\"><img src=\"bilder/oben-hoch-1080.webp\" alt=\"\" fetchpriority=\"high\"></picture>","pt":"","qr":""}, WORTE = {"saeckli":{"form":2.8561,"teile":[[-3.01,-6.57,71.88,118.69],[59.68,8.08,43.32,102.53]]},"kanton":{"form":2.1469,"teile":[[-3.02,-4.77,20.18,42.18],[15.2,-4.77,43.2,42.18],[56.36,-4.96,46.67,42.37],[0.62,39.5,56.18,69.66],[59.2,39.5,40.27,69.27]]},"chuchi":{"form":1.7712,"teile":[[9.56,-4.08,48.41,58.62],[48.85,-3.76,41.42,58.31],[-3.01,47.96,90.27,59.56],[79.47,54.86,23.54,51.88]]}}, TON = {"teile":[["gruezi",6896],["saeckli",5642],["kanton",19435],["leid",17763],["chuchi",14001],["nei",7105],["guet",7314],["isch",31137],["schrei",18808],["wort",5224],["griff",3134],["glocke",19435],["puff",5015],["wusch",3552],["hoch",17136],["gipfel",47438],["finale",24450]],"mund":{"gruezi":[5,5,5,1,2,3,2,2,0,0],"saeckli":[1,4,5,0,4,5,3,0,0],"kanton":[5,4,5,5,4,1,2,4,3,3,3,0,5,4,3,0,3,3,4,4,3,5,4,2,4,5,3,0,0],"leid":[4,5,4,4,2,2,2,1,0,0,0,1,5,3,5,4,5,4,4,5,4,2,0,1,1,0,0],"chuchi":[1,2,3,5,5,4,3,4,4,4,4,4,5,5,2,3,3,2,1,0,0],"nei":[3,4,5,5,5,4,3,2,0,0,0],"guet":[4,3,5,5,4,0,0,2,1,0,0],"isch":[0,3,4,3,2,1,0,0,0,0,2,2,3,5,4,5,5,2,5,5,5,5,5,3,0,0,0,2,3,5,4,3,3,3,3,3,3,3,5,5,2,2,2,1,0,0,0]},"stand":"92aab045"}, BERGE = [{"id":"uetliberg","berg":"Uetliberg","hoehe":871},{"id":"rigi","berg":"Rigi","hoehe":1797},{"id":"saentis","berg":"Säntis","hoehe":2502},{"id":"titlis","berg":"Titlis","hoehe":3238},{"id":"jungfrau","berg":"Jungfrau","hoehe":4158},{"id":"matterhorn","berg":"Matterhorn","hoehe":4478}];
 const $ = (s, w = document) => w.querySelector(s), id = n => document.getElementById(n), spiel = id('spiel'), tafel = id('tafel'), hinten = id('hinten'), welt = $('.welt'), lw = $('.leinwand'), mann = id('mann');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), quer = matchMedia('(min-aspect-ratio:4/5) and (min-width:560px)'), punkt = n => String(n).replace(/\B(?=(\d{3})+$)/g, '’'), ansage = t => { id('ansage').textContent = t; };
 const merk = { lies(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, setze(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
@@ -234,18 +234,39 @@ zeige(`<section class="tafel start dabei"><h1 class="gross" lang="gsw" tabindex=
 };
 sichern(); wieder ? sofort(bauen) : await nebel(w, bauen);
 });
-const messung = {
-ja: false, begonnen: false, weg: new Set((merk.lies('gemeldet') || '').split(' ')),
-rein() { this.ja = !!EIN.pixel; this.melde('PageView'); if (this.begonnen) this.melde('ViewContent'); },
-raus() { this.ja = false; window.fbq?.('consent', 'revoke'); },
-laden() { if (window.fbq) return; const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); }; window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; f.disablePushState = true; const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); f('set', 'autoConfig', false, EIN.pixel); f('init', EIN.pixel); },
-einmal(was) { if (this.weg.has(was)) return false; this.weg.add(was); merk.setze('gemeldet', [...this.weg].join(' ').trim()); return true; },
-melde(was) { if (!this.ja || !this.einmal(was)) return; this.laden(); window.fbq('track', was, {}, { eventID: window.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2) }); },
-start() { this.begonnen = true; this.melde('ViewContent'); },
-lead() { this.melde('Lead'); this.einmal('Lead'); },
+const messSchalter = (() => {
+const lies = (wo, k) => { try { return window[wo].getItem(k); } catch { return null; } };
+const hier = (() => { try { if (!['Europe/Zurich', 'Europe/Vaduz', 'Europe/Busingen'].includes(Intl.DateTimeFormat().resolvedOptions().timeZone) || navigator.globalPrivacyControl) return false; localStorage.setItem('messen-geht', '1'); localStorage.removeItem('messen-geht'); return true; } catch { return false; } })();
+return {
+an: () => hier && lies('localStorage', 'messen') !== 'aus' && lies('sessionStorage', 'messen') !== 'nein',
+aus() {
+try { localStorage.setItem('messen', 'aus'); } catch {}
+this.still();
+},
+still() {
+window.fbq?.('consent', 'revoke'); const ort = location.hostname;
+for (const name of ['_fbp', '_fbc']) for (const d of ['', `;domain=${ort}`, `;domain=.${ort}`]) document.cookie = `${name}=;path=/;max-age=0${d}`;
+},
 };
-{ const m = $('.messen'), v = merk.lies('messen'), fertig = v => { if (v !== 'ja') return m.remove(); messung.rein(); m.removeAttribute('role'); m.removeAttribute('aria-labelledby'); m.replaceChildren($('a', m)); }; if (m) { if (v) fertig(v); m.onclick = e => { const b = e.target.closest('button'); if (!b) return; merk.setze('messen', b.value); fertig(b.value); kamera('start', 400); }; } }
-addEventListener('pageshow', e => { if (e.persisted && merk.lies('messen') !== 'ja') messung.raus(); });
+})();
+const messen = (seite, lead, danach) => {
+const NR = '1950236349683582', zeile = document.querySelector('.messen'), an = () => !!NR && messSchalter.an(), WANN = ['pointerdown', 'keydown', 'scroll', 'focusin'];
+let uhr;
+const laden = () => { if (window.fbq) return; const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); }; window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+f.disablePushState = true; const s = document.createElement('script'); s.async = true; s.fetchPriority = 'low'; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); f('set', 'autoConfig', false, NR); f('init', NR); };
+const einmal = was => { let weg = []; try { weg = (sessionStorage.getItem('gemeldet') || '').split(' ').filter(Boolean); } catch {} const k = was === 'Lead' ? was : `${seite}:${was}`; if (weg.includes(k)) return false; try { sessionStorage.setItem('gemeldet', [...weg, k].join(' ')); } catch {} return true; };
+const melde = (was, mehr = {}) => { if (!an() || !einmal(was)) return; laden(); window.fbq('track', was, mehr, { eventID: window.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2) }); };
+const halt = () => { clearTimeout(uhr); for (const w of WANN) removeEventListener(w, erst, true); };
+const rein = () => { halt(); melde('PageView'); };
+const erst = e => { if (!e.target.closest?.('.messen')) rein(); };
+const warten = () => { if (document.hidden) return document.addEventListener('visibilitychange', warten, { once: true }); uhr = setTimeout(rein, 2000); };
+if (an()) { if (zeile) zeile.hidden = false; for (const w of WANN) addEventListener(w, erst, { capture: true, passive: true }); warten(); }
+if (zeile) zeile.querySelector('button').onclick = e => { halt(); messSchalter.aus(); zeile.querySelector('span').textContent = 'Ausgeschaltet. Meta misst hier nicht mehr mit.'; const mehr = zeile.querySelector('a'); if (document.activeElement === e.currentTarget) mehr.focus({ preventScroll: true }); for (const x of zeile.querySelectorAll('button,i')) x.remove(); danach?.(); };
+const nach = () => { if (NR && !messSchalter.an()) { halt(); messSchalter.still(); if (zeile?.querySelector('button')) { zeile.hidden = true; danach?.(); } } };
+addEventListener('pageshow', e => { if (e.persisted) nach(); }); addEventListener('storage', nach);
+return { start() { if (an()) rein(); melde('ViewContent'); }, lead() { if (an()) rein(); melde('Lead', { content_name: lead }); einmal('Lead'); } };
+};
+const messung = messen('test', 'iPhone-Warteliste', () => kamera('start', 400));
 id('los').onclick = () => { ton.wecken(); messung.start(); weiter('frage', 0); frage(0, true); };
 id('tonknopf').onclick = e => { ton.an = !ton.an; e.currentTarget.setAttribute('aria-pressed', ton.an); ton.stelle(); };
 const reicht = n => { if (antworten.length < n) antworten = alle.slice(0, n); return antworten.length >= n; };

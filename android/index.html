@@ -7,7 +7,7 @@
 <meta name="description" content="Teste die App für Schweizerdeutsch auf deinem Android-Handy, bevor sie im Play Store ist. Der Test ist gratis.">
 <link rel="canonical" href="https://swisstalkapp.ch/android/">
 <meta name="theme-color" content="#0c080c"><meta name="referrer" content="no-referrer"><meta name="robots" content="max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://stats.sender.net; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://www.facebook.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net; connect-src https://stats.sender.net https://www.facebook.com https://connect.facebook.net; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="../icon-180.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SwissTalk"><meta property="og:locale" content="de_CH"><meta property="og:url" content="https://swisstalkapp.ch/android/"><meta property="og:title" content="Teste die App für Schweizerdeutsch gratis"><meta property="og:description" content="Auf Android, bevor sie im Play Store ist."><meta property="og:image" content="https://swisstalkapp.ch/android/vorschau.jpg?ad8d5a"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Eine Kuh aus Filz schaut dich mit grossen Augen an. Darüber steht: Android? Du zuerst."><meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:dark;--tief:#0c080c;--abend:#ffb48a;--tinte:#2a1008;--rand:max(20px,min(5vw,88px));--ruhig:cubic-bezier(.16,.7,.2,1)}
@@ -28,7 +28,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .bild{position:absolute;inset:0;z-index:-2}.bild picture,.bild img{width:100%;height:100%}.bild img{object-fit:cover;object-position:50% 12%}
 .grund{position:absolute;inset:0;z-index:-1;background:linear-gradient(#170b1c94,#170b1c40 17%,#170b1c00 32%,#0c080c00 40%,#0c080cc7 62%,#0c080cf2 80%,var(--tief))}
 .erst h1{margin-top:4px;font-size:min(14.8vw,8.6svh,112px);text-shadow:0 2px 44px #2a0e2c73}.erst h1.lang{font-size:min(13.4vw,8.6svh,104px)}
-.fuss{display:grid;gap:14px}.erst .fuss{margin-top:auto;padding-top:min(38svh,300px)}
+.fuss{display:grid;gap:14px}.erst .fuss{margin-top:auto;padding-top:clamp(64px,100svh - 540px,min(38svh,300px))}
 .satz{font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.028em;text-wrap:pretty;text-shadow:0 1px 18px #0c080c99}
 form{display:grid;gap:10px}form label:not(.nurton){font-size:16px;font-weight:560;letter-spacing:-.02em;margin-bottom:-2px}
 .feld{width:100%;min-height:58px;padding:0 18px;border-radius:17px;background:#fff;color:#1c0f14;color-scheme:light;font-size:19px;font-weight:560}.feld::placeholder{color:#1c0f1499;opacity:1}.feld[aria-invalid=true]{box-shadow:0 0 0 3px var(--abend)}
@@ -36,6 +36,7 @@ form{display:grid;gap:10px}form label:not(.nurton){font-size:16px;font-weight:56
 .falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .meldung{font-size:16px;font-weight:600;color:var(--abend);line-height:1.3}.meldung:empty{display:none}.meldung{scroll-margin-bottom:16px}.meldung button{padding:12px 0;margin:-12px 0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .klein{font-size:14px;line-height:1.4;letter-spacing:-.005em;color:#ffffffc7}.klein a{color:#ffffffe6;text-decoration:underline;text-underline-offset:2px}form+.klein{margin-top:-4px}
+.messen[hidden]{display:block!important;visibility:hidden}.messen{margin:14px 0 0;font-size:14px;line-height:1.4;letter-spacing:-.005em;color:#ffffffc7}.messen button,.messen a{padding:13px 4px;margin:-13px -1px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:2px}.messen .wahl{white-space:nowrap}.messen .wahl a:only-child{padding-left:0;margin-left:0}.messen i{font-style:normal}
 .teilen{padding:10px 12px;font-size:min(20px,5vw)}.leise{justify-self:center;min-height:44px;margin:-4px 0 -8px;padding:0 16px;display:flex;align-items:center;font-size:17px;font-weight:560;letter-spacing:-.02em;color:#ffffffde;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .fertig .hinauf,html:not(.fertig) .teilen.spaeter{display:none}
 .fragt #eintragen>.satz,.fragt form label,.fragt .feld,.fragt .schon{display:none}.notiert span{display:inline-block}#genau .notiert{min-height:62px;font-size:20px}#genau .notiert.lang b{font-size:17px}#genau{margin-bottom:4px}
@@ -59,8 +60,8 @@ figure{flex:none;width:calc(var(--g)*1.054);scroll-snap-align:center}figcaption{
 .google h2{font-size:min(17.4vw,150px);text-shadow:0 2px 50px #2a0e2c66}.google .fuss{margin-top:auto}
 footer{padding:18px var(--rand) calc(env(safe-area-inset-bottom) + 28px)}footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer a{display:flex;align-items:center;min-height:44px;font-size:15px;color:#ffffffc2;text-decoration:none}
 .js .auf{opacity:0;transition:opacity .7s ease-out}.js .auf.da{opacity:1}
-@media (max-width:380px) and (max-aspect-ratio:4/5){.klein{font-size:13px}.satz{font-size:18px}.erst .fuss{gap:12px;padding-top:min(33svh,280px)}}
-@media (max-height:700px) and (max-aspect-ratio:4/5){.erst .fuss{gap:11px;padding-top:min(30svh,220px)}.satz{font-size:17px}.feld{min-height:52px}.knopf{min-height:56px}.erst h1{margin-top:4px;font-size:min(13.4vw,7.2svh)}.erst h1.lang{font-size:min(12.6vw,7.2svh)}.klein{font-size:13px}form{gap:8px}#notiert,#genau{gap:7px}#genau .klein{font-size:15px;line-height:1.28}#genau .notiert{min-height:56px}#dabei .satz{line-height:1.25}}
+@media (max-width:380px) and (max-aspect-ratio:4/5){.klein{font-size:13px}.satz{font-size:18px}.erst .fuss{gap:12px;padding-top:clamp(64px,100svh - 520px,min(33svh,280px))}}
+@media (max-height:700px) and (max-aspect-ratio:4/5){.messen{margin-top:10px;font-size:13px}.erst{padding-bottom:14px}.erst .fuss{gap:11px;padding-top:clamp(64px,100svh - 470px,min(30svh,220px))}.satz{font-size:17px}.feld{min-height:52px}.knopf{min-height:56px}.erst h1{margin-top:4px;font-size:min(13.4vw,7.2svh)}.erst h1.lang{font-size:min(12.6vw,7.2svh)}.klein{font-size:13px}form{gap:8px}#notiert,#genau{gap:7px}#genau .klein{font-size:15px;line-height:1.28}#genau .notiert{min-height:56px}#dabei .satz{line-height:1.25}}
 @media (max-width:339px){form label:not(.nurton){font-size:14.500px}}
 @media (min-aspect-ratio:4/5) and (min-width:700px){
 .erst{min-height:min(100svh,1100px);padding-bottom:6svh}.erst .bild img{object-position:60% 40%}.erst .grund{background:linear-gradient(90deg,#0c080cd9,#0c080c94 34%,#0c080c00 66%),linear-gradient(#0c080c00 72%,var(--tief))}
@@ -70,7 +71,10 @@ footer{padding:18px var(--rand) calc(env(safe-area-inset-bottom) + 28px)}footer 
 .google{min-height:90svh;padding-bottom:7svh}.google .fuss{width:min(44vw,520px)}.google .grund{background:linear-gradient(var(--tief),#0c080c40 26%,#0c080c26 50%,var(--tief))}}
 @media (min-aspect-ratio:4/5) and (min-width:700px){.kurz{min-height:0;padding-bottom:3svh}.erst.kurz h1{margin-top:22svh}.kurz .bild{bottom:0;height:auto}.schritte{width:min(100%,900px)}.schritte li h2,.klemmt h2{font-size:32px}.schritte .knopf{width:max-content;min-width:300px}.schritte .mitte{margin:44px var(--rand) 0}}
 @media (max-height:520px) and (min-aspect-ratio:4/5){.erst h1{font-size:13svh}.satz{font-size:17px}.feld,.knopf{min-height:48px;font-size:17px}.erst .fuss{gap:8px;margin-top:2svh}form{gap:7px}.klein{font-size:12px}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}</style>
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+@media (max-height:600px) and (max-aspect-ratio:4/5){.erst .grund{background:linear-gradient(#170b1c4d,#0c080c26 22%,#0c080c99 40%,#0c080cc7 62%,var(--tief))}}
+@media (min-aspect-ratio:4/5) and (min-width:700px){.erst .fuss:has(~.messen){margin-bottom:0}.erst .messen{margin:14px 0 auto;width:min(44vw,520px)}}
+@media (max-height:520px) and (min-aspect-ratio:4/5){.erst .messen{position:absolute;top:calc(env(safe-area-inset-top) + 58px);right:var(--rand);width:min(36vw,300px);margin:0;font-size:13px;color:#fff;text-align:right;text-shadow:0 1px 3px #0c080c99,0 1px 14px #0c080c}}</style>
 </head>
 <body>
 <main>
@@ -84,6 +88,7 @@ footer{padding:18px var(--rand) calc(env(safe-area-inset-bottom) + 28px)}footer 
 <noscript><style>form,form+.klein{display:none}</style><p class="satz">Schreib uns kurz an <a href="mailto:info@swisstalkapp.ch">info@swisstalkapp.ch</a>, dann bist du dabei.</p></noscript></div>
 <div class="fuss" id="iphone" hidden><p class="satz">Für dein iPhone kommt SwissTalk zuerst. Verstehst du die Kuh? Drei Fragen, dann bist du dabei.</p><a class="knopf" href="../test/?utm_source=android-seite">Zum Kuh-Test</a><button type="button" class="knopf zweiter teilen">Schick es jemandem mit Android</button><button type="button" class="leise" id="auch">Ich habe auch ein Android</button></div>
 <div class="fuss" id="dabei" hidden><div id="notiert" hidden><p class="notiert"><b></b><button type="button" aria-label="Adresse ändern">Ändern</button></p></div><p class="satz">Wir schalten dich frei, meist innert eines&nbsp;Tages. Dann schreiben wir dir von info@swisstalkapp.ch.</p><p class="klein">Nach zwei Tagen keine Mail? Schau im Spam oder auf <a href="test/">swisstalkapp.ch/android/test</a>.</p><button type="button" class="knopf teilen">Schick es jemandem mit Android</button><a class="knopf zweiter" href="https://www.instagram.com/swisstalk_switzerland/" rel="noopener">Auf Instagram folgen</a><a class="leise" href="../demo/">Jetzt im Browser üben</a></div>
+<p class="messen" hidden><span role="status">Meta misst hier mit, damit unsere Werbung die Richtigen erreicht.</span> <span class="wahl"><button type="button">Ausschalten</button><i aria-hidden="true">·</i><a href="../datenschutz.html#messung">Mehr dazu</a></span></p>
 </section>
 <section class="app" aria-labelledby="app"><h2 class="gross auf" id="app">Das testest&nbsp;du.</h2>
 <div class="handys auf" tabindex="0" role="group" aria-label="Drei Bilder aus der App">
@@ -107,6 +112,6 @@ footer{padding:18px var(--rand) calc(env(safe-area-inset-bottom) + 28px)}footer 
 </section>
 </main>
 <footer><nav aria-label="Rechtliches"><a href="../datenschutz.html">Datenschutz</a><a href="../support.html">Hilfe</a><a href="../support.html#impressum">Impressum</a><a href="../">Startseite</a></nav></footer>
-<script src="android.js?e5f0a3f9" defer></script>
+<script src="android.js?9a8c5e59" defer></script>
 </body>
 </html>
