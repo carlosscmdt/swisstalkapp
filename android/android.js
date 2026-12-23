@@ -34,32 +34,41 @@ if (gut) { dabei = true; heikel = /@(hotmail|outlook|live|msn|yahoo|ymail|aol)\.
 };
 },
 };
-})({"ziel":"https://stats.sender.net/forms/er08Ok/subscribe","felder":{"mail":"email","meter":"{$meter}","kanton":"{$kanton}","quelle":"{$quelle}"},"json":true,"blind":false});
-const gruppe = (zurueck => {
-const wer = navigator.userAgent, fenster = /Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|LinkedInApp|; wv\)/.test(wer), android = /Android/.test(wer);
-const chrome = u => `intent://${u.slice(8)}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(u)};end`;
+})({"ziel":"https://stats.sender.net/forms/e0g8Qv/subscribe","felder":{"mail":"email","meter":"{$meter}","kanton":"{$kanton}","quelle":"{$quelle}"},"json":true,"blind":false});
+const gruppe = ((weiter, zurueck) => {
+const wer = navigator.userAgent, app = /Instagram|FB_IAB|FBA[NV]|MetaIAB|Barcelona|Snapchat|TikTok|musical_ly|Bytedance|LinkedInApp|; wv\)/i.test(wer), fenster = app && /Android/.test(wer);
+document.documentElement.classList.toggle('fenster', fenster);
+const fremd = /Android/.test(wer) && /SamsungBrowser|Firefox|EdgA|OPR|DuckDuckGo/.test(wer);
 let weg = false;
 for (const a of document.querySelectorAll('.beitreten')) { const hilfe = a.parentElement.querySelector('.hilfe');
-if (fenster && android) { a.href = chrome(a.href); a.removeAttribute('target'); }
-a.addEventListener('click', () => { weg = true; setTimeout(() => { if (weg && !document.hidden) hilfe.hidden = false; }, 2000); }); }
+if (fenster) { a.href = `intent://${weiter.slice(8)}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(weiter)};end`; a.removeAttribute('target'); a.textContent = 'Weiter in Chrome'; }
+if (fenster || fremd) hilfe.hidden = false;
+a.addEventListener('click', () => { weg = true; setTimeout(() => { if (weg && !document.hidden) { hilfe.hidden = false; hilfe.classList.add('jetzt'); } }, 2200); }); }
 document.addEventListener('visibilitychange', () => { if (weg && !document.hidden) { weg = false; zurueck(); } });
 for (const k of document.querySelectorAll('.kopie')) { const steht = k.textContent; let uhr; k.onclick = async () => { let gut = true;
-try { await navigator.clipboard.writeText(k.dataset.was); } catch { const f = document.createElement('textarea'); f.value = k.dataset.was; f.readOnly = true; f.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(f); f.select(); try { gut = document.execCommand('copy'); } catch { gut = false; } f.remove(); }
+try { await navigator.clipboard.writeText(k.dataset.was); } catch { const f = document.createElement('textarea'); f.value = k.dataset.was; f.readOnly = true; f.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(f); f.select(); try { gut = document.execCommand('copy'); } catch { gut = false; } f.remove(); k.focus({ preventScroll: true }); }
 clearTimeout(uhr); k.textContent = gut ? 'Kopiert' : 'Halt die Adresse gedrückt'; uhr = setTimeout(() => { k.textContent = steht; }, 2600); }; }
+return app;
 });
 const $ = id => document.getElementById(id), form = document.querySelector('form'), titel = $('titel'), p = new URLSearchParams(location.search), n = k => (p.get(k) || '').slice(0, 60), ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const quelle = ['Android-Test', n('utm_source'), n('utm_campaign'), n('utm_content')].filter(Boolean).join(' / ');
 const kopf = (a, b) => { titel.innerHTML = `<span>${a}</span> <span>${b}</span>`; };
-let weit = 0; try { weit = +sessionStorage.getItem('android-test') || 0; } catch {}
-const zeig = (id, a, b, frisch) => { kopf(a, b); titel.classList.add('lang'); document.documentElement.classList.add('fertig'); for (const x of document.querySelectorAll('.erst .fuss')) x.hidden = x.id !== id; if (frisch) { scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); titel.focus({ preventScroll: true }); } };
 const schritt = $('gruppe') && (anmelden.geraet === 'iPhone' ? 'fern' : 'gruppe');
-const dabei = (n, frisch) => { weit = schritt ? n : 2; try { sessionStorage.setItem('android-test', weit); } catch {} weit < 2 ? zeig(schritt, 'Merci!', 'Eins noch.', frisch) : zeig('dabei', 'Merci!', 'Du bist dabei.', frisch); };
-gruppe(() => { if (weit === 1) { $('gruppe').classList.add('war'); zeig('gruppe', 'Und?', 'Bist du drin?', true); } });
+let weit = 0; try { weit = +sessionStorage.getItem('android-test') || 0; } catch {}
+if (!weit && schritt && p.has('weiter')) weit = 1;
+let neu = '';
+if (p.has('nochmals')) { weit = 0; neu = ' / korrigiert'; try { sessionStorage.removeItem('android-test'); history.replaceState(null, '', location.pathname); } catch {} }
+const zeig = (id, a, b, frisch) => { kopf(a, b); titel.classList.add('lang'); document.documentElement.classList.add('fertig'); for (const x of document.querySelectorAll('.erst .fuss')) x.hidden = x.id !== id; if (frisch) { scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); titel.focus({ preventScroll: true }); } };
+const dabei = (n, frisch) => { weit = schritt ? n : 2; try { sessionStorage.setItem('android-test', weit); } catch {} if (schritt && (app || p.has('weiter'))) try { history.replaceState(null, '', app ? '?weiter' : location.pathname); } catch {} weit < 2 ? zeig(schritt, 'Merci!', 'Eins noch.', frisch) : zeig('dabei', 'Merci!', 'Du bist dabei.', frisch); };
+const app = gruppe('https://swisstalkapp.ch/android/?weiter', () => { if (weit === 1) { $('gruppe').classList.add('war'); zeig('gruppe', 'Und?', 'Bist du drin?', true); } });
+const notiert = $('notiert');
+const zeigAdresse = a => { if (!notiert) return; const b = notiert.querySelector('b'); b.replaceChildren(...a.split(/(?=[@.\-_])/).flatMap((x, i) => i ? [document.createElement('wbr'), x] : [x])); b.parentElement.classList.toggle('lang', a.length > 24); notiert.hidden = !a; document.documentElement.classList.toggle('mit', !!a); };
+if (notiert) notiert.querySelector('button').onclick = () => { neu = ' / korrigiert'; zeigAdresse(''); kopf('Android?', 'Du zuerst.'); titel.classList.remove('lang'); document.documentElement.classList.remove('fertig'); for (const x of document.querySelectorAll('.erst .fuss')) x.hidden = x.id !== 'eintragen'; scrollTo(0, 0); $('mail').focus({ preventScroll: true }); $('mail').select(); };
 for (const k of document.querySelectorAll('.drin')) k.onclick = () => dabei(2, true);
 if (weit) dabei(weit, false);
 else if (anmelden.geraet === 'iPhone') { const wechsel = eigen => { kopf(...eigen ? ['iPhone?', 'Hier lang.'] : ['Android?', 'Du zuerst.']); document.documentElement.classList.toggle('fertig', eigen); $('eintragen').hidden = eigen; $('iphone').hidden = !eigen; };
 wechsel(true); $('auch').onclick = () => { wechsel(false); $('mail').focus({ preventScroll: true }); }; }
-if (form) { anmelden.nurGoogle = true; anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle }), () => dabei(1, true));
+if (form) { anmelden.nurGoogle = true; anmelden.satz = form.querySelector('label').textContent; anmelden.binde(form, () => ({ quelle: quelle + neu }), () => { zeigAdresse($('mail').value); dabei(1, true); });
 if (!$('mail').value) try { $('mail').value = JSON.parse(sessionStorage.getItem('resultat')).getippt || ''; } catch {} }
 for (const k of document.querySelectorAll('.teilen')) { const url = k.dataset.was || 'https://swisstalkapp.ch/android/?utm_source=geteilt', steht = k.textContent; let uhr; k.onclick = async () => {
 if (navigator.share) try { return await navigator.share({ title: 'SwissTalk auf Android testen', url }); } catch (e) { if (e.name === 'AbortError') return; }
