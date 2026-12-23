@@ -184,7 +184,7 @@ feld.onblur = () => setTimeout(() => { if (document.activeElement === feld) retu
 }
 const anmelden = (S => {
 let unterwegs = false, dabei = false;
-const satz = {"iPhone":"Wir schreiben dir, sobald die App fürs iPhone da ist.","Android":"Zuerst kommt das iPhone. Wir schreiben dir, sobald die App für Android da ist.","sonst":"Wir schreiben dir, sobald die App da ist. Zuerst kommt das iPhone.","dann":"Wir schreiben dir von info@swisstalkapp.ch, sobald die App da ist."}, wer = navigator.userAgent, geraet = /iPhone|iPad|iPod/.test(wer) || /Macintosh/.test(wer) && navigator.maxTouchPoints > 1 ? 'iPhone' : /Android/.test(wer) ? 'Android' : '';
+const satz = {"iPhone":"Wir schreiben dir, sobald die App fürs iPhone da ist.","Android":"Zuerst kommt das iPhone. Wir schreiben dir, sobald die App für Android da ist.","sonst":"Wir schreiben dir, sobald die App da ist. Zuerst kommt das iPhone.","dann":"Wir schreiben dir von info@swisstalkapp.ch, sobald die App da ist. Speichere die Adresse, damit nichts im Spam landet."}, wer = navigator.userAgent, geraet = /iPhone|iPad|iPod/.test(wer) || /Macintosh/.test(wer) && navigator.maxTouchPoints > 1 ? 'iPhone' : /Android/.test(wer) ? 'Android' : '';
 const ANBIETER = 'gmail.com googlemail.com hotmail.com hotmail.ch hotmail.de outlook.com outlook.de icloud.com gmx.ch gmx.de gmx.at gmx.net gmx.com bluewin.ch sunrise.ch hispeed.ch yahoo.com yahoo.de web.de proton.me protonmail.com'.split(' '), ECHT = ['mail.com', 'email.com', 'ymail.com'];
 const vertippt = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
 const gemeint = a => { const i = a.lastIndexOf('@') + 1, d = a.slice(i).toLowerCase(), g = !ANBIETER.includes(d) && !ECHT.includes(d) && ANBIETER.find(x => vertippt(d, x)); return g ? a.slice(0, i) + g : ''; };
@@ -215,7 +215,7 @@ const kampagne = (() => { const p = new URLSearchParams(location.search), n = k 
 const dabei = los(async wieder => {
 const w = neu(), bauen = () => {
 grund(); welt.hidden = true; stand.hidden = true; hinten.innerHTML = `<div class="welt" aria-hidden="true"><div class="atem">${EIN.oben}</div></div><div class="schatten"></div><div class="boden"></div>`;
-zeige(`<section class="tafel start dabei"><h1 class="gross" lang="gsw" tabindex="-1">Du bisch debii.</h1><div class="fuss"><p>${anmelden.dann} Die Gratis-Stufen kannst du jetzt schon hier&nbsp;spielen.</p><a class="knopf" href="../#app">Jetzt spielen</a><button type="button" class="knopf zweiter" id="teilen">Freunde herausfordern</button></div></section>`); id('teilen').onclick = teilen; fokus('.dabei h1');
+zeige(`<section class="tafel start dabei"><h1 class="gross" lang="gsw" tabindex="-1">Du bisch debii.</h1><div class="fuss"><p>${anmelden.dann}</p><a class="knopf" href="../#app">Jetzt gratis spielen</a><button type="button" class="knopf zweiter" id="teilen">Freunde herausfordern</button></div></section>`); id('teilen').onclick = teilen; fokus('.dabei h1');
 };
 sichern(); wieder ? sofort(bauen) : await nebel(w, bauen);
 });

@@ -4458,12 +4458,12 @@ return `<div class="row lineTitle roundHead">${round('back','close','Übung verl
  <div class="wayLine" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${g.count}" aria-valuenow="${n}" style="--walked:${(n/g.count).toFixed(4)}"><i></i></div>
  ${q.clip?round('listenQ','play','Nochmal anhören'):card?btn('pin:'+q.id,ico('bookmark',21,kept),'round',kept?'Aus der Merkliste entfernen':'Wort merken'):'<span class="filler"></span>'}</div>`
 }
-const missLine=(q,g)=>q.type==='reply'?q.name&&g.ch<coreCount?q.name+' fragt nach':'Versuch es nochmal':g.queue.length>1?'Kommt gleich nochmal':'Gleich nochmal';
+const metIn=q=>D.Encounters[/^role(\d+)-/.exec(q.id)?.[1]];
+const missLine=(q,g)=>q.type==='reply'?metIn(q)?q.name+' fragt nach':'Versuch es nochmal':g.queue.length>1?'Kommt gleich nochmal':'Gleich nochmal';
 function roundReveal(g,q){
 const a=g.answer;if(!a||q.type==='speak')return '';
 const card=q.id&&findWord(q.id),[,says]=roundTongues(q),say=t=>dialectWord(t,'b');
-if(q.type==='reply')return a.good?g.queue.length===1&&g.ch<coreCount&&D.Encounters[g.ch]?.end[dialect]?say(D.Encounters[g.ch].end[dialect]):'':
-g.ch<coreCount?say(q.repair):'';
+if(q.type==='reply'){const met=metIn(q);return !met?'':!a.good?say(q.repair):g.queue.length===1&&met.end[dialect]?say(met.end[dialect]):''}
 if(q.type==='order')return a.good?'':say(q.yes);
 if(!a.good){
 const mate=bank.find(c=>says?c[dialect]===a.value:c.de===a.value);
@@ -4525,9 +4525,13 @@ const body=(x,answer)=>`<div class="askZone">${x.type==='speak'?speechAsk(x):(dr
 const gap=q.type==='gap',given=q.a.length<2||q.type==='order'?['x']:q.a,tries=document.createElement('div');tries.className='askTries';
 tries.innerHTML=body({...q,reveal:false})+(gap?q.a:[q.yes]).flatMap(yes=>given.filter(x=>!gap||x!==yes).map(value=>body({...q,yes,reveal:true},{good:value===yes,value}))).join('');
 zone.parentElement.append(tries);translatePage();
-const high=e=>e.getBoundingClientRect().height,room=high(zone),[asked,...answered]=[...tries.children].map(high);
-q.seat=Math.max(0,Math.min((room-asked)/2,room-Math.max(...answered)))*(zone.offsetHeight/room||1);tries.remove()
+const high=e=>e.getBoundingClientRect().height,room=high(zone),unit=zone.offsetHeight/room||1;
+const line=n=>{q.line=n;tries.style.setProperty('--line',n+'px')},most=()=>Math.max(...[...tries.children].slice(1).map(high));
+if(gap){line(Math.max(...[...tries.querySelectorAll('.gapLine')].map(high))*unit);const over=most()-room;if(over>0)line(q.line-over*unit)}
+const [asked,...answered]=[...tries.children].map(high);
+q.seat=Math.max(0,Math.min((room-asked)/2,room-Math.max(...answered)))*unit;tries.remove()
 }
+if(q.line)zone.style.setProperty('--line',q.line+'px');
 zone.classList.add('seated');zone.style.setProperty('--seat',q.seat+'px')
 }
 function roundStage(g,q){
@@ -4598,7 +4602,7 @@ const main=$('.footZone .main');main?.classList.toggle('waiting',q.order.length!
 translatePage();
 if(calm())return;
 const zoom=$('#phone').getBoundingClientRect().width/402||1;
-all('#screen .builder .token:not(.used)').forEach(b=>{
+all('#screen .stageBody:not(.leaving) .builder .token:not(.used)').forEach(b=>{
 const was=spots.get(b.textContent+b.dataset.do.split(':')[1]);if(!was||!b.animate)return;
 const now=b.getBoundingClientRect(),dx=(was.x-now.x)/zoom,dy=(was.y-now.y)/zoom;if(Math.abs(dx)+Math.abs(dy)<1)return;
 b.animate([{translate:dx+'px '+dy+'px'},{translate:'0 0'}],{duration:Math.abs(dy)>30?300:200,easing:'cubic-bezier(.2,1.15,.35,1)'})
@@ -5198,7 +5202,7 @@ return {type:'order',id:c.id,title:c.pack?c.example.de:c.de,hint:'Bilde den Satz
 }
 function retryTask(q){
 const c=findWord(q.id);let next=null;
-if(c&&q.type==='write')next={...q,tiles:letterTiles(q.yes),draft:'',answerText:''};
+if(c&&q.type==='write')next={...q,tiles:letterTiles(q.yes),picked:[],draft:'',answerText:''};
 else if(c&&q.type==='order')next=q.title===c.de?choice(c,false):readTask(c);
 else if(c&&(q.type==='gap'||q.skill==='read'))next=choice(c,q.type==='gap');
 else if(c&&q.type==='truth')next=choice(c,true);
@@ -5345,7 +5349,7 @@ function weaveBack(g,q){
 for(const id of q.board.bad){
 const c=findWord(id),list=g.queue;
 if(!c||list.slice(1).some(x=>x.type!=='pairs'&&cardIds(x).includes(id)))continue;
-const at=list.findIndex((x,i)=>i>1&&['quiz','truth','gap'].includes(x.type)&&q.ids.includes(x.id)&&!q.board.bad.includes(x.id)&&![i-1,i+1].some(j=>cardIds(list[j]).includes(id)));
+const at=list.findIndex((x,i)=>i>1&&!x.failed&&['quiz','truth','gap'].includes(x.type)&&q.ids.includes(x.id)&&!q.board.bad.includes(x.id)&&![i-1,i+1].some(j=>cardIds(list[j]).includes(id)));
 if(at>0)list[at]=choice(c,true)
 }
 }
@@ -5635,7 +5639,7 @@ case 'pair':tapPair(arg,Number(extra));return true;
 case 'typeKey':typeLetter(arg);return true;
 case 'takeTile':takeTile(i);return true;
 case 'writeTiles':if(q?.type==='write'&&!play.answer&&!q.tiles){q.tiles=letterTiles(q.yes);q.picked=[];cue('select');draw()}return true;
-case 'writeCheck':submitWriting();return true;
+case 'writeCheck':if(place==='schreiben')return false;submitWriting();return true;
 case 'blitz':dashOpen();cue('select');go('blitz');return true;
 case 'twist':twistOpen(arg?i:0);cue('select');if(place==='zungenbrecher')draw();else go('zungenbrecher');return true
 }

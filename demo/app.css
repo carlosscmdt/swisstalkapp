@@ -250,7 +250,7 @@ h1,h2,h3,p,small{margin:0}h1{font-size:36px;line-height:1.04;font-weight:670;let
 .collector .wordPicks button.picked,.collector .wordPicks button:hover{background:#fff;color:#0a101f}
 .topicPill{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:540;letter-spacing:-.28px;color:#d3e3ff;height:38px}
 .topicPill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:178px}
-.switchTopic .seg{margin:6px 0 14px;position:sticky;top:0;backdrop-filter:blur(20px)}
+.switchTopic .seg{margin:6px 0 14px;position:sticky;top:0;z-index:1;background:#24324a;box-shadow:0 0 0 10px #19253b}.sunlit .switchTopic .seg{background:#e4edf7;box-shadow:0 0 0 10px #f5f7f9}
 .switchTopic .item{display:flex;justify-content:space-between;min-height:54px}
 .levelTiles button:has(.inkWindow){overflow:hidden;position:relative;isolation:isolate;color:#fff;background:#1a213c}
 .levelTiles button .inkWindow:after{background:linear-gradient(170deg,#12203642,#0b142cea)}
@@ -662,7 +662,7 @@ box-shadow:0 0 0 .5px #0a152822,0 26px 40px -20px #020814b0,0 5px 12px -5px #020
 .pmPage>.scroll{position:absolute;inset:0;padding:0;overflow-x:hidden}
 .night .pmPage>.round,.pmPage>.round,.pmTry>.round{position:absolute;z-index:4;left:18px;top:var(--top,60px);background:#1c0f1a73!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(14px)}
 .pmFirst{position:relative;height:100%;overflow:hidden}
-.pmPeak{filter:brightness(1.02) contrast(1.05) saturate(1.12);position:absolute;height:113%;width:auto;max-width:none;top:0;left:47%;transform:translateX(-41.5%);transform-origin:41.5% 32%;animation:pmNear 2.6s cubic-bezier(.16,.7,.2,1) both}
+.pmPeak{filter:brightness(1.02) contrast(1.05) saturate(1.12);position:absolute;height:113%;width:auto;aspect-ratio:3/2;max-width:none;top:0;left:47%;transform:translateX(-41.5%);transform-origin:41.5% 32%;animation:pmNear 2.6s cubic-bezier(.16,.7,.2,1) both}
 @keyframes pmNear{from{transform:translateX(-41.5%) scale(1.06)}to{transform:translateX(-41.5%)}}
 .pmFirst:after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(#1a0d241f,transparent 14% 39%,#0c080c4d 47%,#0c080cbf 57%,var(--deep) 69%)}
 .pmMark{position:absolute;z-index:1;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:640;letter-spacing:-.1px;white-space:nowrap;text-shadow:0 0 2px #2a0f22,0 0 5px #2a0f22,0 0 12px #2a0f22cc,0 0 22px #2a0f2280}
@@ -1588,7 +1588,7 @@ repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 17.2px) 0 0/9p
 .trailRound .footZone.two>button{height:56px;min-height:56px;padding-block:0}
 .askZone .reveal:empty{min-height:0;padding:0}
 .is-gap .reveal,.is-truth .reveal{padding-top:14px}
-.gapLine{line-height:1.12!important}
+.gapLine{line-height:1.12!important;min-height:var(--line,0)}
 .slot{display:inline-block;min-width:2.9em;height:.94em;margin:0 .06em;vertical-align:-.12em;border-bottom:3px solid currentColor;opacity:.95}
 .slotHold{white-space:nowrap}
 .slot.full{display:inline;min-width:0;height:auto;margin:0;vertical-align:baseline;border:0;color:var(--moss);animation:slotIn .34s var(--spring)}
