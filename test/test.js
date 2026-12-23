@@ -195,26 +195,31 @@ let unterwegs = false, dabei = false, heikel = false;
 const satz = {"iPhone":"Wir schreiben dir, sobald die App fürs iPhone da ist.","Android":"Zuerst kommt das iPhone. Wir schreiben dir, sobald die App für Android da ist.","sonst":"Wir schreiben dir, sobald die App da ist. Zuerst kommt das iPhone.","dann":"Wir schreiben dir von info@swisstalkapp.ch, sobald die App da ist. Auf Instagram siehst du den Start zuerst.","mitte":[" Bei deinem Anbieter landen neue Absender oft im Spam."," Auf Instagram siehst du den Start zuerst."]}, wer = navigator.userAgent, geraet = /iPhone|iPad|iPod/.test(wer) || /Macintosh/.test(wer) && navigator.maxTouchPoints > 1 ? 'iPhone' : /Android/.test(wer) ? 'Android' : '';
 const ANBIETER = 'gmail.com googlemail.com hotmail.com hotmail.ch hotmail.de outlook.com outlook.de icloud.com gmx.ch gmx.de gmx.at gmx.net gmx.com bluewin.ch sunrise.ch hispeed.ch yahoo.com yahoo.de web.de proton.me protonmail.com'.split(' '), ECHT = ['mail.com', 'email.com', 'ymail.com'];
 const vertippt = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
-const gemeint = a => { const i = a.lastIndexOf('@') + 1, d = a.slice(i).toLowerCase(), g = !ANBIETER.includes(d) && !ECHT.includes(d) && ANBIETER.find(x => vertippt(d, x)); return g ? a.slice(0, i) + g : ''; };
+const gemeint = a => { const i = a.lastIndexOf('@') + 1, d = a.slice(i).toLowerCase(), g = /^g(oogle)?mail\.(?!com$)/.test(d) ? 'gmail.com' : !ANBIETER.includes(d) && !ECHT.includes(d) && ANBIETER.find(x => vertippt(d, x)); return g ? a.slice(0, i) + g : ''; };
 async function senden(adresse, mehr) {
 const { ziel, felder, fest, json, blind } = S, werte = { mail: adresse, ...mehr, quelle: [mehr.quelle, geraet].filter(Boolean).join(', ') }, paare = [...Object.entries(fest || {}), ...Object.entries(werte).filter(([k, v]) => felder[k] && v).map(([k, v]) => [felder[k], v])], halt = new AbortController(), u = setTimeout(() => halt.abort(), 12000);
 try { const r = await fetch(ziel, { method: 'POST', mode: blind ? 'no-cors' : 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: halt.signal, headers: { 'Content-Type': json ? 'application/json' : 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: json ? JSON.stringify(Object.fromEntries(paare)) : new URLSearchParams(paare).toString() }); if (!blind && (!r.ok || (await r.json().catch(() => null))?.success === false)) throw Error('Antwort ' + r.status); } finally { clearTimeout(u); }
 }
 return {
 offen: !!S, geraet, laden: geraet === 'Android' ? '' : "",
-satz: satz[geraet || 'sonst'], get dann() { return heikel ? satz.dann.replace(satz.mitte[1], satz.mitte.join('')) : satz.dann; }, folgen: "<a class=\"knopf zweiter\" href=\"https://www.instagram.com/swisstalk_switzerland/\" rel=\"noopener\">Auf Instagram folgen</a>", get dabei() { return dabei; }, set dabei(j) { dabei = j; },
+satz: satz[geraet || 'sonst'], get dann() { return heikel ? satz.dann.replace(satz.mitte[1], satz.mitte.join('')) : satz.dann; }, folgen: "<a class=\"knopf zweiter\" href=\"https://www.instagram.com/swisstalk_switzerland/\" rel=\"noopener\">Auf Instagram folgen</a>",
+testen: (weg, woher) => geraet === 'Android' && S ? `<p class="testen">Für Android suchen wir gerade Testleute.</p><a class="knopf" href="${weg}android/?utm_source=${woher}" target="_top">Auf Android mittesten</a>` : '',
+get dabei() { return dabei; }, set dabei(j) { dabei = j; },
 binde(f, werte, danach) {
-const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'), steht = k.textContent; let gefragt = '';
+const feld = f.querySelector('.feld'), m = f.querySelector('.meldung'), k = f.querySelector('.knopf'), oben = f.querySelector('label:not(.nurton)[for]'), steht = k.textContent; let gefragt = '', seit = 0;
 const sag = (t, falsch) => { m.textContent = t; falsch ? feld.setAttribute('aria-invalid', 'true') : feld.removeAttribute('aria-invalid'); };
 if (oben) oben.textContent = this.satz;
 f.onsubmit = async e => {
 e.preventDefault(); if (!S || unterwegs) return;
-const a = feld.value.trim(); if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch etwas in der Adresse.' : 'Trag hier deine E-Mail ein.', true); feld.focus(); return; }
+const a = feld.value = feld.value.replace(/\s+/g, '').replace(/[.,;]+$/, '');
+if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]{2,}$/.test(a)) { sag(a ? 'Da fehlt noch etwas in der Adresse.' : 'Trag hier deine E-Mail ein.', true); feld.focus(); return; }
 sag(''); if (f.webseite.value) { dabei = true; return danach(true); }
-const besser = gemeint(a); if (besser && gefragt !== a) { gefragt = a; const b = document.createElement('button'); b.type = 'button'; b.textContent = besser; b.onclick = () => { feld.value = besser; k.click(); }; sag('Meinst du ', true); m.append(b, '? Sonst nochmals senden.'); return; }
+const neu = gefragt !== a, frage = neu || Date.now() - seit < 900, merke = () => { if (neu) seit = Date.now(); gefragt = a; };
+const besser = gemeint(a); if (besser && frage) { merke(); const b = document.createElement('button'); b.type = 'button'; b.textContent = besser; b.onclick = () => { feld.value = besser; k.click(); }; sag('Meinst du ', true); m.append(b, '? Sonst nochmals senden.'); return; }
+if (this.nurGoogle && frage && !/@(gmail|googlemail)\.com$/i.test(a)) { merke(); return sag('Steht diese Adresse so im Play Store? Dann nochmals senden.', true); }
 if (navigator.onLine === false) return sag('Du bist gerade offline. Versuch es gleich nochmals.');
 let gut = false; unterwegs = true; k.disabled = true; k.textContent = 'Moment';
-try { await senden(a, werte()); gut = true; } catch { sag('Das hat nicht geklappt. Prüf dein Netz und versuch es nochmals.'); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; }
+try { await senden(a, werte()); gut = true; } catch { sag(`Das hat nicht geklappt. Versuch es nochmals oder schreib an ${satz.dann.match(/\S+@[\w.]+\w/)[0]}.`); } finally { unterwegs = false; k.disabled = false; k.textContent = steht; if (!gut) k.focus({ preventScroll: true }); }
 if (gut) { dabei = true; heikel = /@(hotmail|outlook|live|msn|yahoo|ymail|aol)\.[a-z.]+$/i.test(a); feld.blur(); danach(false); }
 };
 },
@@ -224,7 +229,8 @@ const kampagne = (() => { const p = new URLSearchParams(location.search), n = k 
 const dabei = los(async wieder => {
 const w = neu(), bauen = () => {
 grund(); welt.hidden = true; stand.hidden = true; hinten.innerHTML = `<div class="welt" aria-hidden="true"><div class="atem">${EIN.oben}</div></div><div class="schatten"></div><div class="boden"></div>`;
-zeige(`<section class="tafel start dabei"><h1 class="gross" lang="gsw" tabindex="-1">Du bisch debii.</h1><div class="fuss"><p>${anmelden.dann}</p><a class="knopf" href="../#app">Jetzt gratis spielen</a>${anmelden.folgen}<button type="button" class="${anmelden.folgen ? 'leise' : 'knopf zweiter'}" id="teilen">Freunde herausfordern</button></div></section>`); id('teilen').onclick = teilen; fokus('.dabei h1');
+const test = anmelden.testen('../', 'kuh-test'), spielen = k => `<a class="${k}" href="../#app">Jetzt gratis spielen</a>`;
+zeige(`<section class="tafel start dabei"><h1 class="gross" lang="gsw" tabindex="-1">Du bisch debii.</h1><div class="fuss">${test ? `${test}${anmelden.folgen}<p class="spaeter">${anmelden.dann}</p>` : `<p>${anmelden.dann}</p>${spielen('knopf')}${anmelden.folgen}<button type="button" class="${anmelden.folgen ? 'leise' : 'knopf zweiter'}" id="teilen">Freunde herausfordern</button>`}</div></section>`); if (id('teilen')) id('teilen').onclick = teilen; fokus('.dabei h1');
 };
 sichern(); wieder ? sofort(bauen) : await nebel(w, bauen);
 });

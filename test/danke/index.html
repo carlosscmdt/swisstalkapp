@@ -77,7 +77,7 @@ button,input{font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:
 .ziel h2{font-size:min(7.2vw,4.1svh,32px);line-height:1.12;text-wrap:balance;text-shadow:0 1px 22px #0c080c80}
 .ziel .satz{margin-top:7px;font-size:clamp(16px,4.8vw,18px);font-weight:560;line-height:1.28;letter-spacing:-.025em;text-wrap:balance;text-shadow:0 1px 18px #0c080c80}
 form{margin-top:16px;display:grid;gap:10px}
-.feld{width:100%;min-height:58px;padding:0 18px;border-radius:17px;background:#fff;color:#1c0f14;color-scheme:light;font-size:19px;font-weight:560;-webkit-user-select:text;user-select:text}.feld::placeholder{color:#1c0f148c}.feld[aria-invalid=true]{box-shadow:0 0 0 3px var(--abend)}
+.feld{width:100%;min-height:58px;padding:0 18px;border-radius:17px;background:#fff;color:#1c0f14;color-scheme:light;font-size:19px;font-weight:560;-webkit-user-select:text;user-select:text}.feld::placeholder{color:#1c0f1499}.feld[aria-invalid=true]{box-shadow:0 0 0 3px var(--abend)}
 .feld:-webkit-autofill,.feld:-webkit-autofill:hover,.feld:-webkit-autofill:focus,.feld:-webkit-autofill:active{-webkit-text-fill-color:#1c0f14;caret-color:#1c0f14;box-shadow:inset 0 0 0 99px #fff;transition:background-color 99999s 99999s}.feld:-webkit-autofill[aria-invalid=true]{box-shadow:inset 0 0 0 99px #fff,0 0 0 3px var(--abend)}
 .falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .meldung{font-size:16px;font-weight:600;color:var(--abend);line-height:1.3}.meldung:empty{display:none}
@@ -93,13 +93,14 @@ html.lang,.lang body{height:auto;overflow:visible}.lang body{overflow-x:clip}.la
 .holen{margin-top:16px}.holen .knopf{margin:0}.qr{display:none}
 .danach{display:grid;gap:12px;padding:34px 0 0}.danach .zweiter{margin-top:0}
 .tippt .weg-beim-tippen,.tippt .du,.tippt .gipfel{display:none}.tippt .zahl{visibility:hidden}.tippt .ziel .satz{margin-top:3px;font-size:min(16px,4.6vw);line-height:1.22}
-.dabei h1:focus{outline:0}.dabei .zweiter{margin-top:0}.meldung button{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dabei h1{position:relative;z-index:1}.dabei h1:focus{outline:0}.dabei .zweiter{margin-top:0}.dabei .leise{align-self:center}.start .fuss .spaeter{font-size:15px;font-weight:540;line-height:1.36;letter-spacing:-.01em;color:#ffffffe0;text-wrap:balance}
+.dabei .fuss{position:relative;isolation:isolate}.dabei .fuss::before{content:"";position:absolute;z-index:-1;inset:-92px calc(var(--rand)*-1) calc(var(--unten)*-1);background:linear-gradient(#0c080c00,#0c080c8c 92px,#0c080cc4 46%,#0c080cf0)}.meldung button{padding:12px 0;margin:-12px 0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .messen{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:#ffffffde}.messen span{margin-right:auto}.messen a{padding:9px 0;color:#fff;text-decoration:underline;text-underline-offset:2px}.messen button{min-width:58px;min-height:44px;border-radius:13px;background:#ffffff24;color:#fff;font-size:15px;font-weight:660}
 @media (min-aspect-ratio:4/5) and (min-width:560px){
 .leinwand{--x0:-623;--y0:95;--w:1376;--h:860}
 .boden{background:linear-gradient(90deg,#0c080cd1,#0c080c80 32%,#0c080c00 62%)}
 .tafel{padding-bottom:max(var(--unten),7svh)}.tafel>*,.fuss,.inhalt{width:min(44vw,560px)}
-.start h1{margin-top:auto;width:max-content;font-size:min(7.7vw,15svh,128px)}.start .fuss{margin-top:4svh;margin-bottom:auto}.start .fuss p{text-align:left;font-size:22px}
+.start h1{margin-top:auto;width:max-content;font-size:min(7.7vw,15svh,128px)}.start .fuss{margin-top:4svh;margin-bottom:auto}.start .fuss p{text-align:left;font-size:22px}.dabei .fuss::before{display:none}.dabei .leise{align-self:flex-start;padding:0}.start .fuss .spaeter{font-size:16px}
 .wort{align-self:flex-start;margin-top:auto;width:min(44vw,calc(34svh*var(--form)),640px)}.antworten{margin-top:4svh;margin-bottom:auto}.wort.allein{margin-bottom:auto;width:min(50vw,calc(52svh*var(--form)))}
 .spruch{left:var(--rand);right:auto;width:44vw;top:30svh;text-align:left;font-size:min(5.6vw,12svh,84px)}
 .hoehe{margin:auto 0;text-align:left}.hoehe b{font-size:min(14vw,30svh,240px)}.hoehe span{font-size:min(3.4vw,44px)}

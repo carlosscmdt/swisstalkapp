@@ -6762,8 +6762,8 @@ function settingWipe(){
 settingWipe_app();wipedState=draftPlan=null;delete mem.walk;webNeu(mem);trail=[];persist();go('start',false);note('Du startest wieder ganz unten.')
 }
 function premiumOn(){return false}
-const webStore=D.store&&!(typeof anmelden!=='undefined'&&anmelden.geraet==='Android')?D.store:'',webNoch=D.store?'Bald für Android':'Bald im App Store';
-if(D.store&&!webStore){const a=document.querySelector('#leiste a:not(#zurueck)'),b=document.createElement('button');b.type='button';b.dataset.do='webBald';b.textContent=webNoch;a?.replaceWith(b)}
+const webTest=typeof anmelden==='undefined'?'':anmelden.testen('../','website-app'),webStore=D.store&&!(typeof anmelden!=='undefined'&&anmelden.geraet==='Android')?D.store:'',webNoch=D.store||webTest?'Bald für Android':'Bald im App Store';
+if(webTest||D.store&&!webStore){const a=document.querySelector('#leiste :is(a:not(#zurueck),button)'),b=document.createElement('button');b.type='button';b.dataset.do='webBald';b.textContent=webNoch;a?.replaceWith(b)}
 const webKnopf=()=>webStore?`<a class="pmGo" href="${esc(webStore)}" target="_blank" rel="noopener">Im App Store laden</a>`:btn('webBald',webNoch,'pmGo');
 function webBald(){
 if(webStore){open(webStore,'_blank','noopener');return}
@@ -6771,9 +6771,9 @@ webMelden('A1 und A2 kannst du hier schon ganz spielen. In der App geht es weite
 }
 let webEtappe=false,webGefragt=false;
 function webMelden(text,weg){
-const feld=document.querySelector('#melden')?.innerHTML;webGefragt=true;
+const feld=webTest||document.querySelector('#melden')?.innerHTML;webGefragt=true;
 sheet(webNoch,`<p>${text}</p>`+(feld?`<div class="webMelden">${feld}</div>${btn('dismiss',weg,'ghost')}`:primary('dismiss',weg)));
-const box=$('#overlay .webMelden');if(!box)return;
+const box=$('#overlay .webMelden');if(!box||webTest)return;
 anmelden.binde(box.querySelector('form'),()=>({quelle:'website-app'}),()=>{
 mem.webDabei=true;persist();$('#overlay .ghost').textContent='Weiterspielen';box.previousElementSibling.remove();
 box.innerHTML='<p class="dabei" lang="gsw" tabindex="-1">Du bisch debii.</p><p role="status">'+anmelden.dann+'</p>'+anmelden.folgen;box.firstChild.focus({preventScroll:true})
