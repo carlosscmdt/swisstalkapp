@@ -6,6 +6,7 @@ const hat = (t, o) => !!da[o] && da[o].has(zahl(t));
 const finde = (text, o) => {
 const t = (text || '').trim(); if (!t || !da[o]) return null; for (const x of /[.!?…]$/.test(t) ? [t] : [t, t + '?']) if (hat(x, o)) return [name(x, o)];
 if (!/\s/.test(t)) { const w = t.replace(/[.!?…]+$/, ''), a = ARTIKEL[o].find(a => hat(a + ' ' + w, o)); return a ? [name(a + ' ' + w, o)] : null; }
+const liste = t.split(/,\s+/); if (liste.length > 1 && liste.every(w => w && !/\s/.test(w))) { const l = liste.map(w => finde(w, o)); if (l.every(Boolean)) return l.flat(); }
 const saetze = (t.match(/[^.!?…]+[.!?…]*/g) || []).map(s => s.trim().replace(/^[–-]\s+/, '')).filter(Boolean); return saetze.length > 1 && saetze.every(s => hat(s, o)) ? saetze.map(s => name(s, o)) : null;
 };
 const wie = (t, o) => !t ? 0 : hat(t, o) ? 1 : /\s/.test(t) ? 0 : (i => i < 0 ? 0 : i + 2)(ARTIKEL[o].findIndex(a => hat(a + ' ' + t, o))), so = (t, o, n) => n > 1 ? `${ARTIKEL[o][n - 2]} ${t}` : t;
