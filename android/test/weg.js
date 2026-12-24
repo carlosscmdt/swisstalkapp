@@ -16,5 +16,6 @@ clearTimeout(uhr); k.textContent = gut ? 'Kopiert' : 'Halt die Adresse gedrückt
 return app;
 });
 gruppe('https://swisstalkapp.ch/android/test/', () => document.documentElement.classList.add('war'));
+if (location.hash === '#klemmt') document.getElementById('klemmt').open = true;
 if (!/Android/.test(navigator.userAgent) && !(/Linux/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.getElementById('fremd').hidden = false;
 })();
