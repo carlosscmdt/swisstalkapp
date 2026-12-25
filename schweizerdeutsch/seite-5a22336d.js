@@ -5,6 +5,7 @@ if (/Android/i.test(navigator.userAgent)) alle('[data-android]').forEach(e => { 
 let ton, knopf, rest = []; const still = () => { ton?.pause(); knopf?.classList.remove('spielt'); knopf = null; }, weiter = () => { if (!rest.length) return still(); const mein = knopf; ton.src = `${d.documentElement.dataset.tief}schweizerdeutsch/ton/${rest.shift()}.mp3`; ton.play().catch(() => { if (knopf === mein) still(); }); };
 d.addEventListener('click', e => { const k = e.target.closest?.('[data-ton]'), noch = k === knopf; if (!k) return; still(); if (noch) return; ton ||= Object.assign(new Audio(), { onended: weiter, onerror: still }); knopf = k; rest = k.dataset.ton.split(' '); k.classList.add('spielt'); weiter(); });
 alle('[data-ton]').forEach(k => { k.hidden = false; });
+if (navigator.clipboard) { alle('[data-text]').forEach(k => { k.hidden = false; }); d.addEventListener('click', e => { const k = e.target.closest?.('[data-text]'); if (k) navigator.clipboard.writeText(k.dataset.text).then(() => { k.firstChild.textContent = 'Kopiert'; k.classList.add('ja'); clearTimeout(k.uhr); k.uhr = setTimeout(() => { k.firstChild.textContent = 'Kopieren'; k.classList.remove('ja'); }, 1800); }, () => {}); }); }
 const spiel = d.querySelector('.raten'); if (!spiel) return;
 const fragen = JSON.parse(spiel.querySelector('script').textContent), ohne = spiel.querySelector('.ohne'), feld = d.createElement('div'); let nr = 0, punkte = 0;
 feld.className = 'runde'; ohne.replaceWith(feld);
