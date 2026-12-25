@@ -48,6 +48,7 @@ button,input{font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:
 .knopf:active{transform:scale(.972)}@media (hover:hover){.knopf:hover{background:#ffc3a2}.zweiter:hover{background:#ffffff24}}
 .querkant{display:none}.start h1{font-size:min(15.7vw,11.6svh,104px);text-shadow:0 2px 44px #2a0e2c59}
 .fuss{margin-top:auto;display:flex;flex-direction:column;gap:16px}.start .fuss p{font-size:20px;font-weight:620;letter-spacing:-.03em;text-align:center;text-shadow:0 1px 14px #0c080c80}.start .fuss .mitton{font-size:16px;letter-spacing:-.02em}
+#start .fuss{position:relative;isolation:isolate}#start .fuss::before{content:"";position:absolute;z-index:-1;inset:-92px calc(var(--rand)*-1) calc(var(--unten)*-1);background:linear-gradient(#0c080c00,#0c080c57 92px,#0c080c73 46%,#0c080c99)}
 .start>*{transition:opacity .28s,transform .5s var(--ruhig)}.weg.start h1{opacity:0;transform:translateY(-26px)}.weg.start .fuss{opacity:0;transform:translateY(40px)}
 .wort{position:relative;align-self:center;width:min(100%,calc(24svh*var(--form)),560px);aspect-ratio:var(--form);display:block;margin-top:2px}
 .wort picture{position:absolute;left:var(--l);top:var(--t);width:var(--b);height:var(--c);will-change:transform;visibility:hidden}.wort picture.da{visibility:visible}.wort img{width:100%;height:100%}
@@ -100,7 +101,7 @@ html.lang,.lang body{height:auto;overflow:visible}.lang body{overflow-x:clip}.la
 .leinwand{--x0:-623;--y0:95;--w:1376;--h:860}
 .boden{background:linear-gradient(90deg,#0c080cd1,#0c080c80 32%,#0c080c00 62%)}
 .tafel{padding-bottom:max(var(--unten),7svh)}.tafel>*,.fuss,.inhalt{width:min(44vw,560px)}
-.start h1{margin-top:auto;width:max-content;font-size:min(7.7vw,15svh,128px)}.start .fuss{margin-top:4svh;margin-bottom:auto}.start .fuss p{text-align:left;font-size:22px}.dabei .fuss::before{display:none}.dabei .leise{align-self:flex-start;padding:0}.start .fuss .spaeter{font-size:16px}
+.start h1{margin-top:auto;width:max-content;font-size:min(7.7vw,15svh,128px)}.start .fuss{margin-top:4svh;margin-bottom:auto}.start .fuss p{text-align:left;font-size:22px}.dabei .fuss::before,#start .fuss::before{display:none}.dabei .leise{align-self:flex-start;padding:0}.start .fuss .spaeter{font-size:16px}
 .wort{align-self:flex-start;margin-top:auto;width:min(44vw,calc(34svh*var(--form)),640px)}.antworten{margin-top:4svh;margin-bottom:auto}.wort.allein{margin-bottom:auto;width:min(50vw,calc(52svh*var(--form)))}
 .spruch{left:var(--rand);right:auto;width:44vw;top:30svh;text-align:left;font-size:min(5.6vw,12svh,84px)}
 .hoehe{margin:auto 0;text-align:left}.hoehe b{font-size:min(14vw,30svh,240px)}.hoehe span{font-size:min(3.4vw,44px)}
@@ -119,7 +120,7 @@ html.lang,.lang body{height:auto;overflow:visible}.lang body{overflow-x:clip}.la
 @media (max-height:620px) and (max-aspect-ratio:4/5){.knopf{min-height:54px}.feld{min-height:52px}.antworten{gap:8px}.antworten button{min-height:52px;font-size:19px}.berg .zahl{font-size:min(28vw,18svh);top:calc(var(--oben) + 58px)}.du{top:calc(var(--oben) + 36px)}.gipfel{top:calc(var(--oben) + 66px + min(28vw,18svh)*.8);font-size:24px}.klein{font-size:12px;margin-top:7px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}}
 @media (max-width:379px){.start .fuss .messen{font-size:13px}}
-@media (max-height:700px) and (max-width:559px){.hoehe b{font-size:min(25vw,13.5svh)}.hoehe span{margin-top:4px;font-size:22px}}
+@media (max-height:700px) and (max-width:559px){#start .fuss::before{background:linear-gradient(#0c080c00,#0c080c96 92px,#0c080ca6 46%,#0c080cb3)}.hoehe b{font-size:min(25vw,13.5svh)}.hoehe span{margin-top:4px;font-size:22px}}
 @media (min-width:560px) and (max-aspect-ratio:4/5){.hoehe b{font-size:13svh}}
 .danke .nochmal{display:none}.danke h1:focus{outline:0}.danke[data-stand=wartet] .fertig>*{opacity:0;transform:translateY(14px)}.danke[data-stand=offen] .fertig{display:none}.danke[data-stand=offen] .nochmal{display:flex}</style>
 </head>
