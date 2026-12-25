@@ -75,6 +75,7 @@ button,input{font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:
 .weiter{margin-top:clamp(24px,3vw,44px);border-top:1px solid var(--linie)}.weiter a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:15px 0;min-height:60px;border-bottom:1px solid var(--linie);text-decoration:none}.weiter b{font-size:clamp(23px,2.1vw,32px);font-weight:690;letter-spacing:-.04em;line-height:1.12}.weiter span{font-size:17px;color:var(--weich)}.weiter a:hover b{color:var(--abend)}
 @media (min-width:760px){.weiter{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
 .schluss{position:relative;margin-top:-28px;border-radius:28px 28px 0 0;overflow:hidden;overflow:clip;height:min(100vh,860px);height:min(100svh,860px);background:var(--tief)}.schluss picture,.schluss picture img{position:absolute;inset:0;width:100%;height:100%}.schluss picture img{object-fit:cover;object-position:50% 22%}.schluss:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c080c00 52%,#0c080ca6 78%,#0c080ce6)}
+:lang(en) .schluss:after{background:linear-gradient(#0c080c00 42%,#0c080cbf 70%,#0c080ce6)}
 .schluss div{position:absolute;z-index:1;left:var(--rand);right:var(--rand);bottom:44px}.schluss .gross{font-size:clamp(46px,7.4vw,118px);margin-bottom:22px;max-width:7em}
 @media (max-width:560px){.schluss .knopf{width:100%}}
 .wege{display:flex;flex-wrap:wrap;gap:0 30px;margin-top:18px}.wege a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:480px){.wege{flex-direction:column;align-items:flex-start}}
