@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://swisstalkapp.ch/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://swisstalkapp.ch/schweizerdeutsch/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://swisstalkapp.ch/zuerichdeutsch/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://swisstalkapp.ch/berndeutsch/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://swisstalkapp.ch/berndeutsch-uebersetzer/</loc><lastmod>2026-12-25</lastmod></url>
@@ -45,7 +45,7 @@
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/geburtstag/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/gipfeli/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/goeppel/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://swisstalkapp.ch/schweizerdeutsch/goetti/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/goetti/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/goof/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/grammatik/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/gruezi/</loc><lastmod>2026-12-23</lastmod></url>
@@ -54,7 +54,7 @@
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/guten-abend/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/guten-appetit/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/guten-morgen/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://swisstalkapp.ch/schweizerdeutsch/gutes-neues-jahr/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/gutes-neues-jahr/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/hallo/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/handy/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/hausschuhe/</loc><lastmod>2026-12-23</lastmod></url>
@@ -83,7 +83,7 @@
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/muesli/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/nicht-und-nichts/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/ohrfeige/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://swisstalkapp.ch/schweizerdeutsch/oma-und-opa/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://swisstalkapp.ch/schweizerdeutsch/oma-und-opa/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/pferd/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/popo/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://swisstalkapp.ch/schweizerdeutsch/prost/</loc><lastmod>2026-12-23</lastmod></url>
@@ -120,7 +120,6 @@
 <url><loc>https://swisstalkapp.ch/zuerichdeutsch-uebersetzer/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://swisstalkapp.ch/en/good-morning-in-swiss-german/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://swisstalkapp.ch/en/goodbye-in-swiss-german/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://swisstalkapp.ch/en/happy-new-year-in-swiss-german/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://swisstalkapp.ch/en/hello-in-swiss-german/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://swisstalkapp.ch/en/learn-swiss-german/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://swisstalkapp.ch/en/swiss-german-dialects/</loc><lastmod>2026-12-25</lastmod></url>
