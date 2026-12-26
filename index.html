@@ -120,6 +120,12 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 .unten{position:absolute;left:var(--rand);right:var(--rand);bottom:var(--unten);max-width:480px}.unten p{font-size:20px;font-weight:560;letter-spacing:-.03em}.unten .preis{margin-top:7px;font-size:15.5px;font-weight:480;letter-spacing:-.02em;line-height:1.36;color:#ffffffde;text-wrap:balance}.unten .knopf{margin-top:16px;width:100%}
 .weiter{display:block;margin:8px auto 0;min-height:44px;padding:0 10px;font-size:16.5px;font-weight:560;text-decoration:underline;text-decoration-color:#ffffff80;text-decoration-thickness:1px;text-underline-offset:5px}
 .qr{display:none}
+.schluss{--g:min(74vw,(100svh - 64px)/2.228);--blick:clamp(0px,100svh - 500px,130px);height:calc(100svh - var(--blick) + var(--g)*2.228 + 56px)}
+.schluss .bild,.schluss .grund{bottom:auto;height:100lvh}.schluss .grund{background:linear-gradient(#0c080c00 calc(46% - var(--blick)),#0c080c73 calc(65% - var(--blick)),#0c080cd9 calc(84% - var(--blick)),#0c080c calc(100% - var(--blick)))}
+.schluss .gross{top:15lvh;font-size:min(17cqw,12.5lvh)}:where(.schluss) .unten{bottom:calc(var(--g)*2.228 + 82px)}
+.schluss .geraet{--g:inherit;position:absolute;left:50%;bottom:56px;margin:0;translate:-50% 0}
+.schirm video{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;opacity:0;transition:opacity .15s;pointer-events:none}.schirm video.da{opacity:1}
+@media (min-width:700px){.schluss{--g:30cqw;--blick:0px;height:100lvh}:where(.schluss) .unten{bottom:var(--unten);max-width:calc(100% - var(--rand)*2 - var(--g)*1.054 - 32px)}.schluss .geraet{left:auto;right:var(--rand);bottom:var(--unten);translate:none}}
 .melden{margin-top:18px}.melden .testen{text-wrap:balance}.melden form{display:grid;grid-template-columns:1fr auto}.melden label:not(.nurton){grid-column:1/-1;margin-bottom:10px;font-size:min(17px,4.9cqw);font-weight:600;letter-spacing:-.025em;line-height:1.3;text-wrap:balance}
 .feld{grid-area:2/1/3/3;width:100%;min-width:0;height:60px;padding:0 134px 0 18px;border-radius:18px;background:#fff;color:#1c0f14;font-size:17px;font-weight:560;letter-spacing:-.02em}.feld::placeholder{color:#1c0f1499}.feld[aria-invalid=true]:not(:focus){box-shadow:0 0 0 3px var(--abend)}.feld:-webkit-autofill{-webkit-text-fill-color:#1c0f14;box-shadow:inset 0 0 0 60px #fff}
 .melden form .knopf{grid-area:2/2;width:auto;min-height:48px;margin:6px;padding:0 17px;border-radius:13px;font-size:17px}.falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -127,14 +133,17 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 .melden .klein{margin-top:10px;font-size:14px;font-weight:480;letter-spacing:-.012em;line-height:1.38;color:#ffffffde}.klein a,.klein button{color:#fff;text-decoration:underline;text-decoration-color:#ffffff80;text-decoration-thickness:1px;text-underline-offset:3px}
 .melden .meldung button{padding:12px 0;margin:-12px 0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}.melden .dabei{font-size:30px;font-weight:740;letter-spacing:-.045em;line-height:1.06}.melden .dabei:focus{outline:0}.melden .dabei+p{margin-top:8px;font-size:17px;font-weight:560;letter-spacing:-.025em;line-height:1.3}.melden .dabei~.knopf{margin-top:16px}.melden .zweiter{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffffd9}.melden .knopf~.zweiter{margin-top:10px}
 @media (min-aspect-ratio:4/5){.schluss .gross{top:17cqh;font-size:min(10.6cqw,18cqh);max-width:7em}.unten{right:auto;max-width:none;bottom:calc(var(--unten) + 4cqh);display:grid;grid-template-columns:auto auto;align-items:center;column-gap:26px}.unten p{grid-column:1/-1;font-size:clamp(20px,1.75cqw,27px)}.unten .preis{max-width:27em;font-size:clamp(16px,1.2cqw,20px);margin-top:9px}.unten .knopf{width:auto}.weiter{margin:16px 0 0}.melden{width:min(530px,50cqw)}.melden .klein{font-size:15px}}
+@media (min-aspect-ratio:4/5){.schluss{--g:min(37cqh,30cqw);--blick:0px;height:100lvh}.schluss .gross{top:14cqh;font-size:min(10.6cqw,15cqh);max-width:5.2em}.schluss .weiter{grid-column:1/-1;justify-self:start;padding:0}.schluss .geraet{left:auto;right:7cqw;top:50%;bottom:auto;translate:0 -50%}}
+@media (min-aspect-ratio:4/5) and (min-width:1250px){.schluss{--g:min(37cqh,(88cqw - 740px)/1.054)}.schluss .gross{top:17cqh;font-size:min(10.6cqw,18cqh)}.schluss .weiter{grid-column:auto;padding:0 10px}}
 @media (min-aspect-ratio:4/5) and (max-height:620px){.schluss .gross{top:15cqh;font-size:min(10.6cqw,15cqh)}}
-@media (min-aspect-ratio:4/5) and (min-width:1000px) and (min-height:560px) and (hover:hover){.qr{display:block;position:absolute;right:var(--rand);bottom:calc(var(--unten) + 4cqh);width:clamp(132px,11cqw,190px);text-align:center;font-size:15px}.qr svg{width:100%;height:auto;border-radius:16px}.qr p{margin-top:10px}}
+@media (min-aspect-ratio:4/5) and (max-height:620px) and (max-width:1249px),(min-aspect-ratio:4/5) and (max-height:520px){.schluss .geraet{display:none}.schluss .weiter{grid-column:auto;padding:0 10px}}
+@media (min-aspect-ratio:4/5) and (min-width:1000px) and (min-height:560px) and (hover:hover){.qr{display:block;position:absolute;right:calc(11cqw + var(--g)*1.054);bottom:calc(var(--unten) + 4cqh);width:clamp(132px,11cqw,190px);text-align:center;font-size:15px}.qr svg{width:100%;height:auto;border-radius:16px}.qr p{margin-top:10px}}
 @media (min-aspect-ratio:4/5) and (max-height:520px){.schluss .gross{top:min(62px,15cqh);font-size:min(9cqw,14.5cqh);max-width:none}.unten{bottom:16px}.unten p{font-size:18px}.unten .preis{font-size:14.5px;margin-top:4px;max-width:none}.unten .knopf{min-height:48px;margin-top:11px;font-size:17px}.weiter{margin-top:11px}.melden{margin-top:10px}.melden label:not(.nurton){margin-bottom:6px;font-size:15.5px}.feld{height:50px}.melden form .knopf{min-height:40px;margin:5px;border-radius:13px;font-size:16px}.melden .klein{margin-top:7px;font-size:13px}.melden{width:min(440px,54cqw)}.weiter{white-space:nowrap}}
 @media (min-aspect-ratio:4/5) and (max-height:350px){.schluss .gross{top:36px}.unten{bottom:10px}.unten p{font-size:16px}.unten .preis{font-size:13px;margin-top:2px}.melden{margin-top:7px}.melden label:not(.nurton){font-size:14.5px;margin-bottom:5px}.feld{height:46px}.melden form .knopf{min-height:36px}.melden .klein{font-size:12.5px;margin-top:5px}}
 .fuss{position:relative;background:var(--tief);padding:10px max(20px,min(5vw,88px)) calc(env(safe-area-inset-bottom) + 26px)}.fuss nav{display:flex;flex-wrap:wrap;gap:0 26px}.fuss a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--weich);text-decoration:none}.fuss a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}#wort:placeholder-shown:not(:focus)~i{opacity:1}}</style>
 <noscript><style>.eingabe,.wasist,.mitjs,.melden{display:none}.heisst{opacity:1;transform:none}</style></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://swisstalkapp.ch/#website","name":"SwissTalk","alternateName":["swisstalkapp.ch"],"url":"https://swisstalkapp.ch/","inLanguage":"de-CH","publisher":{"@id":"https://swisstalkapp.ch/#organisation"}},{"@type":"Organization","@id":"https://swisstalkapp.ch/#organisation","name":"SwissTalk","url":"https://swisstalkapp.ch/","logo":"https://swisstalkapp.ch/icon-180.png","sameAs":["https://www.instagram.com/swisstalk_switzerland/"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://swisstalkapp.ch/#website","name":"SwissTalk","alternateName":["swisstalkapp.ch"],"url":"https://swisstalkapp.ch/","inLanguage":"de-CH","publisher":{"@id":"https://swisstalkapp.ch/#organisation"}},{"@type":"Organization","@id":"https://swisstalkapp.ch/#organisation","name":"SwissTalk","url":"https://swisstalkapp.ch/","logo":"https://swisstalkapp.ch/icon-180.png","sameAs":["https://www.instagram.com/swisstalk_switzerland/","https://www.facebook.com/swisstalkapp/","https://www.tiktok.com/@swisstalkapp"]}]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -226,8 +235,8 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 </div>
 </section>
 
-<section class="teil schluss" id="laden" style="background:linear-gradient(#6d5283,#866a92,#9c7897,#a66a71,#2a2444)" aria-label="Laden">
-<div class="bild" aria-hidden="true"><picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="bilder/abend-hoch-570.avif 570w, bilder/abend-hoch-851.avif 851w" sizes="max(108vw,68vh)"><source type="image/webp" media="(max-aspect-ratio:4/5)" srcset="bilder/abend-hoch-570.webp 570w, bilder/abend-hoch-851.webp 851w" sizes="max(108vw,68vh)"><source type="image/avif" srcset="bilder/abend-breit-1080.avif 1080w, bilder/abend-breit-1600.avif 1600w, bilder/abend-breit-2195.avif 2195w" sizes="max(108vw,175vh)"><source type="image/webp" srcset="bilder/abend-breit-1080.webp 1080w, bilder/abend-breit-1600.webp 1600w, bilder/abend-breit-2195.webp 2195w" sizes="max(108vw,175vh)"><img src="bilder/abend-breit-1600.webp" alt="" width="1600" height="1000" decoding="async" loading="lazy"></picture></div><div class="grund" aria-hidden="true"></div>
+<section class="teil schluss" id="laden" aria-label="Laden">
+<div class="bild" aria-hidden="true" style="background:linear-gradient(#6d5283,#866a92,#9c7897,#a66a71,#2a2444)"><picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="bilder/abend-hoch-570.avif 570w, bilder/abend-hoch-851.avif 851w" sizes="max(108vw,68vh)"><source type="image/webp" media="(max-aspect-ratio:4/5)" srcset="bilder/abend-hoch-570.webp 570w, bilder/abend-hoch-851.webp 851w" sizes="max(108vw,68vh)"><source type="image/avif" srcset="bilder/abend-breit-1080.avif 1080w, bilder/abend-breit-1600.avif 1600w, bilder/abend-breit-2195.avif 2195w" sizes="max(108vw,175vh)"><source type="image/webp" srcset="bilder/abend-breit-1080.webp 1080w, bilder/abend-breit-1600.webp 1600w, bilder/abend-breit-2195.webp 2195w" sizes="max(108vw,175vh)"><img src="bilder/abend-breit-1600.webp" alt="" width="1600" height="1000" decoding="async" loading="lazy"></picture></div><div class="grund" aria-hidden="true"></div>
 <h2 class="gross">Bis ganz nach oben.</h2>
 <div class="unten">
 <p>Der Start ist gratis.</p>
@@ -236,6 +245,7 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 <button class="weiter" id="teilen" type="button" hidden>Schick die Kuh weiter</button>
 </div>
 
+<div class="geraet" role="img" aria-label="Die App im Handy: Du steigst aufs Matterhorn, übst mit Karteikarten, antwortest Nina, schlägst ein Wort nach, baust einen Satz und hörst zu."><div class="schirm"><picture><source type="image/avif" srcset="test/vorschau/matterhorn.avif?3c86b9ff"><img src="test/vorschau/matterhorn.webp?3c86b9ff" alt="" width="402" height="874" decoding="async" loading="lazy"></picture><video data-src="test/vorschau/matterhorn.mp4?3c86b9ff" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
 </section>
 </main>
 <footer class="fuss">
@@ -243,6 +253,6 @@ a.knopf:hover{background:#ffc3a2}a.knopf:active{transform:scale(.975)}
 <nav aria-label="Rechtliches"><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="support.html">Hilfe</a><a href="support.html#impressum">Impressum</a><a href="support.html#bilder">Bildnachweise</a><a href="https://www.instagram.com/swisstalk_switzerland/" rel="noopener">Instagram</a></nav>
 </footer>
 <div class="saum o" aria-hidden="true"></div><div class="saum u" aria-hidden="true"></div>
-<script src="seite.js?c2de162b" defer></script>
+<script src="seite.js?65958687" defer></script>
 </body>
 </html>
