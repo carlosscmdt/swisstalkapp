@@ -156,11 +156,13 @@ const vorschau = {
 pfad: e => `vorschau/${vorschau.berg}.${e}?${EIN.vorschau}`,
 holen(b) {
 if (this.berg === b.id) return; this.berg = b.id; this.film = null; foto(this.pfad(art)); if (still.matches || navigator.connection?.saveData) return;
-const v = this.film = document.createElement('video'); for (const k of ['muted', 'defaultMuted', 'loop', 'playsInline', 'disablePictureInPicture', 'disableRemotePlayback']) v[k] = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; v.tabIndex = -1; v.onplaying = () => v.classList.add('da'); v.src = this.pfad('mp4'); v.load();
+const v = this.film = document.createElement('video'); for (const k of ['muted', 'defaultMuted', 'loop', 'playsInline', 'disablePictureInPicture', 'disableRemotePlayback']) v[k] = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; v.tabIndex = -1; v.onplaying = () => { v.classList.add('da'); v.parentNode?.querySelector('.film')?.remove(); }; v.src = this.pfad('mp4'); v.load();
 },
 html(b) { return `<div class="vorschau weg-beim-tippen" role="img" aria-label="Die App im Handy: Du steigst auf den Berg, drehst eine Karteikarte um, antwortest Nina, schlägst ein Wort nach, sprichst ins Mikrofon, baust einen Satz, bestellst einen Tee, hörst zu, bist 100 Tage in Folge dabei, gehst zur nächsten Etappe und stehst auf der Rigi."><div class="geraet"><div class="schirm"><picture><source type="image/avif" srcset="${this.pfad('avif')}"><img src="${this.pfad('webp')}" width="402" height="874" alt=""></picture></div></div></div>`; },
 zeigen() {
-const v = this.film; if (!v) return; this.sicht?.disconnect(); $('.schirm').append(v); this.sicht = new IntersectionObserver(l => l.at(-1).isIntersecting ? v.play().catch(() => {}) : v.pause()); this.sicht.observe(v);
+const v = this.film; if (!v) return; this.sicht?.disconnect(); $('.schirm').append(v);
+const alsBild = e => { if (e.name !== 'NotAllowedError' || !v.isConnected || v.parentNode.querySelector('.film')) return; const b = new Image(); b.alt = ''; b.className = 'film'; b.onload = () => b.classList.add('da'); b.onerror = () => b.remove(); b.src = v.src; v.before(b); };
+this.sicht = new IntersectionObserver(l => l.at(-1).isIntersecting ? v.play().catch(alsBild) : v.pause()); this.sicht.observe(v);
 },
 };
 const bergBild = (b, nach) => `<picture><source type="image/avif" media="(max-aspect-ratio:4/5),(max-width:559px)" srcset="../bilder/${b.id}-hoch-620${nach}.avif 620w,../bilder/${b.id}-hoch-930${nach}.avif 930w" sizes="max(103vw,64vh)"><source type="image/webp" media="(max-aspect-ratio:4/5),(max-width:559px)" srcset="../bilder/${b.id}-hoch-620${nach}.webp 620w,../bilder/${b.id}-hoch-930${nach}.webp 930w" sizes="max(103vw,64vh)"><source type="image/avif" srcset="../bilder/${b.id}-breit-1680${nach}.avif"><img src="../bilder/${b.id}-breit-1680${nach}.webp" alt="" fetchpriority="high"></picture>`;

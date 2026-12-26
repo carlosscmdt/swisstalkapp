@@ -147,8 +147,12 @@ melden.innerHTML = '<p class="dabei" lang="gsw" tabindex="-1">Du bisch debii.</p
 }
 const appfilm = $('.schluss video');
 if (appfilm && !ruhe.matches && !navigator.connection?.saveData) {
-appfilm.addEventListener('playing', () => appfilm.classList.add('da'));
-new IntersectionObserver(l => { if (!l[l.length - 1].isIntersecting) return appfilm.pause(); if (appfilm.dataset.src) { appfilm.src = appfilm.dataset.src; delete appfilm.dataset.src; } appfilm.play().catch(() => {}); }, { rootMargin: '0px 0px 30% 0px' }).observe(appfilm);
+let nahe = false, lief = false, bild;
+const alsBild = e => { if (e.name !== 'NotAllowedError' || bild) return; bild = new Image(); bild.alt = ''; bild.className = 'film'; bild.onload = () => bild.classList.add('da'); bild.onerror = () => bild.remove(); bild.src = appfilm.src; appfilm.before(bild); };
+const los = () => { if (appfilm.dataset.src) { appfilm.src = appfilm.dataset.src; delete appfilm.dataset.src; } appfilm.play().catch(alsBild); };
+appfilm.addEventListener('playing', () => { lief = true; appfilm.classList.add('da'); bild?.remove(); });
+new IntersectionObserver(l => { nahe = l[l.length - 1].isIntersecting; if (nahe) los(); else appfilm.pause(); }, { rootMargin: '0px 0px 30% 0px' }).observe(appfilm);
+addEventListener('click', e => { if (lief) return; if (nahe || e.target.closest?.('a[href="#laden"]')) los(); else appfilm.load(); });
 }
 $$('.satz button').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
 const teilen = $('#teilen');
