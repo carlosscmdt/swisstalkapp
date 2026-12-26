@@ -85,7 +85,7 @@ if (an()) { if (zeile) { if (vonGoogle) zeile.querySelector('span').textContent 
 if (zeile) zeile.querySelector('button').onclick = e => { halt(); messSchalter.aus(); zeile.querySelector('span').textContent = `Ausgeschaltet. ${WER} hier nicht mehr mit.`; const mehr = zeile.querySelector('a'); if (document.activeElement === e.currentTarget) mehr.focus({ preventScroll: true }); for (const x of zeile.querySelectorAll('button,i')) x.remove(); danach?.(); };
 const nach = () => { if (NR && !messSchalter.an()) { halt(); messSchalter.still(); if (zeile?.querySelector('button')) { zeile.hidden = true; danach?.(); } } };
 addEventListener('pageshow', e => { if (e.persisted) nach(); }); addEventListener('storage', nach);
-return { start() { if (an()) rein(); melde('ViewContent'); }, lead() { if (an()) rein(); melde('Lead', { content_name: lead }); einmal('Lead'); } };
+return { start() { if (an()) rein(); melde('ViewContent'); }, lead(was = lead) { if (an()) rein(); melde('Lead', { content_name: was }); einmal('Lead'); } };
 };
 const $ = id => document.getElementById(id), form = document.querySelector('form'), titel = $('titel'), p = new URLSearchParams(location.search), n = k => (p.get(k) || '').slice(0, 60), ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const quelle = ['Android-Test', n('utm_source'), n('utm_campaign'), n('utm_content')].filter(Boolean).join(' / ');
