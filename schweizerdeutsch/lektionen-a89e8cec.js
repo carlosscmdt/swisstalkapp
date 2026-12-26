@@ -6,7 +6,7 @@ const lektionen = alle('.lekt>li'), staedte = alle('.mundart button'), runden = 
 const mische = (liste, saat) => { let s = (saat * 2654435761) >>> 0; const l = [...liste]; for (let i = l.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = (s >>> 8) % (i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 const stelle = o => { ort = o; feld.dataset.ort = o; staedte.forEach(k => k.setAttribute('aria-pressed', k.dataset.ort === o)); };
 const ruhe = (li) => { const u = li.querySelector('.uebung'), k = neu('button', 'Jetzt üben', 'knopf'); k.onclick = () => uebe(li); u.classList.remove('offen'); u.replaceChildren(k); u.hidden = false; };
-feld.querySelector('.mundart').hidden = false; stelle(merke('swisstalk-dialekt') === 'be' ? 'be' : 'zh'); lektionen.forEach(ruhe);
+feld.querySelector('.mundart').hidden = false; stelle((merke('swisstalk-dialekt') || (/\/berndeutsch/.test(document.referrer) ? 'be' : 'zh')) === 'be' ? 'be' : 'zh'); lektionen.forEach(ruhe);
 staedte.forEach(k => { k.onclick = () => { if (k.dataset.ort === ort) return; still(); stelle(k.dataset.ort); merke('swisstalk-dialekt', ort); lektionen.forEach(ruhe); }; });
 const stoff = (li, was, deutsch) => { const da = new Set(); return alle('.woerter>li', li).map(z => { const p = z.querySelector(`.${was}.${ort}`), t = p?.querySelector('[data-ton]'), de = z.querySelector(deutsch)?.textContent; return t && de && !da.has(de) && da.add(de) ? { ton: t.dataset.ton, text: p.querySelector('[lang]').textContent.trim(), de, was, gruppe: z.dataset.gruppe } : null; }).filter(Boolean); };
 function uebe(li) {
