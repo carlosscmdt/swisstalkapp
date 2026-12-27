@@ -3,6 +3,8 @@ const d = document, feld = d.querySelector('.lektionen'); if (!feld) return;
 const alle = (q, w = feld) => [...w.querySelectorAll(q)], neu = (art, text, klasse) => { const e = d.createElement(art); if (text) e.textContent = text; if (klasse) e.className = klasse; if (art === 'button') e.type = 'button'; return e; };
 const merke = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 const lektionen = alle('.lekt>li'), staedte = alle('.mundart button'), runden = new Map(), still = () => d.querySelector('.spielt')?.click(); let ort;
+const android = /Android/i.test(navigator.userAgent) || (/Linux arm/.test(navigator.platform) && navigator.maxTouchPoints > 0);
+const hinweis = () => { const p = neu('p', android ? 'SwissTalk für Android ist im Test. ' : 'Weiter geht es in der App, auch ohne Internet. ', 'stand'), a = neu('a', android ? 'Beim Test mitmachen' : 'Im App Store laden'); a.href = android ? d.documentElement.dataset.tief + 'android/?utm_source=lektion-fertig' : feld.dataset.app; p.append(a); return p; };
 const mische = (liste, saat) => { let s = (saat * 2654435761) >>> 0; const l = [...liste]; for (let i = l.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = (s >>> 8) % (i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 const stelle = o => { ort = o; feld.dataset.ort = o; staedte.forEach(k => k.setAttribute('aria-pressed', k.dataset.ort === o)); };
 const ruhe = (li) => { const u = li.querySelector('.uebung'), k = neu('button', 'Jetzt üben', 'knopf'); k.onclick = () => uebe(li); u.classList.remove('offen'); u.replaceChildren(k); u.hidden = false; };
@@ -33,7 +35,7 @@ const ende = () => {
 still(); const naechste = lektionen[nr + 1], frage = neu('p', `${gut} von ${zahl} gleich verstanden.`, 'frage'), danach = neu('div', '', 'danach'), noch = neu('button', 'Noch einmal üben'); frage.tabIndex = -1; noch.onclick = () => uebe(li);
 if (naechste) { const k = neu('button', `Weiter mit Lektion ${nr + 2}`); k.onclick = () => { ruhe(li); li.querySelector('details').open = false; const z = naechste.querySelector('details'); z.open = true; naechste.scrollIntoView(); z.querySelector('summary').focus({ preventScroll: true }); }; danach.append(k); }
 else { frage.textContent += ' Das war die letzte Lektion.'; const a = neu('a', 'Mach den Kuh-Test'); a.href = d.documentElement.dataset.tief + 'test/?utm_source=lernen'; danach.append(a); }
-danach.append(noch); u.replaceChildren(neu('p', 'Geschafft', 'zahl'), frage, danach); frage.focus({ preventScroll: true });
+danach.append(noch); u.replaceChildren(neu('p', 'Geschafft', 'zahl'), frage, danach, ...(feld.dataset.app ? [hinweis()] : [])); frage.focus({ preventScroll: true });
 };
 still(); zeige();
 }
