@@ -6,6 +6,11 @@ let ton, knopf, rest = []; const still = () => { ton?.pause(); knopf?.classList.
 d.addEventListener('click', e => { const k = e.target.closest?.('[data-ton]'), noch = k === knopf; if (!k) return; still(); if (noch) return; ton ||= Object.assign(new Audio(), { onended: weiter, onerror: still }); knopf = k; rest = k.dataset.ton.split(' '); k.classList.add('spielt'); weiter(); });
 alle('[data-ton]').forEach(k => { k.hidden = false; });
 if (navigator.clipboard) { alle('[data-text]').forEach(k => { k.hidden = false; }); d.addEventListener('click', e => { const k = e.target.closest?.('[data-text]'); if (k) navigator.clipboard.writeText(k.dataset.text).then(() => { k.firstChild.textContent = T.kopiert; k.classList.add('ja'); clearTimeout(k.uhr); k.uhr = setTimeout(() => { k.firstChild.textContent = T.kopieren; k.classList.remove('ja'); }, 1800); }, () => {}); }); }
+const kann = f => { try { return !!navigator.share && !!navigator.canShare?.({ files: [f] }); } catch { return false; } }, akte = (inhalt, name) => new File([inhalt], name, { type: 'image/jpeg' });
+if (kann(akte('x', 'bild.jpg'))) alle('[data-bild]').forEach(k => {
+const i = k.closest('li').querySelector('img'), fertig = async () => { try { await i.decode(); const c = Object.assign(d.createElement('canvas'), { width: i.naturalWidth, height: i.naturalHeight }); c.getContext('2d').drawImage(i, 0, 0); c.toBlob(b => { const f = b && akte(b, k.dataset.bild); if (!f || !kann(f)) return; k.onclick = () => navigator.share({ files: [f] }).catch(() => {}); k.hidden = false; }, 'image/jpeg', .9); } catch {} };
+if (i.complete && i.naturalWidth) fertig(); else i.addEventListener('load', fertig, { once: true });
+});
 const spiel = d.querySelector('.raten'); if (!spiel) return;
 const fragen = JSON.parse(spiel.querySelector('script').textContent), ohne = spiel.querySelector('.ohne'), feld = d.createElement('div'); let nr = 0, punkte = 0;
 feld.className = 'runde'; ohne.replaceWith(feld);
